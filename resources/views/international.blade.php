@@ -1,7 +1,6 @@
 <x-layout
     title="{{ __('International | Otium es Independent Member of GGI') }}"
-    description="{{ __('Otium acompaña a empresas locales e internacionales desde Bolivia, con el respaldo de GGI — una alianza global de firmas profesionales independientes presentes en más de 120 países.') }}"
-    ogImage="/images/otium/hero/hero.png"
+    description="{{ __('Otium acompaña a empresas locales y extranjeras desde Bolivia, con el respaldo de GGI, una alianza de firmas profesionales independientes en más de 120 países.') }}"
 >
     @php
         $wa = env('WHATSAPP_NUMBER', '59170654104');
@@ -15,14 +14,14 @@
         <div class="container-2026 relative z-10">
             <div class="grid grid-cols-1 lg:grid-cols-[1.08fr_.92fr] gap-9 lg:gap-18 items-center">
                 <div>
-                    <span class="inline-block mb-3 text-xs font-bold uppercase tracking-[.105em] text-primary" data-aos="fade-up">{{ __('Red internacional') }}</span>
-                    <h1 class="text-[clamp(40px,5.4vw,64px)] font-extrabold leading-[1.08] tracking-[-0.02em] text-black max-w-3xl" data-aos="fade-up" data-aos-delay="50">
-                        {{ __('International expertise.') }} <span class="text-primary">{{ __('Local understanding.') }}</span>
+                    <span class="inline-block mb-3 text-xs font-bold uppercase tracking-[.105em] text-primary">{{ __('Red internacional') }}</span>
+                    <h1 class="text-[clamp(40px,5.4vw,64px)] font-extrabold leading-[1.08] tracking-[-0.02em] text-black max-w-3xl">
+                        {{ __('Experiencia internacional.') }} <span class="text-primary">{{ __('Conocimiento local.') }}</span>
                     </h1>
-                    <p class="mt-6 text-muted text-base md:text-lg max-w-2xl" data-aos="fade-up" data-aos-delay="100">
+                    <p class="mt-6 text-muted text-base md:text-lg max-w-2xl">
                         {{ __('Otium acompaña a empresas locales e internacionales desde sus oficinas en La Paz y Santa Cruz, con el respaldo de GGI — una alianza global de firmas profesionales independientes presentes en más de 120 países.') }}
                     </p>
-                    <div class="flex flex-wrap gap-3 mt-8" data-aos="fade-up" data-aos-delay="150">
+                    <div class="flex flex-wrap gap-3 mt-8">
                         <a href="#capacidades"
                             class="inline-flex items-center justify-center gap-2 min-h-12 px-5.5 bg-primary border border-primary text-white text-sm font-bold hover:bg-[#98261f] hover:border-[#98261f] transition-colors">
                             {{ __('Explore our international capabilities') }} ↓
@@ -31,9 +30,9 @@
                 </div>
 
                 <aside class="p-5.5 md:p-7.5 bg-white border border-line border-t-[5px] border-t-primary shadow-[0_10px_26px_rgba(0,0,0,.055)]"
-                    aria-label="{{ __('Dos formas de trabajar con Otium') }}" data-aos="fade-left" data-aos-delay="150">
+                    aria-label="{{ __('Tres formas de trabajar con Otium') }}">
                     <div class="pb-4.5 mb-2 border-b-2 border-accent">
-                        <strong class="text-[19px]">{{ __('Dos formas de acompañarte') }}</strong>
+                        <strong class="text-[19px]">{{ __('Tres formas de acompañarle') }}</strong>
                     </div>
                     <div class="grid">
                         <a href="{{ route('doing-business') }}" class="group relative grid grid-cols-[42px_1fr] gap-3 items-start py-4">
@@ -45,10 +44,18 @@
                             </span>
                         </a>
                         <a href="{{ route('international-support') }}" class="group relative grid grid-cols-[42px_1fr] gap-3 items-start py-4">
+                            <span class="absolute left-4 top-12 -bottom-0.5 w-px bg-mid"></span>
                             <span class="w-8.5 h-8.5 grid place-items-center bg-white border border-accent text-[#2e8792] text-[11px] font-extrabold">02</span>
                             <span>
                                 <strong class="block mb-0.5 text-sm group-hover:text-primary transition-colors">{{ __('International Support') }}</strong>
                                 <small class="block text-muted text-[12.5px]">{{ __('Para empresas que necesitan servicios o especialistas fuera de Bolivia.') }}</small>
+                            </span>
+                        </a>
+                        <a href="{{ route('services.advisory') }}" class="group relative grid grid-cols-[42px_1fr] gap-3 items-start py-4">
+                            <span class="w-8.5 h-8.5 grid place-items-center bg-white border border-secondary text-[#8a4a3c] text-[11px] font-extrabold">03</span>
+                            <span>
+                                <strong class="block mb-0.5 text-sm group-hover:text-primary transition-colors">{{ __('Otium Advisory') }}</strong>
+                                <small class="block text-muted text-[12.5px]">{{ __('Para empresas extranjeras que evalúan oportunidades, socios o proveedores en Bolivia.') }}</small>
                             </span>
                         </a>
                     </div>
@@ -62,13 +69,13 @@
         <div class="container-2026">
             <div class="grid grid-cols-1 lg:grid-cols-[1.12fr_.88fr] gap-4 lg:gap-13.5 items-end mb-10 pb-4.5 border-b-2 border-accent" data-aos="fade-up">
                 <div>
-                    <span class="inline-block mb-3 text-xs font-bold uppercase tracking-[.105em] text-primary">{{ __('Dos formas de acompañarte') }}</span>
-                    <h2 class="text-[clamp(33px,4vw,54px)] font-extrabold leading-[1.08] tracking-[-0.02em] text-black">{{ __('Dónde encaja tu operación') }}</h2>
+                    <span class="inline-block mb-3 text-xs font-bold uppercase tracking-[.105em] text-primary">{{ __('Tres formas de acompañarle') }}</span>
+                    <h2 class="text-[clamp(33px,4vw,54px)] font-extrabold leading-[1.08] tracking-[-0.02em] text-black">{{ __('Dónde encaja su operación') }}</h2>
                 </div>
                 <p class="text-muted max-w-xl lg:justify-self-end">{{ __('Ya sea que una empresa extranjera esté entrando a Bolivia, o una empresa boliviana necesite soporte fuera del país, Otium tiene un camino claro para ambos casos.') }}</p>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4.5">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4.5">
                 <article class="relative p-7 bg-white border border-line" data-aos="fade-up">
                     <span class="absolute left-0 top-0 w-1 h-full bg-primary"></span>
                     <h3 class="text-[21px] font-bold leading-tight mb-2.5">{{ __('Doing Business in Bolivia') }}</h3>
@@ -80,6 +87,12 @@
                     <h3 class="text-[21px] font-bold leading-tight mb-2.5">{{ __('International Support') }}</h3>
                     <p class="text-muted text-sm">{{ __('Para empresas que necesitan servicios, coordinación o especialistas fuera de Bolivia: acceso a la red GGI en América, Europa, Asia y Oceanía.') }}</p>
                     <a href="{{ route('international-support') }}" class="inline-flex items-center gap-1.5 mt-4 text-[13px] font-bold text-primary hover:underline">{{ __('Conocer el servicio') }} →</a>
+                </article>
+                <article class="relative p-7 bg-white border border-line" data-aos="fade-up" data-aos-delay="200">
+                    <span class="absolute left-0 top-0 w-1 h-full bg-secondary"></span>
+                    <h3 class="text-[21px] font-bold leading-tight mb-2.5">{{ __('Otium Advisory') }}</h3>
+                    <p class="text-muted text-sm">{{ __('Para empresas extranjeras que todavía evalúan Bolivia: inteligencia de mercado, búsqueda de socios y proveedores, y acompañamiento comercial local, antes de instalarse.') }}</p>
+                    <a href="{{ route('services.advisory') }}" class="inline-flex items-center gap-1.5 mt-4 text-[13px] font-bold text-primary hover:underline">{{ __('Conocer el servicio') }} →</a>
                 </article>
             </div>
         </div>
@@ -95,7 +108,7 @@
                     <p class="mt-3.5 text-muted text-[15px] max-w-[56ch]">{{ __('Otium is an Independent Member of GGI, an international alliance of independent accounting, audit, tax, legal and financial advisory firms present in more than 120 countries. Membership gives our clients trusted local expertise anywhere they operate — without changing who they work with in Bolivia.') }}</p>
                 </div>
                 <div class="flex flex-col items-center gap-3.5 p-7.5 bg-soft border border-line text-center" data-aos="fade-left" data-aos-delay="100">
-                    <img src="{{ asset('images/ggi-independent-member.png') }}" alt="GGI Independent Member" class="max-w-[190px] h-auto">
+                    <img src="{{ asset('images/ggi-independent-member.png') }}" alt="GGI Independent Member" width="1000" height="319" loading="lazy" class="max-w-[190px] h-auto">
                     <span class="text-xs text-muted">{{ __('otium.com.bo es Independent Member de GGI') }}</span>
                 </div>
             </div>
@@ -125,7 +138,7 @@
                 @foreach ($benefits as $i => $b)
                 <div class="p-6 bg-white border border-line" data-aos="fade-up" data-aos-delay="{{ $i * 100 }}">
                     <span class="block mb-3 text-[11px] font-extrabold tracking-[.08em] text-primary">{{ $b['num'] }}</span>
-                    <h4 class="text-base font-bold leading-tight tracking-[-0.02em] mb-1.5">{{ $b['title'] }}</h4>
+                    <h3 class="text-base font-bold leading-tight tracking-[-0.02em] mb-1.5">{{ $b['title'] }}</h3>
                     <p class="text-muted text-[13px]">{{ $b['desc'] }}</p>
                 </div>
                 @endforeach
@@ -147,7 +160,7 @@
                 <p class="mt-3 text-sm leading-[1.7] text-muted max-w-[74ch]">We are here to help and support your success wherever your business takes you. For more information, visit GGI (<a href="https://www.ggi.com" target="_blank" rel="noopener" class="text-primary font-semibold hover:underline">www.ggi.com</a>) online.</p>
 
                 {{-- Wordmark exclusivo de esta página, junto al texto oficial — nunca en tarjetas, cartas ni publicidad (manual §4.4) --}}
-                <img src="{{ asset('images/ggi-wordmark.png') }}" alt="GGI — A Global Alliance of Independent Professional Firms"
+                <img src="{{ asset('images/ggi-wordmark.png') }}" alt="GGI — A Global Alliance of Independent Professional Firms" width="1500" height="167" loading="lazy"
                     class="block my-6.5 max-w-[280px] w-full h-auto">
 
                 <h3 class="text-lg font-bold leading-tight">About GGI – Disclaimer</h3>

@@ -1,6 +1,6 @@
 <x-layout
     title="Constitución y Formalización de Empresas en Bolivia | Otium"
-    description="Constitución de empresas en Bolivia: SEPREC, NIT, facturación electrónica y documentación organizada desde el primer día. Acompañamiento legal, contable y tributario."
+    description="Constitución de empresas en Bolivia: SEPREC, NIT, facturación electrónica y documentación ordenada desde el primer día, con acompañamiento contable."
 >
     @php
         $wa = env('WHATSAPP_NUMBER', '59170654104');
@@ -12,7 +12,7 @@
         $h2     = 'text-[clamp(28px,3.4vw,42px)] font-bold leading-[1.55] tracking-[-0.02em] mb-1.5';
         $desc   = 'max-w-[760px] text-[#4E4849] text-[17px] mb-4';
         $kicker = 'inline-flex items-center gap-2 mb-4.5 px-3 py-2 rounded-full text-xs uppercase tracking-[.12em] font-bold';
-        $btn    = 'inline-flex items-center gap-2.5 px-4.5 py-3.5 rounded-[14px] font-bold text-[15px] transition-all hover:-translate-y-px';
+        $btn    = 'inline-flex items-center gap-2.5 px-4.5 py-3.5 rounded-[14px] font-bold text-[15px] transition hover:-translate-y-px';
         $note   = 'mt-4 px-4.5 py-4 rounded-2xl border-l-4';
     @endphp
 
@@ -21,7 +21,7 @@
     <!-- Hero -->
     <section class="pt-32 pb-7 md:pt-36">
         <div class="container-2026 grid grid-cols-1 lg:grid-cols-[1.18fr_.82fr] gap-7 items-stretch">
-            <article class="{{ $card }} relative overflow-hidden p-5.5 md:p-9" data-aos="fade-up">
+            <article class="{{ $card }} relative overflow-hidden p-5.5 md:p-9">
                 <div class="{{ $kicker }} bg-primary/8 text-primary">OTIUM | {{ __('Constitución y Formalización') }}</div>
                 <h1 class="text-[clamp(36px,5vw,60px)] font-bold leading-[1.02] tracking-[-0.02em] max-w-[940px] mb-4.5">{{ __('Constituir una empresa no debería ser solo abrir un NIT.') }}</h1>
                 <p class="text-lg md:text-xl leading-[1.48] text-[#443D3E] max-w-[800px] mb-4">{{ __('Acompañamos el nacimiento formal de su empresa en Bolivia: coordinamos la parte legal con un estudio jurídico asociado y gestionamos registro comercial, NIT, configuración tributaria inicial, facturación y organización documental para empezar con una base clara.') }}</p>
@@ -34,7 +34,7 @@
                 </div>
             </article>
 
-            <aside class="{{ $card }} flex flex-col gap-4.5 p-5.5 md:p-7" data-aos="fade-left" data-aos-delay="100">
+            <aside class="{{ $card }} flex flex-col gap-4.5 p-5.5 md:p-7">
                 <div>
                     <div class="{{ $tag }}">{{ __('Punto de partida') }}</div>
                     <h2 class="text-[25px] font-bold leading-[1.55] tracking-[-0.02em] mb-2">{{ __('De proyecto a empresa lista para iniciar operaciones.') }}</h2>
@@ -201,7 +201,7 @@
                         [__('Repositorio documental básico'),         __('Documentos principales centralizados desde el inicio.')],
                         [__('Obligaciones iniciales identificadas'),  __('Lectura práctica de lo que la empresa debe considerar al comenzar actividades.')],
                         [__('Próximos pasos visibles'),               __('Permisos, registros o gestiones adicionales que podrían aplicar.')],
-                        [__('Continuidad posible con OTIUM'),         __('Contabilidad, gestión tributaria, laboral o gestión documental se contratan por separado.')],
+                        [__('Continuidad posible con Otium'),         __('Contabilidad, gestión tributaria, laboral o gestión documental se contratan por separado.')],
                     ]],
                 ] as $k => [$label, $kc, $items])
                 <article class="{{ $card }} p-5.5 md:p-6" data-aos="fade-up" data-aos-delay="{{ $k * 100 }}">
@@ -259,7 +259,7 @@
             </div>
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-4.5">
                 @foreach ([
-                    ['OTIUM', 'bg-primary/8 text-primary', [
+                    ['Otium', 'bg-primary/8 text-primary', [
                         [__('Coordina'), __('Articula el proceso societario con el estudio jurídico asociado y los registros principales.')],
                         [__('Gestiona'), __('SEPREC, NIT, configuración tributaria y set up inicial de facturación dentro del alcance.')],
                         [__('Organiza'), __('Centraliza los documentos principales y deja visibles los próximos pasos.')],
@@ -314,7 +314,7 @@
                         [__('Obligaciones descubiertas tarde'), __('Permisos o registros aparecen cuando la operación ya los necesita.')],
                         [__('Inicio reactivo'),                 __('La empresa responde a urgencias en lugar de seguir una ruta definida.')],
                     ]],
-                    [__('Con OTIUM'), 'bg-accent/12 text-[#17606d]', ['bg-primary', 'bg-secondary', 'bg-accent', 'bg-[#1F1617]'], [
+                    [__('Con Otium'), 'bg-accent/12 text-[#17606d]', ['bg-primary', 'bg-secondary', 'bg-accent', 'bg-[#1F1617]'], [
                         [__('Ruta coordinada'),         __('Societario, registro, tributación, facturación y documentos se conectan dentro del mismo proceso.')],
                         [__('Base documental'),         __('Los documentos principales quedan centralizados desde el inicio.')],
                         [__('Próximos pasos visibles'), __('Se identifican gestiones complementarias antes de convertirlas en una urgencia.')],

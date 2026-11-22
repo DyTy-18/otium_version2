@@ -7,6 +7,7 @@ use App\Models\Category;
 use App\Models\Post;
 use App\Models\Tag;
 use App\Models\User;
+use App\Support\WebpImage;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -85,7 +86,7 @@ class PostController extends Controller
 
         try {
             if ($request->hasFile('image')) {
-                $validated['image'] = $request->file('image')->store('posts', $imageDisk);
+                $validated['image'] = WebpImage::storeUpload($request->file('image'), 'posts', $imageDisk);
                 \Log::info('Imagen guardada', ['path' => $validated['image'], 'disk' => $imageDisk]);
             }
 
@@ -167,7 +168,7 @@ class PostController extends Controller
         try {
             if ($request->hasFile('image')) {
                 if ($post->image) Storage::disk($imageDisk)->delete($post->image);
-                $validated['image'] = $request->file('image')->store('posts', $imageDisk);
+                $validated['image'] = WebpImage::storeUpload($request->file('image'), 'posts', $imageDisk);
                 \Log::info('Imagen guardada', ['path' => $validated['image'], 'disk' => $imageDisk]);
             }
 

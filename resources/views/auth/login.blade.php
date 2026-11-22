@@ -4,6 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Iniciar Sesión — OTIUM Admin</title>
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -23,7 +25,7 @@
         </div>
 
         <div class="relative z-10 text-center text-white">
-            <img src="https://otium.com.bo/images/logo-otium.webp" alt="OTIUM" class="h-16 mx-auto mb-10 brightness-0 invert">
+            <img src="/images/logo-otium.svg" alt="Otium" class="h-16 mx-auto mb-10 brightness-0 invert">
             <h2 class="text-3xl font-bold mb-4">Panel Administrativo</h2>
             <p class="text-white/80 text-lg max-w-sm mx-auto leading-relaxed">
                 Gestione los mensajes de contacto, usuarios y el contenido de OTIUM desde un solo lugar.
@@ -52,7 +54,7 @@
 
             {{-- Logo móvil --}}
             <div class="lg:hidden text-center mb-8">
-                <img src="https://otium.com.bo/images/logo-otium.webp" alt="OTIUM" class="h-12 mx-auto">
+                <img src="/images/logo-otium.svg" alt="Otium" class="h-12 mx-auto">
             </div>
 
             <div class="mb-8">

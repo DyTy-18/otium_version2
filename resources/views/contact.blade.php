@@ -1,22 +1,25 @@
 <x-layout
-    title="Diagnóstico Gratuito | Otium"
-    description="Contacta a OTIUM Consultores para una consulta inicial gratuita. Estamos en La Paz y Santa Cruz, Bolivia. Respondemos en menos de 24 horas."
+    title="Diagnóstico gratuito para su empresa | Otium"
+    description="Una primera conversación sin costo para conocer su empresa y proponerle el servicio adecuado. La Paz y Santa Cruz, Bolivia."
 >
     <!-- Hero Section -->
     <section class="relative pt-32 pb-20 md:pt-48 md:pb-32 overflow-hidden text-white">
         <!-- Background Image -->
         <div class="absolute inset-0">
-            <img src="/images/meeting.png" alt="Contactanos" class="w-full h-full object-cover">
+            <img src="/images/meeting.webp" alt="" width="1024" height="1024" fetchpriority="high" class="w-full h-full object-cover">
             <div class="absolute inset-0 bg-gradient-to-r from-secondary/95 to-secondary/80"></div>
         </div>
 
         <div class="container mx-auto px-6 relative z-10 text-center">
-            <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight" data-aos="fade-up">
-                {{ __('Contactanos') }}
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
+                {{ __('Diagnóstico gratuito') }}
             </h1>
-            <p class="text-xl md:text-2xl text-white/90 mb-8 font-light max-w-3xl mx-auto" data-aos="fade-up"
-                data-aos-delay="100">
-                {{ __('Póngase en contacto con nuestro equipo para discutir cómo podemos ayudar a su negocio.') }}
+            <p class="text-xl md:text-2xl text-white/90 mb-8 font-light max-w-3xl mx-auto">
+                {{ __('Una primera conversación sin costo para conocer su empresa y proponerle el servicio adecuado.') }}
+            </p>
+            <p class="text-base md:text-lg text-white/85 max-w-2xl mx-auto">
+                {{ __('Si tiene un problema puntual que necesita resolver,') }}
+                <a href="{{ route('services.consultorio') }}" class="font-semibold text-white underline underline-offset-4 hover:no-underline">{{ __('conozca el Consultorio Otium') }}</a>.
             </p>
         </div>
     </section>
@@ -42,20 +45,25 @@
 
                         <form method="POST" action="{{ route('contact.store') }}" class="space-y-6">
                             @csrf
+                            {{-- Campo trampa contra spam: oculto para las personas, lo llenan los bots. --}}
+                            <div class="absolute -left-[9999px] w-px h-px overflow-hidden" aria-hidden="true">
+                                <label for="website">No llenar este campo</label>
+                                <input id="website" type="text" name="website" tabindex="-1" autocomplete="off">
+                            </div>
 
                             {{-- Row 1: Nombre + Empresa --}}
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 <div>
                                     <label for="name" class="block text-gray-700 font-medium mb-2">{{ __('Nombre completo') }}</label>
-                                    <input id="name" type="text" name="name" value="{{ old('name') }}"
-                                        @class(['w-full px-4 py-3 rounded-lg border focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all', 'border-red-400 bg-red-50' => $errors->has('name'), 'border-gray-300' => !$errors->has('name')])
+                                    <input id="name" type="text" name="name" autocomplete="name" value="{{ old('name') }}"
+                                        @class(['w-full px-4 py-3 rounded-lg border focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition', 'border-red-400 bg-red-50' => $errors->has('name'), 'border-gray-300' => !$errors->has('name')])
                                         placeholder="Juan Pérez">
                                     @error('name')<p class="text-red-600 text-sm mt-1">{{ $message }}</p>@enderror
                                 </div>
                                 <div>
                                     <label for="empresa" class="block text-gray-700 font-medium mb-2">{{ __('Empresa') }}</label>
-                                    <input id="empresa" type="text" name="empresa" value="{{ old('empresa') }}"
-                                        @class(['w-full px-4 py-3 rounded-lg border focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all', 'border-red-400 bg-red-50' => $errors->has('empresa'), 'border-gray-300' => !$errors->has('empresa')])
+                                    <input id="empresa" type="text" name="empresa" autocomplete="organization" value="{{ old('empresa') }}"
+                                        @class(['w-full px-4 py-3 rounded-lg border focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition', 'border-red-400 bg-red-50' => $errors->has('empresa'), 'border-gray-300' => !$errors->has('empresa')])
                                         placeholder="Mi Empresa S.R.L.">
                                     @error('empresa')<p class="text-red-600 text-sm mt-1">{{ $message }}</p>@enderror
                                 </div>
@@ -65,15 +73,15 @@
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 <div>
                                     <label for="cargo" class="block text-gray-700 font-medium mb-2">{{ __('Cargo') }}</label>
-                                    <input id="cargo" type="text" name="cargo" value="{{ old('cargo') }}"
-                                        @class(['w-full px-4 py-3 rounded-lg border focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all', 'border-red-400 bg-red-50' => $errors->has('cargo'), 'border-gray-300' => !$errors->has('cargo')])
+                                    <input id="cargo" type="text" name="cargo" autocomplete="organization-title" value="{{ old('cargo') }}"
+                                        @class(['w-full px-4 py-3 rounded-lg border focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition', 'border-red-400 bg-red-50' => $errors->has('cargo'), 'border-gray-300' => !$errors->has('cargo')])
                                         placeholder="Gerente General">
                                     @error('cargo')<p class="text-red-600 text-sm mt-1">{{ $message }}</p>@enderror
                                 </div>
                                 <div>
                                     <label for="ciudad" class="block text-gray-700 font-medium mb-2">{{ __('Ciudad') }}</label>
-                                    <input id="ciudad" type="text" name="ciudad" value="{{ old('ciudad') }}"
-                                        @class(['w-full px-4 py-3 rounded-lg border focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all', 'border-red-400 bg-red-50' => $errors->has('ciudad'), 'border-gray-300' => !$errors->has('ciudad')])
+                                    <input id="ciudad" type="text" name="ciudad" autocomplete="address-level2" value="{{ old('ciudad') }}"
+                                        @class(['w-full px-4 py-3 rounded-lg border focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition', 'border-red-400 bg-red-50' => $errors->has('ciudad'), 'border-gray-300' => !$errors->has('ciudad')])
                                         placeholder="La Paz">
                                     @error('ciudad')<p class="text-red-600 text-sm mt-1">{{ $message }}</p>@enderror
                                 </div>
@@ -83,15 +91,15 @@
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 <div>
                                     <label for="whatsapp" class="block text-gray-700 font-medium mb-2">WhatsApp</label>
-                                    <input id="whatsapp" type="tel" name="whatsapp" value="{{ old('whatsapp') }}"
-                                        @class(['w-full px-4 py-3 rounded-lg border focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all', 'border-red-400 bg-red-50' => $errors->has('whatsapp'), 'border-gray-300' => !$errors->has('whatsapp')])
+                                    <input id="whatsapp" type="tel" name="whatsapp" autocomplete="tel" value="{{ old('whatsapp') }}"
+                                        @class(['w-full px-4 py-3 rounded-lg border focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition', 'border-red-400 bg-red-50' => $errors->has('whatsapp'), 'border-gray-300' => !$errors->has('whatsapp')])
                                         placeholder="+591 7XXXXXXX">
                                     @error('whatsapp')<p class="text-red-600 text-sm mt-1">{{ $message }}</p>@enderror
                                 </div>
                                 <div>
                                     <label for="email" class="block text-gray-700 font-medium mb-2">{{ __('Correo electrónico') }}</label>
-                                    <input id="email" type="email" name="email" value="{{ old('email') }}"
-                                        @class(['w-full px-4 py-3 rounded-lg border focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all', 'border-red-400 bg-red-50' => $errors->has('email'), 'border-gray-300' => !$errors->has('email')])
+                                    <input id="email" type="email" name="email" autocomplete="email" spellcheck="false" value="{{ old('email') }}"
+                                        @class(['w-full px-4 py-3 rounded-lg border focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition', 'border-red-400 bg-red-50' => $errors->has('email'), 'border-gray-300' => !$errors->has('email')])
                                         placeholder="juan@empresa.com">
                                     @error('email')<p class="text-red-600 text-sm mt-1">{{ $message }}</p>@enderror
                                 </div>
@@ -102,7 +110,7 @@
                                 <div>
                                     <label for="empleados" class="block text-gray-700 font-medium mb-2">{{ __('Nº de empleados') }}</label>
                                     <select id="empleados" name="empleados"
-                                        @class(['w-full px-4 py-3 rounded-lg border focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all bg-white', 'border-red-400 bg-red-50' => $errors->has('empleados'), 'border-gray-300' => !$errors->has('empleados')])>
+                                        @class(['w-full px-4 py-3 rounded-lg border focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition bg-white', 'border-red-400 bg-red-50' => $errors->has('empleados'), 'border-gray-300' => !$errors->has('empleados')])>
                                         <option value="" disabled {{ old('empleados') ? '' : 'selected' }}>{{ __('Seleccionar…') }}</option>
                                         <option value="1-10"   {{ old('empleados') === '1-10'   ? 'selected' : '' }}>1 – 10</option>
                                         <option value="11-30"  {{ old('empleados') === '11-30'  ? 'selected' : '' }}>11 – 30</option>
@@ -114,11 +122,13 @@
                                 <div>
                                     <label for="preocupacion" class="block text-gray-700 font-medium mb-2">{{ __('Principal preocupación') }}</label>
                                     <select id="preocupacion" name="preocupacion"
-                                        @class(['w-full px-4 py-3 rounded-lg border focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all bg-white', 'border-red-400 bg-red-50' => $errors->has('preocupacion'), 'border-gray-300' => !$errors->has('preocupacion')])>
+                                        @class(['w-full px-4 py-3 rounded-lg border focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition bg-white', 'border-red-400 bg-red-50' => $errors->has('preocupacion'), 'border-gray-300' => !$errors->has('preocupacion')])>
                                         <option value="" disabled {{ old('preocupacion') ? '' : 'selected' }}>{{ __('Seleccionar…') }}</option>
                                         <option value="Impuestos"    {{ old('preocupacion') === 'Impuestos'    ? 'selected' : '' }}>{{ __('Impuestos') }}</option>
                                         <option value="Contabilidad" {{ old('preocupacion') === 'Contabilidad' ? 'selected' : '' }}>{{ __('Contabilidad') }}</option>
                                         <option value="Reportes"     {{ old('preocupacion') === 'Reportes'     ? 'selected' : '' }}>{{ __('Reportes') }}</option>
+                                        <option value="Laboral"      {{ old('preocupacion') === 'Laboral'      ? 'selected' : '' }}>{{ __('Laboral') }}</option>
+                                        <option value="Constitución de empresa" {{ old('preocupacion') === 'Constitución de empresa' ? 'selected' : '' }}>{{ __('Constitución de empresa') }}</option>
                                         <option value="Otro"         {{ old('preocupacion') === 'Otro'         ? 'selected' : '' }}>{{ __('Otro') }}</option>
                                     </select>
                                     @error('preocupacion')<p class="text-red-600 text-sm mt-1">{{ $message }}</p>@enderror
@@ -139,9 +149,9 @@
 
                     <!-- WhatsApp CTA -->
                     @php $wa = env('WHATSAPP_NUMBER', '59170654104'); @endphp
-                    <a href="https://wa.me/{{ $wa }}?text=Hola%2C%20me%20comunico%20desde%20el%20sitio%20web%20de%20OTIUM%20Consultores.%20Quisiera%20m%C3%A1s%20informaci%C3%B3n."
+                    <a href="https://wa.me/{{ $wa }}?text=Hola%2C%20me%20comunico%20desde%20el%20sitio%20web%20de%20Otium.%20Quisiera%20m%C3%A1s%20informaci%C3%B3n."
                         target="_blank" rel="noopener"
-                        class="flex items-center gap-4 p-5 rounded-2xl text-white font-semibold shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all mb-10"
+                        class="flex items-center gap-4 p-5 rounded-2xl text-white font-semibold shadow-lg hover:shadow-xl hover:-translate-y-1 transition mb-10"
                         style="background:#25D366;">
                         <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center shrink-0">
                             <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="currentColor">
@@ -189,7 +199,7 @@
                                 </svg>
                             </div>
                             <div>
-                                <h3 class="font-bold text-lg text-gray-900 mb-2">📍 La Paz</h3>
+                                <h3 class="flex items-center gap-1.5 font-bold text-lg text-gray-900 mb-2"><x-service-icon name="ubicacion" class="w-5 h-5 text-primary" /> La Paz</h3>
                                 <p class="text-gray-600 mb-3">San Miguel, Calle Ferrecio Nro. 1154 A<br>Bloque C 14 ·
                                     Edif. Munditoys Piso 4</p>
                                 <div class="space-y-1">
@@ -219,7 +229,7 @@
                                 </svg>
                             </div>
                             <div>
-                                <h3 class="font-bold text-lg text-gray-900 mb-2">📍 Santa Cruz</h3>
+                                <h3 class="flex items-center gap-1.5 font-bold text-lg text-gray-900 mb-2"><x-service-icon name="ubicacion" class="w-5 h-5 text-primary" /> Santa Cruz</h3>
                                 <p class="text-gray-600 mb-3">Equipetrol, Calle Los Lirios Nro. 100<br>Av. San Martín</p>
                                 <div class="space-y-1">
                                     <p class="text-gray-600 flex items-center gap-2"><span

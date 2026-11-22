@@ -12,7 +12,7 @@
         $h2   = 'text-[clamp(30px,3.5vw,44px)] font-bold leading-normal tracking-[-0.02em] mb-1';
         $desc = 'max-w-[720px] text-[#4E4849] text-[17px] mb-4';
         $head = 'flex flex-col md:flex-row md:items-end md:justify-between gap-3 md:gap-5 mb-5';
-        $btn  = 'inline-flex items-center gap-2.5 px-4.5 py-3.5 rounded-[14px] font-bold text-[15px] transition-all hover:-translate-y-px';
+        $btn  = 'inline-flex items-center gap-2.5 px-4.5 py-3.5 rounded-[14px] font-bold text-[15px] transition hover:-translate-y-px';
     @endphp
 
     <div class="text-[#1F1617] leading-normal" style="background: radial-gradient(circle at top right, rgba(84,186,199,.11), transparent 24%), radial-gradient(circle at top left, rgba(180,46,37,.055), transparent 25%), linear-gradient(180deg, #fbf9f8 0%, #f7f4f2 100%);">
@@ -20,7 +20,7 @@
     <!-- Hero -->
     <section class="pt-32 pb-7.5 md:pt-36">
         <div class="container-2026 grid grid-cols-1 lg:grid-cols-[1.12fr_.88fr] gap-7 items-stretch">
-            <article class="{{ $card }} relative overflow-hidden p-5.5 md:p-9.5" data-aos="fade-up">
+            <article class="{{ $card }} relative overflow-hidden p-5.5 md:p-9.5">
                 <span class="absolute -right-22 -bottom-29 w-60 h-60 rounded-full bg-[radial-gradient(circle,rgba(84,186,199,.18),rgba(84,186,199,0))] pointer-events-none"></span>
                 <div class="inline-flex items-center gap-2 mb-4.5 px-3 py-2 rounded-full bg-primary/8 text-primary text-xs uppercase tracking-[.12em] font-bold">OTIUM | {{ __('Auditoría') }}</div>
                 <h1 class="text-[clamp(38px,5vw,62px)] font-bold leading-[1.02] tracking-[-0.02em] mb-4.5 max-w-[830px]">
@@ -36,7 +36,7 @@
                 </div>
             </article>
 
-            <aside class="{{ $card }} flex flex-col gap-4.5 p-5.5 md:p-6.5" data-aos="fade-left" data-aos-delay="100">
+            <aside class="{{ $card }} flex flex-col gap-4.5 p-5.5 md:p-6.5">
                 <div>
                     <div class="text-[11px] uppercase tracking-[.12em] font-extrabold text-primary">{{ __('La lógica del trabajo') }}</div>
                     <h2 class="text-2xl font-bold leading-normal tracking-[-0.02em]">{{ __('De una preocupación a una conclusión sustentada') }}</h2>
@@ -167,7 +167,7 @@
                     <div class="{{ $tag }}">{{ __('Ámbitos de revisión') }}</div>
                     <h2 class="{{ $h2 }}">{{ __('El alcance se adapta al objetivo del encargo.') }}</h2>
                 </div>
-                <p class="{{ $desc }}">{{ __('No todas las auditorías buscan responder la misma pregunta. OTIUM puede estructurar trabajos específicos según la información y necesidad del cliente.') }}</p>
+                <p class="{{ $desc }}">{{ __('No todas las auditorías buscan responder la misma pregunta. Otium puede estructurar trabajos específicos según la información y necesidad del cliente.') }}</p>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4.5">
                 @foreach ([
@@ -297,11 +297,11 @@
                     <div class="{{ $tag }}">{{ __('Responsabilidades') }}</div>
                     <h2 class="{{ $h2 }}">{{ __('Una auditoría funciona mejor cuando el alcance y la información están claros.') }}</h2>
                 </div>
-                <p class="{{ $desc }}">{{ __('La revisión requiere coordinación. OTIUM ejecuta el trabajo técnico; la empresa facilita información, acceso y contexto para que la evidencia pueda ser evaluada.') }}</p>
+                <p class="{{ $desc }}">{{ __('La revisión requiere coordinación. Otium ejecuta el trabajo técnico; la empresa facilita información, acceso y contexto para que la evidencia pueda ser evaluada.') }}</p>
             </div>
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-4.5">
                 @foreach ([
-                    ['OTIUM', 'border-t-primary', 'bg-primary/10 text-primary', [
+                    ['Otium', 'border-t-primary', 'bg-primary/10 text-primary', [
                         __('Define y documenta el alcance acordado.'),
                         __('Prepara el requerimiento documental.'),
                         __('Ejecuta pruebas y revisiones según el encargo.'),
@@ -321,7 +321,7 @@
                     <div class="grid gap-2.5 mt-3.5">
                         @foreach ($items as $item)
                         <div class="grid grid-cols-[24px_1fr] gap-2.5 text-[#474142] text-sm">
-                            <i class="w-5.5 h-5.5 grid place-items-center rounded-lg not-italic font-extrabold {{ $check }}">✓</i>
+                            <i class="w-5.5 h-5.5 grid place-items-center rounded-lg not-italic font-extrabold {{ $check }}" aria-hidden="true">✓</i>
                             <span>{{ $item }}</span>
                         </div>
                         @endforeach

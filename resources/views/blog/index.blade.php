@@ -1,21 +1,21 @@
 <x-layout
     title="Blog — Finanzas, Impuestos y Tecnología"
-    description="Artículos y guías de OTIUM Consultores sobre contabilidad, tributación, auditoría y transformación digital para empresas en Bolivia."
+    description="Artículos y guías de Otium sobre contabilidad, tributación, auditoría y transformación digital para empresas en Bolivia."
 >
     {{-- Hero --}}
     <section class="relative pt-32 pb-20 md:pt-48 md:pb-28 overflow-hidden text-white">
         <div class="absolute inset-0">
-            <img src="/images/carousel_innovation.png" alt="Blog OTIUM" class="w-full h-full object-cover">
+            <img src="/images/carousel_innovation.webp" alt="" width="1024" height="1024" fetchpriority="high" class="w-full h-full object-cover">
             <div class="absolute inset-0 bg-gradient-to-r from-secondary/95 to-secondary/80"></div>
         </div>
         <div class="container mx-auto px-6 relative z-10 text-center">
-            <span class="inline-block text-white/80 font-semibold tracking-wider uppercase text-sm mb-4" data-aos="fade-up">
+            <span class="inline-block text-white/80 font-semibold tracking-wider uppercase text-sm mb-4">
                 {{ __('Conocimiento & Tendencias') }}
             </span>
-            <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight" data-aos="fade-up">
-                {{ __('Últimos Insights') }}
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
+                {{ __('Artículos sobre impuestos y contabilidad en Bolivia') }}
             </h1>
-            <p class="text-xl text-white/90 mb-8 font-light max-w-2xl mx-auto" data-aos="fade-up" data-aos-delay="100">
+            <p class="text-xl text-white/90 mb-8 font-light max-w-2xl mx-auto">
                 {{ __('Artículos sobre finanzas, auditoría, impuestos y transformación digital para empresas en Bolivia.') }}
             </p>
         </div>
@@ -59,18 +59,19 @@
                     <p class="text-gray-500">{{ __('Pronto compartiremos nuevos artículos.') }}</p>
                 </div>
             @else
+                <h2 class="sr-only">{{ __('Artículos') }}</h2>
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                     @foreach($posts as $post)
-                        <article class="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all hover:-translate-y-1 duration-300 cursor-pointer" data-aos="fade-up">
+                        <article class="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition hover:-translate-y-1 duration-300 cursor-pointer" data-aos="fade-up">
                             {{-- Imagen --}}
                             <a href="{{ route('blog.show', $post->slug) }}" class="block">
                                 @if($post->image)
                                     <div class="h-52 overflow-hidden">
-                                        <img src="{{ $post->image_url }}" alt="{{ $post->title }}"
+                                        <img src="{{ $post->image_url }}" alt="{{ $post->title }}" width="1600" height="900" loading="lazy"
                                              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                                     </div>
                                 @else
-                                    <div class="h-52 bg-linear-to-br from-primary/10 to-accent/10 flex items-center justify-center group-hover:from-primary/20 group-hover:to-accent/20 transition-all duration-300">
+                                    <div class="h-52 bg-linear-to-br from-primary/10 to-accent/10 flex items-center justify-center group-hover:from-primary/20 group-hover:to-accent/20 transition duration-300">
                                         <svg class="w-12 h-12 text-primary/30 group-hover:text-primary/50 transition-colors duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
                                         </svg>
@@ -109,7 +110,7 @@
                                     </div>
                                 @endif
 
-                                <span class="text-primary text-sm font-semibold inline-flex items-center gap-1 group-hover:gap-2 transition-all duration-300">
+                                <span class="text-primary text-sm font-semibold inline-flex items-center gap-1 group-hover:gap-2 transition-[gap] duration-300">
                                     {{ __('Leer más') }}
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>

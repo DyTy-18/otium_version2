@@ -30,7 +30,7 @@
                     {{-- Bloque: Elaborado --}}
                     <button type="button" @click="setMode('manual')"
                             class="group text-left bg-white rounded-2xl shadow-sm border-2 border-transparent
-                                   hover:border-primary hover:shadow-md transition-all duration-200 p-8 focus:outline-none">
+                                   hover:border-primary hover:shadow-md transition duration-200 p-8 focus:outline-none">
                         <div class="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors">
                             <svg class="w-7 h-7 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
@@ -57,7 +57,7 @@
                     {{-- Bloque: Subir Documento --}}
                     <button type="button" @click="setMode('document')"
                             class="group text-left bg-white rounded-2xl shadow-sm border-2 border-transparent
-                                   hover:border-primary hover:shadow-md transition-all duration-200 p-8 focus:outline-none">
+                                   hover:border-primary hover:shadow-md transition duration-200 p-8 focus:outline-none">
                         <div class="w-14 h-14 rounded-2xl bg-accent/10 flex items-center justify-center mb-6 group-hover:bg-accent/20 transition-colors">
                             <svg class="w-7 h-7 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"

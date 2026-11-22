@@ -30,6 +30,29 @@
     }
 }
 
+/* Foco visible para teclado en enlaces, botones y controles sin anillo propio.
+   Va fuera de las capas de Tailwind para que gane a outline-none / focus:outline-none.
+   Los campos de formulario mantienen su anillo focus:ring. */
+:where(a, button, summary, [role="button"], [tabindex]:not([tabindex="-1"])):focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+/* Movimiento reducido: sin animaciones ni transiciones para quien lo pidió en su sistema. */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+    [data-aos] {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}
+
 /* Custom Scrollbar */
 html {
     scroll-behavior: smooth;

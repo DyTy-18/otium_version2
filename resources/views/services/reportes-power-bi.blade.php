@@ -1,6 +1,6 @@
 <x-layout
-    title="Reportes Gerenciales con Power BI Bolivia | Dashboards Financieros | Otium"
-    description="Convertimos tu contabilidad en dashboards de Power BI para que tomes decisiones con datos reales. Bolivia — Santa Cruz y La Paz."
+    title="Reportes gerenciales con Power BI en Bolivia | Otium"
+    description="Convertimos su contabilidad en dashboards de Power BI para decidir con datos reales y conciliados. Santa Cruz y La Paz, Bolivia."
 >
     <!-- Hero Section -->
     <section class="relative pt-32 pb-20 md:pt-44 md:pb-28 overflow-hidden text-white bg-secondary">
@@ -9,15 +9,14 @@
 
         <div class="container mx-auto px-6 relative z-10">
             <div class="max-w-3xl text-left">
-                <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight" data-aos="fade-up">
-                    {{ __('Dashboards y reportes gerenciales') }}<span class="text-primary"> {{ __('que tu empresa entiende') }}</span>
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
+                    {{ __('Dashboards y reportes gerenciales') }}<span class="text-primary"> {{ __('que su empresa entiende') }}</span>
                 </h1>
-                <p class="text-xl md:text-2xl text-white/90 mb-10 leading-relaxed font-light" data-aos="fade-up" data-aos-delay="100">
+                <p class="text-xl md:text-2xl text-white/90 mb-10 leading-relaxed font-light">
                     {{ __('¿Tus datos están en diez archivos distintos y nadie los entiende en una reunión de directorio?') }}
                 </p>
                 <a href="{{ route('contact') }}"
-                    class="inline-block px-8 py-4 bg-primary text-white font-bold rounded-lg shadow-lg hover:bg-white hover:text-primary transition-all transform hover:-translate-y-1"
-                    data-aos="fade-up" data-aos-delay="200">
+                    class="inline-block px-8 py-4 bg-primary text-white font-bold rounded-lg shadow-lg hover:bg-white hover:text-primary transition transform hover:-translate-y-1">
                     {{ __('Solicitar Diagnóstico Gratuito') }}
                 </a>
             </div>
@@ -31,7 +30,7 @@
                 <div class="w-full md:w-1/2" data-aos="fade-right">
                     <div class="relative">
                         <div class="absolute inset-0 bg-purple-50 rounded-2xl transform translate-x-4 translate-y-4"></div>
-                        <img src="/images/otium/carousel/transformacion_digital.png" alt="Dashboard Power BI"
+                        <img src="/images/otium/carousel/transformacion_digital.webp" alt="Dashboard Power BI" width="1600" height="893" loading="lazy"
                             class="relative rounded-2xl shadow-xl w-full h-100 object-cover">
                     </div>
                 </div>
@@ -42,7 +41,7 @@
                         Tomamos datos de tu ERP, Excel, banco o cualquier fuente y los transformamos en un dashboard interactivo actualizado mensualmente — listo para tu reunión de directorio.
                     </p>
                     <p class="text-gray-600 text-lg leading-relaxed">
-                        En <strong class="text-secondary">OTIUM</strong> nos encargamos del diseño, la conexión de datos y la capacitación. Sin necesidad de un equipo de TI interno.
+                        En <strong class="text-secondary">Otium</strong> nos encargamos del diseño, la conexión de datos y la capacitación. Sin necesidad de un equipo de TI interno.
                     </p>
                 </div>
             </div>
@@ -54,42 +53,42 @@
         <div class="container mx-auto px-6">
             <h2 class="text-3xl font-bold text-gray-900 text-center mb-16" data-aos="fade-up">{{ __('Por qué elegir nuestros Dashboards') }}</h2>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-xl transition-all duration-300 border-t-4 border-primary" data-aos="fade-up">
+                <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-xl transition duration-300 border-t-4 border-primary" data-aos="fade-up">
                     <div class="w-14 h-14 bg-red-50 rounded-lg flex items-center justify-center mb-6 text-primary">
                         <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
                     </div>
                     <h3 class="text-xl font-bold text-gray-900 mb-3">{{ __('KPIs en tiempo real') }}</h3>
                     <p class="text-gray-600">Ventas, costos, rentabilidad y liquidez visibles en una sola pantalla actualizada.</p>
                 </div>
-                <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-xl transition-all duration-300 border-t-4 border-primary" data-aos="fade-up" data-aos-delay="100">
+                <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-xl transition duration-300 border-t-4 border-primary" data-aos="fade-up" data-aos-delay="100">
                     <div class="w-14 h-14 bg-red-50 rounded-lg flex items-center justify-center mb-6 text-primary">
                         <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"/></svg>
                     </div>
                     <h3 class="text-xl font-bold text-gray-900 mb-3">{{ __('Conexión de múltiples fuentes') }}</h3>
                     <p class="text-gray-600">Integramos SAP, Odoo, Excel, SQL y más en un único modelo de datos coherente.</p>
                 </div>
-                <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-xl transition-all duration-300 border-t-4 border-primary" data-aos="fade-up" data-aos-delay="200">
+                <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-xl transition duration-300 border-t-4 border-primary" data-aos="fade-up" data-aos-delay="200">
                     <div class="w-14 h-14 bg-red-50 rounded-lg flex items-center justify-center mb-6 text-primary">
                         <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
                     </div>
                     <h3 class="text-xl font-bold text-gray-900 mb-3">{{ __('Actualización automática') }}</h3>
                     <p class="text-gray-600">El dashboard se actualiza solo, sin enviar archivos manualmente cada mes.</p>
                 </div>
-                <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-xl transition-all duration-300 border-t-4 border-primary" data-aos="fade-up" data-aos-delay="300">
+                <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-xl transition duration-300 border-t-4 border-primary" data-aos="fade-up" data-aos-delay="300">
                     <div class="w-14 h-14 bg-red-50 rounded-lg flex items-center justify-center mb-6 text-primary">
                         <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
                     </div>
                     <h3 class="text-xl font-bold text-gray-900 mb-3">{{ __('Acceso desde cualquier dispositivo') }}</h3>
                     <p class="text-gray-600">Consulta tu información desde celular, tablet o computadora en cualquier momento.</p>
                 </div>
-                <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-xl transition-all duration-300 border-t-4 border-primary" data-aos="fade-up" data-aos-delay="400">
+                <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-xl transition duration-300 border-t-4 border-primary" data-aos="fade-up" data-aos-delay="400">
                     <div class="w-14 h-14 bg-red-50 rounded-lg flex items-center justify-center mb-6 text-primary">
                         <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"/></svg>
                     </div>
                     <h3 class="text-xl font-bold text-gray-900 mb-3">{{ __('Reportes personalizados por área') }}</h3>
                     <p class="text-gray-600">Dashboards distintos para gerencia, finanzas, ventas y operaciones según lo que cada área necesita ver.</p>
                 </div>
-                <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-xl transition-all duration-300 border-t-4 border-primary" data-aos="fade-up" data-aos-delay="500">
+                <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-xl transition duration-300 border-t-4 border-primary" data-aos="fade-up" data-aos-delay="500">
                     <div class="w-14 h-14 bg-red-50 rounded-lg flex items-center justify-center mb-6 text-primary">
                         <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
                     </div>
@@ -110,7 +109,7 @@
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
                     </div>
                     <div>
-                        <h4 class="text-xl font-bold text-gray-900 mb-1">Dashboard financiero mensual</h4>
+                        <h3 class="text-xl font-bold text-gray-900 mb-1">Dashboard financiero mensual</h3>
                         <p class="text-gray-600">Reporte visual actualizado con los KPIs más importantes para la toma de decisiones ejecutivas.</p>
                     </div>
                 </div>
@@ -119,7 +118,7 @@
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
                     </div>
                     <div>
-                        <h4 class="text-xl font-bold text-gray-900 mb-1">KPIs por área: ventas, costos, tesorería, tributario</h4>
+                        <h3 class="text-xl font-bold text-gray-900 mb-1">KPIs por área: ventas, costos, tesorería, tributario</h3>
                         <p class="text-gray-600">Indicadores diferenciados por área para que cada gerente vea exactamente lo que necesita.</p>
                     </div>
                 </div>
@@ -128,7 +127,7 @@
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
                     </div>
                     <div>
-                        <h4 class="text-xl font-bold text-gray-900 mb-1">Integración con SAP, Odoo o Excel existente</h4>
+                        <h3 class="text-xl font-bold text-gray-900 mb-1">Integración con SAP, Odoo o Excel existente</h3>
                         <p class="text-gray-600">Conectamos Power BI con tu sistema actual sin necesidad de migrar datos ni cambiar herramientas.</p>
                     </div>
                 </div>
@@ -137,7 +136,7 @@
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
                     </div>
                     <div>
-                        <h4 class="text-xl font-bold text-gray-900 mb-1">Acceso en tiempo real desde cualquier dispositivo</h4>
+                        <h3 class="text-xl font-bold text-gray-900 mb-1">Acceso en tiempo real desde cualquier dispositivo</h3>
                         <p class="text-gray-600">Consulta tu dashboard desde celular, tablet o computadora con acceso seguro por usuario.</p>
                     </div>
                 </div>
@@ -146,7 +145,7 @@
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
                     </div>
                     <div>
-                        <h4 class="text-xl font-bold text-gray-900 mb-1">Capacitación para el equipo gerencial</h4>
+                        <h3 class="text-xl font-bold text-gray-900 mb-1">Capacitación para el equipo gerencial</h3>
                         <p class="text-gray-600">Entrenamiento para que tu equipo interprete y use el dashboard con autonomía desde el primer mes.</p>
                     </div>
                 </div>
@@ -253,7 +252,7 @@
                 {{ __('Contactanos hoy para una demo gratuita con tus propios datos.') }}
             </p>
             <div class="flex flex-col sm:flex-row justify-center gap-4" data-aos="fade-up" data-aos-delay="200">
-                <a href="{{ route('contact') }}" class="px-10 py-4 bg-primary text-white rounded-lg font-bold shadow-xl hover:bg-white hover:text-primary transition-all duration-300">{{ __('Solicitar Demo') }}</a>
+                <a href="{{ route('contact') }}" class="px-10 py-4 bg-primary text-white rounded-lg font-bold shadow-xl hover:bg-white hover:text-primary transition duration-300">{{ __('Solicitar Demo') }}</a>
             </div>
         </div>
     </section>

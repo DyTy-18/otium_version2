@@ -1,7 +1,6 @@
 <x-layout
-    title="{{ __('Doing Business in Bolivia | Instala tu empresa con Otium') }}"
-    description="{{ __('Empresas extranjeras que operan en Bolivia: constitución legal, NIT, cumplimiento tributario y contabilidad. Otium te acompaña desde el primer día y en tu idioma.') }}"
-    ogImage="/images/otium/hero/hero.png"
+    title="{{ __('Doing Business in Bolivia: cómo instalar su empresa | Otium') }}"
+    description="{{ __('Lo que necesita una empresa extranjera para operar en Bolivia: constitución, NIT, impuestos y contabilidad, con acompañamiento en su idioma.') }}"
 >
     <!-- Hero -->
     <section class="relative pt-32 pb-20 md:pt-44 md:pb-28 overflow-hidden text-white bg-accent">
@@ -10,27 +9,27 @@
 
         <div class="container mx-auto px-6 relative z-10">
             <div class="max-w-3xl">
-                <nav class="flex items-center gap-2 text-sm text-white/60 mb-5" data-aos="fade-up">
+                <nav class="flex items-center gap-2 text-sm text-white/60 mb-5">
                     <a href="{{ route('international') }}" class="hover:text-white transition-colors">{{ __('International') }}</a>
                     <span>/</span>
                     <span class="text-white/90">{{ __('Doing Business in Bolivia') }}</span>
                 </nav>
-                <div class="flex items-center gap-2 mb-4" data-aos="fade-up">
+                <div class="flex items-center gap-2 mb-4">
                     <span class="text-sm font-semibold uppercase tracking-wider text-white/70">Bolivia · Santa Cruz · La Paz</span>
                 </div>
-                <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight" data-aos="fade-up" data-aos-delay="50">
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
                     {{ __('Doing Business in Bolivia') }}
                 </h1>
-                <p class="text-xl md:text-2xl text-white/90 mb-8 leading-relaxed font-light" data-aos="fade-up" data-aos-delay="100">
+                <p class="text-xl md:text-2xl text-white/90 mb-8 leading-relaxed font-light">
                     {{ __('Tu socio local experto para constitución legal, cumplimiento tributario, contabilidad y nómina — desde el primer día y en tu idioma.') }}
                 </p>
-                <div class="flex flex-col sm:flex-row gap-4" data-aos="fade-up" data-aos-delay="150">
+                <div class="flex flex-col sm:flex-row gap-4">
                     <a href="{{ route('contact') }}"
-                        class="inline-block px-8 py-4 bg-primary text-white font-bold rounded-lg shadow-lg hover:bg-white hover:text-primary transition-all transform hover:-translate-y-1 text-center">
+                        class="inline-block px-8 py-4 bg-primary text-white font-bold rounded-lg shadow-lg hover:bg-white hover:text-primary transition transform hover:-translate-y-1 text-center">
                         {{ __('Agendar Consulta Gratuita') }}
                     </a>
                     <a href="{{ route('services.constitucion-empresas') }}"
-                        class="inline-block px-8 py-4 border-2 border-white/50 text-white font-semibold rounded-lg hover:bg-white/10 transition-all text-center">
+                        class="inline-block px-8 py-4 border-2 border-white/50 text-white font-semibold rounded-lg hover:bg-white/10 transition text-center">
                         {{ __('Constitución de Empresas') }}
                     </a>
                 </div>
@@ -105,7 +104,7 @@
                 <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100 flex gap-5" data-aos="fade-up">
                     <div class="text-2xl font-bold text-accent/30 shrink-0 leading-none pt-1">{{ $step['num'] }}</div>
                     <div>
-                        <h4 class="text-lg font-bold text-gray-900 mb-2">{{ $step['title'] }}</h4>
+                        <h3 class="text-lg font-bold text-gray-900 mb-2">{{ $step['title'] }}</h3>
                         <p class="text-gray-600 text-sm leading-relaxed">{{ $step['desc'] }}</p>
                     </div>
                 </div>
@@ -188,7 +187,7 @@
                     <div class="flex items-center gap-4">
                         <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white font-bold text-sm">KS</div>
                         <div>
-                            <h4 class="font-bold text-gray-900">Karan Sharma</h4>
+                            <p class="font-bold text-gray-900">Karan Sharma</p>
                             <p class="text-xs text-gray-500">Propietario, Sabor de la India</p>
                         </div>
                     </div>
@@ -199,7 +198,7 @@
                     <div class="flex items-center gap-4">
                         <div class="w-12 h-12 bg-secondary rounded-full flex items-center justify-center text-white font-bold text-sm">SC</div>
                         <div>
-                            <h4 class="font-bold text-gray-900">Stefano Ciccioriccio</h4>
+                            <p class="font-bold text-gray-900">Stefano Ciccioriccio</p>
                             <p class="text-xs text-gray-500">Partner, Ciccioriccio e Associati</p>
                         </div>
                     </div>
@@ -275,11 +274,11 @@
             </p>
             <div class="flex flex-col sm:flex-row justify-center gap-4" data-aos="fade-up" data-aos-delay="200">
                 <a href="{{ route('contact') }}"
-                    class="px-10 py-4 bg-primary text-white rounded-lg font-bold shadow-xl hover:bg-white hover:text-primary transition-all duration-300">
+                    class="px-10 py-4 bg-primary text-white rounded-lg font-bold shadow-xl hover:bg-white hover:text-primary transition duration-300">
                     {{ __('Agendar Consulta Gratuita') }}
                 </a>
                 <a href="{{ route('services.constitucion-empresas') }}"
-                    class="px-10 py-4 border-2 border-white/50 text-white rounded-lg font-semibold hover:bg-white/10 transition-all duration-300">
+                    class="px-10 py-4 border-2 border-white/50 text-white rounded-lg font-semibold hover:bg-white/10 transition duration-300">
                     {{ __('Detalles de Constitución de Empresas') }}
                 </a>
             </div>

@@ -1,5 +1,5 @@
 <x-layout
-    title="Revalúo Técnico y Gestión Digital de Activos Fijos Bolivia | Otium"
+    title="Revalúo técnico de activos fijos en Bolivia | Otium"
     description="Inventario físico, etiquetado QR, análisis contable y base patrimonial digital para empresas en Bolivia. Control de activos fijos con respaldo técnico."
 >
     @php
@@ -13,7 +13,7 @@
         $h3     = 'text-[1.17em] font-bold leading-normal tracking-[-0.02em] mb-2';
         $desc   = 'max-w-[720px] text-[#4E4849] text-[17px] mb-4';
         $kicker = 'inline-flex items-center gap-2 mb-3.5 px-3 py-2 rounded-full text-xs uppercase tracking-[.12em] font-bold';
-        $btn    = 'inline-flex items-center gap-2.5 px-4.5 py-3.5 rounded-[14px] font-bold text-[15px] transition-all hover:-translate-y-px';
+        $btn    = 'inline-flex items-center gap-2.5 px-4.5 py-3.5 rounded-[14px] font-bold text-[15px] transition hover:-translate-y-px';
         $dots   = ['bg-primary', 'bg-secondary', 'bg-accent', 'bg-[#1F1617]'];
         $grey   = ['bg-[#b6b6b7]', 'bg-[#b6b6b7]', 'bg-[#b6b6b7]', 'bg-[#b6b6b7]'];
     @endphp
@@ -23,7 +23,7 @@
     <!-- Hero -->
     <section class="pt-32 pb-7 md:pt-36">
         <div class="container-2026 grid grid-cols-1 lg:grid-cols-[1.2fr_.8fr] gap-7 items-stretch">
-            <article class="{{ $card }} relative overflow-hidden p-5.5 md:p-8.5" data-aos="fade-up">
+            <article class="{{ $card }} relative overflow-hidden p-5.5 md:p-8.5">
                 <div class="{{ $kicker }} mb-4.5 bg-primary/8 text-primary">OTIUM | {{ __('ACTIVOS FIJOS') }}</div>
                 <h1 class="text-[clamp(34px,5vw,58px)] font-bold leading-[1.02] tracking-[-0.02em] mb-4.5">{{ __('Sepa qué activos tiene, dónde están y qué información los respalda.') }}</h1>
                 <p class="text-lg md:text-xl leading-[1.45] text-[#443D3E] max-w-[780px] mb-4">{{ __('Ordenamos los activos fijos de su empresa desde una mirada física, documental, contable y técnica: inventario, etiquetado QR, conciliación de registros, revalúo cuando corresponde y una base digital para control posterior.') }}</p>
@@ -36,10 +36,10 @@
                 </div>
             </article>
 
-            <aside class="{{ $card }} flex flex-col gap-4.5 p-5.5 md:p-6.5" data-aos="fade-left" data-aos-delay="100">
+            <aside class="{{ $card }} flex flex-col gap-4.5 p-5.5 md:p-6.5">
                 <div>
                     <div class="text-xs uppercase tracking-[.12em] text-primary font-bold">{{ __('Una sola base patrimonial') }}</div>
-                    <h3 class="text-2xl font-bold leading-normal tracking-[-0.02em] mt-1.5 mb-2">{{ __('Cuatro miradas que deben coincidir') }}</h3>
+                    <h2 class="text-2xl font-bold leading-normal tracking-[-0.02em] mt-1.5 mb-2">{{ __('Cuatro miradas que deben coincidir') }}</h2>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
                     @foreach ([
@@ -191,7 +191,7 @@
                     <h3 class="{{ $h3 }}">{{ $title }}</h3>
                     <div class="grid gap-2.5 mt-3">
                         @foreach ($items as $item)
-                        <div class="grid grid-cols-[22px_1fr] gap-2.5 text-sm text-[#474142]"><i class="not-italic text-accent font-extrabold">✓</i><div>{{ $item }}</div></div>
+                        <div class="grid grid-cols-[22px_1fr] gap-2.5 text-sm text-[#474142]"><i class="not-italic text-accent font-extrabold" aria-hidden="true">✓</i><div>{{ $item }}</div></div>
                         @endforeach
                     </div>
                 </article>
@@ -303,11 +303,11 @@
             <div class="mb-4.5" data-aos="fade-up">
                 <div class="{{ $tag }}">{{ __('Responsabilidades claras') }}</div>
                 <h2 class="{{ $h2 }}">{{ __('El proyecto funciona mejor cuando campo, documentos y decisiones tienen responsables.') }}</h2>
-                <p class="{{ $desc }}">{{ __('OTIUM ejecuta y documenta el trabajo acordado; la empresa facilita accesos, registros e interlocutores para validar la información.') }}</p>
+                <p class="{{ $desc }}">{{ __('Otium ejecuta y documenta el trabajo acordado; la empresa facilita accesos, registros e interlocutores para validar la información.') }}</p>
             </div>
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-4.5">
                 @foreach ([
-                    ['OTIUM', 'bg-primary/8 text-primary', __('Ejecutamos el proceso definido'), [
+                    ['Otium', 'bg-primary/8 text-primary', __('Ejecutamos el proceso definido'), [
                         [__('Relevamos e identificamos'),     __('Ejecutamos inventario, registro y etiquetado de los activos incluidos.')],
                         [__('Revisamos y conciliamos'),       __('Cruzamos documentos y registros contables con la evidencia física.')],
                         [__('Coordinamos criterio técnico'),  __('Incorporamos especialistas externos cuando la naturaleza del activo lo exige.')],
@@ -344,7 +344,7 @@
                 <div class="inline-flex items-center gap-2 mb-4 px-3 py-2 rounded-full bg-primary/10 text-primary text-xs font-extrabold tracking-[.12em] uppercase">{{ __('Cuando el caso requiere un tratamiento especial') }}</div>
                 <h3 class="{{ $h3 }}">{{ __('Algunos trabajos necesitan especialistas o un alcance separado.') }}</h3>
                 <p class="text-[#5F5A5B] max-w-[960px] mb-4">{{ __('Peritajes judiciales, tasaciones con efectos legales o regulatorios específicos, certificaciones técnicas especializadas, regularización legal de propiedad, trámites ante entidades públicas, reparaciones, mantenimiento físico o desarrollo de sistemas a medida no forman parte automática de este servicio.') }}</p>
-                <div class="mt-4 px-4.5 py-4 rounded-2xl bg-primary/6 border-l-4 border-primary text-[#6B2E2A]"><strong>{{ __('Valoración especializada:') }}</strong> {{ __('cuando el tipo de activo lo requiere —por ejemplo maquinaria industrial, surtidores, inmuebles, vehículos, instalaciones o equipos especializados— OTIUM coordina la participación de peritos o técnicos del área. Su alcance y costo se definen según el caso.') }}</div>
+                <div class="mt-4 px-4.5 py-4 rounded-2xl bg-primary/6 border-l-4 border-primary text-[#6B2E2A]"><strong>{{ __('Valoración especializada:') }}</strong> {{ __('cuando el tipo de activo lo requiere —por ejemplo maquinaria industrial, surtidores, inmuebles, vehículos, instalaciones o equipos especializados— Otium coordina la participación de peritos o técnicos del área. Su alcance y costo se definen según el caso.') }}</div>
             </div>
         </div>
     </section>
@@ -365,7 +365,7 @@
                         [__('Responsabilidad poco visible'),  __('No siempre está claro dónde está el activo o quién lo utiliza.')],
                         [__('Control reactivo'),              __('Las diferencias aparecen cuando ya se necesita la información.')],
                     ]],
-                    [__('Con OTIUM'), 'bg-accent/12 text-[#17606d]', $dots, [
+                    [__('Con Otium'), 'bg-accent/12 text-[#17606d]', $dots, [
                         [__('Bienes identificados'),   __('Cada activo incluido cuenta con un registro y código de referencia.')],
                         [__('Información conciliada'), __('Las diferencias entre campo, documentos y contabilidad quedan visibles.')],
                         [__('Evidencia organizada'),   __('Fotografías y respaldos quedan relacionados con una base común.')],

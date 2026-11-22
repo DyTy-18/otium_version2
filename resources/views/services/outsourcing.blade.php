@@ -14,22 +14,22 @@
         <div class="container-2026 relative z-10">
             <div class="grid grid-cols-1 lg:grid-cols-[1.08fr_.92fr] gap-9 lg:gap-18 items-center">
                 <div>
-                    <span class="inline-block mb-3 text-xs font-bold uppercase tracking-[.105em] text-primary" data-aos="fade-up">OTIUM | {{ __('Outsourcing Contable Digital') }}</span>
-                    <h1 class="text-[clamp(46px,6vw,78px)] font-extrabold leading-[1.08] tracking-[-0.02em] text-black max-w-[800px]" data-aos="fade-up" data-aos-delay="50">
+                    <span class="inline-block mb-3 text-xs font-bold uppercase tracking-[.105em] text-primary">OTIUM | {{ __('Outsourcing Contable Digital') }}</span>
+                    <h1 class="text-[clamp(46px,6vw,78px)] font-extrabold leading-[1.08] tracking-[-0.02em] text-black max-w-[800px]">
                         {{ __('Su contabilidad debería cerrar el mes con información') }} <span class="text-primary">{{ __('ordenada, conciliada y disponible.') }}</span>
                     </h1>
-                    <p class="mt-6 text-muted text-[clamp(17px,1.45vw,20px)] max-w-[720px]" data-aos="fade-up" data-aos-delay="100">
+                    <p class="mt-6 text-muted text-[clamp(17px,1.45vw,20px)] max-w-[720px]">
                         {{ __('Asumimos el registro, revisión y seguimiento contable mensual de su empresa, integrando gestión tributaria y una estructura documental en SharePoint para que la información tenga respaldo, trazabilidad y continuidad.') }}
                     </p>
-                    <div class="flex flex-wrap gap-3 mt-8" data-aos="fade-up" data-aos-delay="150">
+                    <div class="flex flex-wrap gap-3 mt-8">
                         <x-svc.btn href="#proceso">{{ __('Ver cómo trabajamos') }} ↓</x-svc.btn>
                         <x-svc.btn href="#entregables" variant="secondary">{{ __('Ver entregables') }}</x-svc.btn>
                     </div>
-                    <div class="flex gap-2.5 items-start mt-6.5 max-w-[720px] text-sm text-muted" data-aos="fade-up" data-aos-delay="200">
+                    <div class="flex gap-2.5 items-start mt-6.5 max-w-[720px] text-sm text-muted">
                         <span class="text-accent text-base leading-tight">●</span>
                         <span><b class="text-black">{{ __('No se trata solo de registrar.') }}</b> {{ __('El servicio organiza el flujo mensual: qué información entra, dónde se documenta, qué se concilia, qué se observa y qué recibe la administración.') }}</span>
                     </div>
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 mt-7" aria-label="{{ __('Diferenciales principales') }}" data-aos="fade-up" data-aos-delay="250">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 mt-7" aria-label="{{ __('Diferenciales principales') }}">
                         @foreach ([
                             [__('Gestión tributaria incluida'), __('Contabilidad e impuestos dentro del mismo proceso mensual.')],
                             [__('SharePoint documental'), __('Respaldos y reportes centralizados en la nube.')],
@@ -111,7 +111,7 @@
                     @endforeach
                 </div>
                 <div class="mt-5 px-4 py-3.5 border-l-4 border-accent bg-accent/8 text-muted text-[13px]">
-                    <strong class="text-black">{{ __('Objetivo de cierre:') }}</strong> {{ __('cuando la empresa entrega extractos y documentación regularmente y existe una contraparte administrativa activa, OTIUM puede trabajar con el día 10 del mes siguiente como fecha objetivo de cierre. La fecha concreta depende de la operación y de la entrega oportuna de la información.') }}
+                    <strong class="text-black">{{ __('Objetivo de cierre:') }}</strong> {{ __('cuando la empresa entrega extractos y documentación regularmente y existe una contraparte administrativa activa, Otium puede trabajar con el día 10 del mes siguiente como fecha objetivo de cierre. La fecha concreta depende de la operación y de la entrega oportuna de la información.') }}
                 </div>
             </x-svc.process>
         </div>
@@ -129,7 +129,7 @@
                 :label="__('Arquitectura digital del outsourcing contable')"
                 :nodes="[
                     ['label' => __('Entrada'),       'title' => __('Documentos + sistemas'),                'desc' => __('Facturas, bancos, comprobantes, planillas, reportes y accesos.')],
-                    ['label' => __('Trabajo OTIUM'), 'title' => __('SharePoint + contabilidad + revisión'), 'desc' => __('Organización, registro, conciliación, control y seguimiento.')],
+                    ['label' => __('Trabajo Otium'), 'title' => __('SharePoint + contabilidad + revisión'), 'desc' => __('Organización, registro, conciliación, control y seguimiento.')],
                     ['label' => __('Salida'),        'title' => __('Cierre + reportes + respaldo'),         'desc' => __('Estados financieros, observaciones, pendientes y archivo trazable.')],
                 ]" />
         </div>
@@ -165,7 +165,7 @@
     <!-- Responsabilidades -->
     <section id="responsabilidades" class="py-16 md:py-22 bg-white scroll-mt-24">
         <div class="container-2026">
-            <x-svc.section-head :eyebrow="__('Responsabilidades')" :title="__('Una contabilidad mensual ordenada necesita coordinación entre OTIUM y su empresa.')">
+            <x-svc.section-head :eyebrow="__('Responsabilidades')" :title="__('Una contabilidad mensual ordenada necesita coordinación entre Otium y su empresa.')">
                 {{ __('El mejor resultado se logra cuando existe una contraparte administrativa que entrega información regularmente y ayuda a resolver las aclaraciones del día a día.') }}
             </x-svc.section-head>
             <x-svc.responsibilities
@@ -201,7 +201,7 @@
     <section id="cambio" class="py-16 md:py-22 bg-white">
         <div class="container-2026">
             <x-svc.section-head :eyebrow="__('Qué cambia para el cliente')" :title="__('El valor se ve en la forma de cerrar y reconstruir la información.')">
-                {{ __('OTIUM no promete eliminar todo riesgo contable o tributario. El objetivo es que el proceso mensual sea más ordenado, trazable y visible para la administración.') }}
+                {{ __('Otium no promete eliminar todo riesgo contable o tributario. El objetivo es que el proceso mensual sea más ordenado, trazable y visible para la administración.') }}
             </x-svc.section-head>
             <x-svc.change :pairs="[
                 [__('Documentos repartidos entre personas, correos, chats y carpetas.'), __('Documentación contable centralizada y organizada en SharePoint.')],

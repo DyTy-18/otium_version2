@@ -27,6 +27,9 @@ Route::get('/lang/{locale}', function (string $locale) {
 // Rutas públicas
 // ─────────────────────────────────────────
 Route::get('/', fn () => view('welcome'))->name('home');
+// Inicio nuevo en prueba (noindex). Cuando se apruebe, reemplaza a 'welcome'.
+Route::get('/inicio-v2', fn () => view('welcome-v2'))->name('home.v2');
+Route::get('/inicio-v3', fn () => view('welcome-v3'))->name('home.v3');
 Route::get('/servicios', fn () => view('services.index'))->name('services.index');
 Route::get('/servicios/outsourcing-contable', fn () => view('services.outsourcing'))->name('services.outsourcing');
 Route::get('/servicios/gestion-tributaria', fn () => view('services.gestion-tributaria'))->name('services.gestion-tributaria');
@@ -38,6 +41,8 @@ Route::get('/servicios/outsourcing-laboral', fn () => view('services.outsourcing
 Route::get('/servicios/consultoria-empresarial', fn () => view('services.consultoria'))->name('services.consultoria');
 Route::get('/servicios/revaluo-activos-fijos', fn () => view('services.revaluo-activos'))->name('services.revaluo-activos');
 Route::get('/servicios/constitucion-empresas', fn () => view('services.constitucion-empresas'))->name('services.constitucion-empresas');
+Route::get('/servicios/consultorio', fn () => view('services.consultorio-otium'))->name('services.consultorio');
+Route::get('/servicios/advisory', fn () => view('services.advisory'))->name('services.advisory');
 // Legacy redirects
 Route::redirect('/servicios/sharepoint-documental', '/servicios/sharepoint', 301);
 Route::redirect('/servicios/consultoria', '/servicios/consultoria-empresarial', 301);
@@ -52,7 +57,10 @@ Route::get('/international-support', fn () => view('international-support'))->na
 
 // Contacto
 Route::get('/diagnostico-gratuito', fn () => view('contact'))->name('contact');
-Route::post('/diagnostico-gratuito', [ContactController::class, 'store'])->name('contact.store');
+// Máximo 5 envíos cada 10 minutos por IP (protección contra spam).
+Route::post('/diagnostico-gratuito', [ContactController::class, 'store'])
+    ->middleware('throttle:5,10')
+    ->name('contact.store');
 
 // Blog público
 Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');

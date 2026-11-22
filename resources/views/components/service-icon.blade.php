@@ -15,7 +15,13 @@
         'sharepoint'           => '<path d="M3.5 7.3c0-.9.7-1.6 1.6-1.6h4l1.7 1.9h8c.9 0 1.6.7 1.6 1.6v7.8c0 .9-.7 1.6-1.6 1.6H5.1c-.9 0-1.6-.7-1.6-1.6Z"/><path d="M12 16V10"/><path d="M9.3 12.3 12 9.6l2.7 2.7"/>',
         'revaluo'              => '<path d="M12 3 20 7.5v9L12 21 4 16.5v-9Z"/><path d="M12 12v9"/><path d="M4 7.5 12 12l8-4.5"/>',
         'quickbooks'           => '<rect x="4" y="5" width="16" height="11" rx="1"/><path d="M2.5 19h19"/><path d="M8 12.5l2.5-2.5 2 2 3.5-3.5"/>',
-        'ubicacion'            => '<path d="M12 21s7-6.5 7-11.5a7 7 0 0 0-14 0C5 14.5 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.3"/>',
+        // Íconos nuevos (entrega 2026-11-20, 4_marca/iconos_nuevos.svg.html)
+        'consultorio'          => '<path d="M4 5h16v10H9l-5 4V5Z"/><path d="M8 9h8M8 12h5"/>',
+        'advisory'             => '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/>',
+        'internacional'        => '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/>',
+        'caub'                 => '<path d="M3 9.5 12 4l9 5.5M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/>',
+        'profesionales'        => '<path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/>',
+        'ubicacion'            =>'<path d="M12 21s7-6.5 7-11.5a7 7 0 0 0-14 0C5 14.5 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.3"/>',
     ];
 @endphp
 <svg {{ $attributes->merge(['class' => 'w-6 h-6']) }} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{!! $paths[$name] ?? '' !!}</svg>

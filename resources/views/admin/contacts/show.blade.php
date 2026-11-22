@@ -96,7 +96,7 @@
                     @if($contact->whatsapp ?? $contact->phone)
                     @php
                         $waPhone = preg_replace('/\D/', '', $contact->whatsapp ?? $contact->phone);
-                        $waText  = urlencode("Hola {$contact->name}, soy del equipo de OTIUM Consultores. Me comunico con usted en respuesta a su solicitud.");
+                        $waText  = urlencode("Hola {$contact->name}, soy del equipo de Otium. Me comunico con usted en respuesta a su solicitud.");
                     @endphp
                     <a href="https://wa.me/{{ $waPhone }}?text={{ $waText }}"
                        target="_blank" rel="noopener"

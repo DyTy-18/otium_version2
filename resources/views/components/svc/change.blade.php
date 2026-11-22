@@ -9,7 +9,7 @@
             <strong>{{ $before }}</strong>
         </div>
         <div class="p-6 border-t-4 border-accent">
-            <span class="block mb-2 text-[10px] font-extrabold uppercase tracking-widest text-[#2e8792]">{{ __('Con OTIUM') }}</span>
+            <span class="block mb-2 text-[10px] font-extrabold uppercase tracking-widest text-[#2e8792]">{{ __('Con Otium') }}</span>
             <strong>{{ $after }}</strong>
         </div>
     </div>

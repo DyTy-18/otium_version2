@@ -1,7 +1,6 @@
 <x-layout
-    title="{{ __('International Support | Otium coordina tu operación fuera de Bolivia') }}"
-    description="{{ __('Tu equipo en Bolivia, con acceso directo a especialistas de GGI en más de 120 países. Coordinación centralizada, sin perder a tu contacto de siempre.') }}"
-    ogImage="/images/otium/hero/hero.png"
+    title="{{ __('International Support con GGI | Otium') }}"
+    description="{{ __('Su equipo en Bolivia, con acceso a especialistas de GGI en más de 120 países. Coordinación centralizada con un solo contacto.') }}"
 >
     @php
         $wa = env('WHATSAPP_NUMBER', '59170654104');
@@ -13,19 +12,19 @@
         <div class="absolute -right-14 top-0 w-72 h-3 bg-secondary -skew-x-[28deg] pointer-events-none"></div>
 
         <div class="container-2026 relative z-10">
-            <nav class="flex items-center gap-1.5 mb-4 text-xs text-muted" aria-label="Breadcrumb" data-aos="fade-up">
+            <nav class="flex items-center gap-1.5 mb-4 text-xs text-muted" aria-label="Breadcrumb">
                 <a href="{{ route('international') }}" class="hover:text-primary transition-colors">International</a>
                 <span class="text-mid">/</span>
                 <span class="text-black font-bold">International Support</span>
             </nav>
-            <span class="inline-block mb-3 text-xs font-bold uppercase tracking-[.105em] text-primary" data-aos="fade-up">{{ __('Empresas bolivianas con operación fuera de Bolivia') }}</span>
-            <h1 class="text-[clamp(38px,5vw,58px)] font-extrabold leading-[1.08] tracking-[-0.02em] text-black max-w-3xl" data-aos="fade-up" data-aos-delay="50">
+            <span class="inline-block mb-3 text-xs font-bold uppercase tracking-[.105em] text-primary">{{ __('Empresas bolivianas con operación fuera de Bolivia') }}</span>
+            <h1 class="text-[clamp(38px,5vw,58px)] font-extrabold leading-[1.08] tracking-[-0.02em] text-black max-w-3xl">
                 {{ __('International Support') }}
             </h1>
-            <p class="mt-5.5 text-muted text-base md:text-lg max-w-[660px]" data-aos="fade-up" data-aos-delay="100">
+            <p class="mt-5.5 text-muted text-base md:text-lg max-w-[660px]">
                 {{ __('Tu equipo en Bolivia, con acceso directo a especialistas de GGI en más de 120 países — coordinación centralizada, sin perder a tu contacto de siempre.') }}
             </p>
-            <div class="flex flex-wrap gap-3 mt-7.5" data-aos="fade-up" data-aos-delay="150">
+            <div class="flex flex-wrap gap-3 mt-7.5">
                 <a href="{{ $waSupport }}" target="_blank" rel="noopener"
                     class="inline-flex items-center justify-center gap-2 min-h-12 px-5.5 bg-primary border border-primary text-white text-sm font-bold hover:bg-[#98261f] hover:border-[#98261f] transition-colors">
                     {{ __('Agendar Consulta Gratuita') }}
@@ -163,7 +162,7 @@
                     <a href="{{ route('international') }}#ggi" class="inline-flex gap-1.5 mt-4 text-[13px] font-bold text-primary hover:underline">{{ __('Ver Global Reach through GGI') }} →</a>
                 </div>
                 <div class="flex flex-col items-center gap-3 p-6.5 bg-white border border-line text-center" data-aos="fade-left" data-aos-delay="100">
-                    <img src="{{ asset('images/ggi-independent-member.png') }}" alt="GGI Independent Member" class="max-w-[180px] h-auto">
+                    <img src="{{ asset('images/ggi-independent-member.png') }}" alt="GGI Independent Member" width="1000" height="319" loading="lazy" class="max-w-[180px] h-auto">
                     <span class="text-xs text-muted">{{ __('Sin testimonios propios todavía — sección a sumar cuando existan casos con la red GGI.') }}</span>
                 </div>
             </div>

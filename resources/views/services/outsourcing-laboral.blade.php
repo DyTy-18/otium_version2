@@ -1,5 +1,5 @@
 <x-layout
-    title="Administración Laboral Bolivia | Planillas y Entidades | Otium"
+    title="Administración laboral y planillas en Bolivia | Otium"
     description="Planillas, declaraciones ante Ministerio de Trabajo, Caja de Salud y Gestora, contratos, finiquitos y respaldo digital en SharePoint para empresas en Bolivia."
 >
     @php
@@ -12,7 +12,7 @@
         $h2     = 'text-[clamp(28px,3.4vw,42px)] font-bold leading-normal tracking-[-0.02em] mb-1';
         $desc   = 'max-w-[720px] text-[#4E4849] text-[17px] mb-4';
         $kicker = 'inline-flex items-center gap-2 px-3 py-2 rounded-full text-xs uppercase tracking-[.12em] font-bold';
-        $btn    = 'inline-flex items-center gap-2.5 px-4.5 py-3.5 rounded-[14px] font-bold text-[15px] transition-all hover:-translate-y-px';
+        $btn    = 'inline-flex items-center gap-2.5 px-4.5 py-3.5 rounded-[14px] font-bold text-[15px] transition hover:-translate-y-px';
         $dots   = ['bg-primary', 'bg-secondary', 'bg-accent', 'bg-[#1F1617]'];
         $dots5  = ['bg-primary', 'bg-secondary', 'bg-brand-light', 'bg-accent', 'bg-[#1F1617]'];
     @endphp
@@ -22,10 +22,10 @@
     <!-- Hero -->
     <section class="pt-32 pb-7 md:pt-36">
         <div class="container-2026 grid grid-cols-1 lg:grid-cols-[1.2fr_.8fr] gap-7 items-stretch">
-            <article class="{{ $card }} relative overflow-hidden p-5.5 md:p-8.5" data-aos="fade-up">
+            <article class="{{ $card }} relative overflow-hidden p-5.5 md:p-8.5">
                 <div class="{{ $kicker }} mb-4.5 bg-primary/8 text-primary">OTIUM | {{ __('Administración Laboral') }}</div>
                 <h1 class="text-[clamp(34px,5vw,58px)] font-bold leading-[1.02] tracking-[-0.02em] mb-4.5">{{ __('Administrar personal no debería convertirse en perseguir planillas, vencimientos y documentos.') }}</h1>
-                <p class="text-lg md:text-xl leading-[1.45] text-[#443D3E] max-w-[780px] mb-4">{{ __('OTIUM administra su proceso laboral mensual para que la empresa tenga control sobre planillas, obligaciones, documentación y pendientes, con información ordenada y visible para gerencia.') }}</p>
+                <p class="text-lg md:text-xl leading-[1.45] text-[#443D3E] max-w-[780px] mb-4">{{ __('Otium administra su proceso laboral mensual para que la empresa tenga control sobre planillas, obligaciones, documentación y pendientes, con información ordenada y visible para gerencia.') }}</p>
                 <div class="flex flex-wrap gap-3.5 mt-6.5">
                     <a href="#proceso" class="{{ $btn }} bg-[#1F1617] text-white hover:bg-[#0d090a]">{{ __('Así trabajamos') }}</a>
                     <a href="#entregables" class="{{ $btn }} bg-accent/12 text-[#175864] hover:bg-accent/18">{{ __('Qué recibe cada mes') }}</a>
@@ -35,7 +35,7 @@
                 </div>
             </article>
 
-            <aside class="{{ $card }} flex flex-col gap-4.5 p-5.5 md:p-6.5" data-aos="fade-left" data-aos-delay="100">
+            <aside class="{{ $card }} flex flex-col gap-4.5 p-5.5 md:p-6.5">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
                     @foreach ([
                         ['8',    __('Pasos de control en el ciclo mensual')],
@@ -71,7 +71,7 @@
             <div class="mb-4.5" data-aos="fade-up">
                 <div class="{{ $tag }}">{{ __('Qué resolvemos') }}</div>
                 <h2 class="{{ $h2 }}">{{ __('La gestión laboral se complica cuando todo depende de recordatorios, archivos dispersos y personas clave.') }}</h2>
-                <p class="{{ $desc }}">{{ __('OTIUM convierte tareas aisladas en un proceso mensual con responsables, evidencia, seguimiento y visibilidad para la empresa.') }}</p>
+                <p class="{{ $desc }}">{{ __('Otium convierte tareas aisladas en un proceso mensual con responsables, evidencia, seguimiento y visibilidad para la empresa.') }}</p>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4.5">
                 @foreach ([
@@ -100,7 +100,7 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4.5">
                 @foreach ([
                     [__('Novedades'),    __('Recibimos y ordenamos la información del período'), __('Altas, bajas, ausencias, vacaciones, cambios, remuneraciones y demás novedades relevantes.')],
-                    [__('Planilla'),     __('Calculamos o revisamos'),                           __('OTIUM puede preparar la planilla completa o revisar la elaborada por el cliente, según la modalidad contratada.')],
+                    [__('Planilla'),     __('Calculamos o revisamos'),                           __('Otium puede preparar la planilla completa o revisar la elaborada por el cliente, según la modalidad contratada.')],
                     [__('Obligaciones'), __('Preparamos y presentamos cuando corresponde'),       __('Ministerio de Trabajo / OVT, Gestora, Caja de Salud y RC-IVA dependientes, dentro del alcance acordado.')],
                     [__('Evidencia'),    __('Documentamos lo realizado'),                        __('Conservamos constancias, respaldos y documentación para que el proceso sea entendible y reconstruible.')],
                     [__('Seguimiento'),  __('Mantenemos visibles los pendientes'),               __('Identificamos documentación faltante, responsabilidades, próximas acciones y vencimientos.')],
@@ -196,20 +196,20 @@
                 <div class="inline-flex gap-2 p-1.5 mb-5 rounded-full bg-[#F7F4F2] border border-[#E6E1DE]" role="tablist" aria-label="{{ __('Modalidades del servicio') }}">
                     @foreach ($modes as $key => $mode)
                     <button type="button" role="tab" @click="tab = '{{ $key }}'" :aria-selected="tab === '{{ $key }}'"
-                        class="px-4 py-3 rounded-full font-bold cursor-pointer transition-all"
+                        class="px-4 py-3 rounded-full font-bold cursor-pointer transition"
                         :class="tab === '{{ $key }}' ? 'bg-white text-[#1F1617] shadow-[0_6px_14px_rgba(31,22,23,.08)]' : 'bg-transparent text-[#5F5A5B]'">{{ $mode['label'] }}</button>
                     @endforeach
                 </div>
                 @foreach ($modes as $key => $mode)
                 <div x-show="tab === '{{ $key }}'" @if (! $loop->first) style="display:none" @endif role="tabpanel">
                     <div class="grid grid-cols-1 lg:grid-cols-2 gap-4.5">
-                        @foreach ([[__('Qué hace OTIUM'), '✓', $mode['otium']], [__('Qué necesita del cliente'), '•', $mode['client']]] as [$title, $mark, $items])
+                        @foreach ([[__('Qué hace Otium'), '✓', $mode['otium']], [__('Qué necesita del cliente'), '•', $mode['client']]] as [$title, $mark, $items])
                         <div class="p-4.5 rounded-[18px] bg-[#F7F4F2] border border-[#E6E1DE]">
-                            <h4 class="text-lg font-bold tracking-[-0.02em] mb-2">{{ $title }}</h4>
+                            <h3 class="text-lg font-bold tracking-[-0.02em] mb-2">{{ $title }}</h3>
                             <div class="grid gap-2.5 mt-3">
                                 @foreach ($items as $item)
                                 <div class="grid grid-cols-[22px_1fr] gap-2.5 text-sm text-[#474142]">
-                                    <i class="not-italic text-accent font-extrabold">{{ $mark }}</i><span>{{ $item }}</span>
+                                    <i class="not-italic text-accent font-extrabold" aria-hidden="true">{{ $mark }}</i><span>{{ $item }}</span>
                                 </div>
                                 @endforeach
                             </div>
@@ -256,7 +256,7 @@
                             @endforeach
                         </tbody>
                     </table>
-                    <div class="mt-4.5 px-4.5 py-4 rounded-2xl bg-accent/10 border-l-4 border-accent text-[#28525A]"><strong>{{ __('Alternativa:') }}</strong> {{ __('cuando SharePoint no forma parte del alcance, OTIUM puede estructurar ciertos controles en Excel preparado a medida.') }}</div>
+                    <div class="mt-4.5 px-4.5 py-4 rounded-2xl bg-accent/10 border-l-4 border-accent text-[#28525A]"><strong>{{ __('Alternativa:') }}</strong> {{ __('cuando SharePoint no forma parte del alcance, Otium puede estructurar ciertos controles en Excel preparado a medida.') }}</div>
                 </article>
                 <article class="{{ $card }} p-5.5 md:p-6" data-aos="fade-left" data-aos-delay="100">
                     <h3 class="text-[1.17em] font-bold tracking-[-0.02em] mb-2">{{ __('Lo que este modelo hace posible') }}</h3>
@@ -292,7 +292,7 @@
                         __('Actividades realizadas y obligaciones preparadas / presentadas.'),
                         __('Altas, bajas y novedades relevantes del período.'),
                         __('Trámites abiertos, documentos faltantes y decisiones requeridas.'),
-                        __('Pendientes del cliente, pendientes OTIUM y próximos vencimientos.'),
+                        __('Pendientes del cliente, pendientes Otium y próximos vencimientos.'),
                     ]],
                     [__('Evidencia y controles según alcance'), null, [
                         __('Planillas y constancias.'),
@@ -324,11 +324,11 @@
             <div class="mb-4.5" data-aos="fade-up">
                 <div class="{{ $tag }}">{{ __('Responsabilidades claras') }}</div>
                 <h2 class="{{ $h2 }}">{{ __('Trabajamos junto a su empresa sin confundir roles.') }}</h2>
-                <p class="{{ $desc }}">{{ __('OTIUM administra el proceso contratado; el empleador conserva las decisiones y responsabilidades que le son propias. Esa claridad hace que el servicio funcione mejor.') }}</p>
+                <p class="{{ $desc }}">{{ __('Otium administra el proceso contratado; el empleador conserva las decisiones y responsabilidades que le son propias. Esa claridad hace que el servicio funcione mejor.') }}</p>
             </div>
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-4.5">
                 @foreach ([
-                    ['OTIUM', 'bg-primary/8 text-primary', __('Nos hacemos cargo del proceso operativo acordado'), [
+                    ['Otium', 'bg-primary/8 text-primary', __('Nos hacemos cargo del proceso operativo acordado'), [
                         [__('Preparamos o revisamos'),   __('Planillas, obligaciones y documentación según alcance.')],
                         [__('Controlamos y presentamos'), __('Seguimos el calendario y efectuamos presentaciones cuando corresponda.')],
                         [__('Documentamos y reportamos'), __('Conservamos evidencia y entregamos visibilidad sobre la gestión.')],
@@ -386,7 +386,7 @@
                         [__('Dependencia de una persona'),__('El conocimiento operativo se concentra y cuesta reconstruirlo.')],
                         [__('Pendientes poco visibles'),  __('Gerencia debe preguntar para saber qué falta o qué sigue.')],
                     ]],
-                    [__('Con OTIUM'), 'bg-accent/12 text-[#17606d]', $dots, [
+                    [__('Con Otium'), 'bg-accent/12 text-[#17606d]', $dots, [
                         [__('Proceso estructurado'), __('El ciclo mensual tiene una secuencia de trabajo definida.')],
                         [__('Seguimiento continuo'), __('Obligaciones, documentación y próximos pasos se mantienen visibles.')],
                         [__('Evidencia organizada'), __('Constancias y respaldos quedan documentados según el modelo acordado.')],

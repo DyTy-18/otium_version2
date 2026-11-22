@@ -12,7 +12,7 @@ $classes = match($type) {
 <div
     x-data="{ show: true }"
     x-show="show"
-    x-transition:leave="transition ease-in duration-300"
+    x-transition:leave="transition ease-out duration-300"
     x-transition:leave-start="opacity-100"
     x-transition:leave-end="opacity-0"
     class="border rounded-lg p-4 mb-6 flex items-center justify-between {{ $classes }}"

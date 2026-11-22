@@ -1,11 +1,17 @@
 @props([
     'title'       => 'Otium | Outsourcing Contable Digital Bolivia · Santa Cruz · La Paz',
     'description' => 'Firma boliviana especializada en outsourcing contable, auditoría integral y transformación digital para medianas y grandes empresas.',
-    'ogImage'     => '/images/hero-corporate.png',
+    'ogImage'     => '/images/og/otium-og.jpg',
+    'headerOverlay' => false, // header blanco sobre un hero oscuro
+    'noindex'     => false,   // páginas de prueba que Google no debe indexar
 ])
 @php
     $pageTitle = str_contains($title, 'Otium') ? $title : $title . ' | Otium';
     $canonical = url()->current();
+    // Redes sociales (WhatsApp, LinkedIn, Facebook) solo cargan og:image con URL absoluta.
+    $ogImageUrl = str_starts_with($ogImage, 'http') ? $ogImage : url($ogImage);
+    // /blog?tag= y /blog?categoria= repiten el contenido de /blog.
+    $noindex = $noindex || (request()->routeIs('blog.index') && request()->hasAny(['tag', 'categoria']));
 @endphp
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="scroll-smooth">
@@ -16,29 +22,34 @@
     <title>{{ $pageTitle }}</title>
     <meta name="description" content="{{ $description }}">
     <link rel="canonical" href="{{ $canonical }}">
-    <link rel="icon" href="/images/logo-otium.webp" type="image/webp">
+    @if($noindex)
+    <meta name="robots" content="noindex, follow">
+    @endif
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
     <!-- Open Graph -->
     <meta property="og:type"        content="website">
     <meta property="og:url"         content="{{ $canonical }}">
     <meta property="og:title"       content="{{ $pageTitle }}">
     <meta property="og:description" content="{{ $description }}">
-    <meta property="og:image"       content="{{ $ogImage }}">
+    <meta property="og:image"       content="{{ $ogImageUrl }}">
     <meta property="og:locale"      content="es_BO">
-    <meta property="og:site_name"   content="OTIUM Consultores">
+    <meta property="og:site_name"   content="Otium">
 
     <!-- Twitter Card -->
     <meta name="twitter:card"        content="summary_large_image">
     <meta name="twitter:title"       content="{{ $pageTitle }}">
     <meta name="twitter:description" content="{{ $description }}">
-    <meta name="twitter:image"       content="{{ $ogImage }}">
+    <meta name="twitter:image"       content="{{ $ogImageUrl }}">
 
     <!-- Schema.org LocalBusiness -->
     <script type="application/ld+json">
     {
         "@@context": "https://schema.org",
         "@@type": "AccountingService",
-        "name": "OTIUM Consultores",
+        "name": "Otium",
         "url": "{{ config('app.url') }}",
         "logo": "{{ config('app.url') }}/images/logo-otium.webp",
         "description": "{{ $description }}",
@@ -75,9 +86,14 @@
 
 <body class="font-sans antialiased text-gray-800 bg-brand-light">
 
-    <x-header />
+    <a href="#main-content"
+       class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-white focus:text-gray-900 focus:font-semibold focus:shadow-lg">
+        {{ __('Saltar al contenido') }}
+    </a>
 
-    <main>
+    <x-header :overlay="$headerOverlay" />
+
+    <main id="main-content" tabindex="-1" class="outline-none">
         {{ $slot }}
     </main>
 
@@ -96,7 +112,7 @@
         {{-- Blog: último artículo --}}
         @if($latestPost)
         <div class="relative flex items-center gap-3 group">
-            <span class="absolute right-full mr-3 opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all duration-300 bg-gray-900 text-white text-sm font-medium px-4 py-2 rounded-xl shadow-lg whitespace-nowrap pointer-events-none">
+            <span class="absolute right-full mr-3 opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition duration-300 bg-gray-900 text-white text-sm font-medium px-4 py-2 rounded-xl shadow-lg whitespace-nowrap pointer-events-none">
                 {{ Str::limit($latestPost->title, 40) }}
             </span>
             <a href="{{ route('blog.show', $latestPost->slug) }}"
@@ -113,10 +129,10 @@
 
         {{-- WhatsApp --}}
         <div class="relative flex items-center gap-3 group">
-            <span class="absolute right-full mr-3 opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all duration-300 bg-gray-900 text-white text-sm font-medium px-4 py-2 rounded-xl shadow-lg whitespace-nowrap pointer-events-none">
+            <span class="absolute right-full mr-3 opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition duration-300 bg-gray-900 text-white text-sm font-medium px-4 py-2 rounded-xl shadow-lg whitespace-nowrap pointer-events-none">
                 Escríbenos por WhatsApp
             </span>
-            <a href="https://wa.me/{{ $wa }}?text=Hola%2C%20me%20comunico%20desde%20el%20sitio%20web%20de%20OTIUM%20Consultores.%20Quisiera%20m%C3%A1s%20informaci%C3%B3n."
+            <a href="https://wa.me/{{ $wa }}?text=Hola%2C%20me%20comunico%20desde%20el%20sitio%20web%20de%20Otium.%20Quisiera%20m%C3%A1s%20informaci%C3%B3n."
                target="_blank" rel="noopener" aria-label="Contactar por WhatsApp"
                class="relative w-14 h-14 rounded-full shadow-xl flex items-center justify-center transition-transform hover:scale-110 duration-300"
                style="background:#25D366;">

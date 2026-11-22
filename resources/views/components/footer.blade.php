@@ -4,7 +4,7 @@
 
             <!-- Brand -->
             <div>
-                <img src="/images/logo-otium.webp" alt="OTIUM" class="h-6.5 w-auto mb-3">
+                <img src="/images/logo-otium.svg" alt="Otium" width="91" height="26" loading="lazy" class="h-6.5 w-auto mb-3">
                 <p class="text-[13px] max-w-[34ch] opacity-85">
                     {{ __('Expertos en outsourcing contable, auditoría y transformación digital. Impulsando el crecimiento de empresas en Bolivia y el mundo.') }}
                 </p>
@@ -12,7 +12,7 @@
 
             <!-- Servicios -->
             <div>
-                <h5 class="text-[11.5px] font-bold uppercase tracking-[.08em] opacity-70 mb-3">{{ __('Servicios') }}</h5>
+                <h2 class="text-[11.5px] font-bold uppercase tracking-[.08em] opacity-70 mb-3">{{ __('Servicios') }}</h2>
                 <ul class="text-[13px] leading-normal opacity-85 space-y-2">
                     <li><a href="{{ route('services.index') }}" class="hover:underline">{{ __('Ver todos') }}</a></li>
                     {{-- Misma lista que el catálogo (config/services_catalog.php) --}}
@@ -29,7 +29,7 @@
 
             <!-- Compañía -->
             <div>
-                <h5 class="text-[11.5px] font-bold uppercase tracking-[.08em] opacity-70 mb-3">{{ __('Compañía') }}</h5>
+                <h2 class="text-[11.5px] font-bold uppercase tracking-[.08em] opacity-70 mb-3">{{ __('Compañía') }}</h2>
                 <ul class="text-[13px] leading-normal opacity-85 space-y-2">
                     <li><a href="{{ route('about') }}" class="hover:underline">{{ __('Nosotros') }}</a></li>
                     <li><a href="{{ route('blog.index') }}" class="hover:underline">{{ __('Blog') }}</a></li>
@@ -40,7 +40,7 @@
 
             <!-- Contacto -->
             <div>
-                <h5 class="text-[11.5px] font-bold uppercase tracking-[.08em] opacity-70 mb-3">{{ __('Contacto') }}</h5>
+                <h2 class="text-[11.5px] font-bold uppercase tracking-[.08em] opacity-70 mb-3">{{ __('Contacto') }}</h2>
                 <ul class="text-[13px] leading-normal opacity-85 space-y-2">
                     <li><a href="mailto:info@otium.com.bo" class="hover:underline">info@otium.com.bo</a></li>
                     <li>La Paz — San Miguel, Calle Ferrecio Nro. 1154 A, Bloque C 14, Edif. Munditoys Piso 4<br>+591 72505583 · +591 2 2792824</li>
@@ -50,7 +50,7 @@
         </div>
 
         <div class="flex flex-col sm:flex-row flex-wrap items-start sm:items-center justify-between gap-3.5 pt-4 pb-5 border-t border-ink/18 text-xs">
-            <span class="opacity-85">&copy; {{ date('Y') }} OTIUM Consultores. {{ __('Todos los derechos reservados.') }}</span>
+            <span class="opacity-85">&copy; {{ date('Y') }} Otium. {{ __('Todos los derechos reservados.') }}</span>
             <div class="flex items-center gap-4">
                 <span class="opacity-85">Independent Member of GGI</span>
                 <a href="https://www.linkedin.com/company/otiumbo/" target="_blank" rel="noopener" aria-label="LinkedIn"
@@ -59,7 +59,7 @@
                 </a>
                 <a href="{{ route('international') }}" aria-label="GGI Independent Member"
                     class="inline-flex bg-white rounded-lg px-3 py-2 shadow-[0_8px_20px_-10px_rgba(4,48,58,.45)]">
-                    <img src="{{ asset('images/ggi-independent-member.png') }}" alt="GGI Independent Member" class="h-5.5 w-auto block">
+                    <img src="{{ asset('images/ggi-independent-member.png') }}" alt="GGI Independent Member" width="1000" height="319" loading="lazy" class="h-5.5 w-auto block">
                 </a>
             </div>
         </div>

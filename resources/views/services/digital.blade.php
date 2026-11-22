@@ -10,17 +10,15 @@
 
         <div class="container mx-auto px-6 relative z-10">
             <div class="max-w-3xl text-left">
-                <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight" data-aos="fade-up">
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
                     Transformación<span class="text-primary"> Digital</span>
                 </h1>
-                <p class="text-xl md:text-2xl text-white/90 mb-10 leading-relaxed font-light" data-aos="fade-up"
-                    data-aos-delay="100">
+                <p class="text-xl md:text-2xl text-white/90 mb-10 leading-relaxed font-light">
                     La contabilidad y la gestión financiera tradicionales están cambiando rápidamente con las nuevas
                     tecnologías.
                 </p>
                 <a href="{{ route('contact') }}"
-                    class="inline-block px-8 py-4 bg-primary text-white font-bold rounded-lg shadow-lg hover:bg-white hover:text-primary transition-all transform hover:-translate-y-1"
-                    data-aos="fade-up" data-aos-delay="200">
+                    class="inline-block px-8 py-4 bg-primary text-white font-bold rounded-lg shadow-lg hover:bg-white hover:text-primary transition transform hover:-translate-y-1">
                     Solicitar Diagnóstico Gratuito
                 </a>
             </div>
@@ -35,7 +33,7 @@
                     <div class="relative">
                         <div class="absolute inset-0 bg-teal-50 rounded-2xl transform translate-x-4 translate-y-4">
                         </div>
-                        <img src="/images/otium/carousel/transformacion_digital.png" alt="Eficiencia y Modernidad"
+                        <img src="/images/otium/carousel/transformacion_digital.webp" alt="Eficiencia y Modernidad" width="1600" height="893" loading="lazy"
                             class="relative rounded-2xl shadow-xl w-full h-[400px] object-cover">
                     </div>
                 </div>
@@ -65,7 +63,7 @@
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                 <!-- Card 1 -->
-                <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-xl transition-all duration-300 border-t-4 border-primary"
+                <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-xl transition duration-300 border-t-4 border-primary"
                     data-aos="fade-up">
                     <div class="w-14 h-14 bg-red-50 rounded-lg flex items-center justify-center mb-6 text-primary">
                         <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -80,7 +78,7 @@
                 </div>
 
                 <!-- Card 2 -->
-                <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-xl transition-all duration-300 border-t-4 border-primary"
+                <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-xl transition duration-300 border-t-4 border-primary"
                     data-aos="fade-up" data-aos-delay="100">
                     <div class="w-14 h-14 bg-red-50 rounded-lg flex items-center justify-center mb-6 text-primary">
                         <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -94,7 +92,7 @@
                 </div>
 
                 <!-- Card 3 -->
-                <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-xl transition-all duration-300 border-t-4 border-primary"
+                <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-xl transition duration-300 border-t-4 border-primary"
                     data-aos="fade-up" data-aos-delay="200">
                     <div class="w-14 h-14 bg-red-50 rounded-lg flex items-center justify-center mb-6 text-primary">
                         <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -109,7 +107,7 @@
                 </div>
 
                 <!-- Card 4 -->
-                <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-xl transition-all duration-300 border-t-4 border-primary"
+                <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-xl transition duration-300 border-t-4 border-primary"
                     data-aos="fade-up" data-aos-delay="300">
                     <div class="w-14 h-14 bg-red-50 rounded-lg flex items-center justify-center mb-6 text-primary">
                         <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -124,7 +122,7 @@
                 </div>
 
                 <!-- Card 5 -->
-                <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-xl transition-all duration-300 border-t-4 border-primary"
+                <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-xl transition duration-300 border-t-4 border-primary"
                     data-aos="fade-up" data-aos-delay="400">
                     <div class="w-14 h-14 bg-red-50 rounded-lg flex items-center justify-center mb-6 text-primary">
                         <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -388,7 +386,7 @@
             </p>
             <div class="flex flex-col sm:flex-row justify-center gap-4" data-aos="fade-up" data-aos-delay="200">
                 <a href="{{ route('contact') }}"
-                    class="px-10 py-4 bg-primary text-white rounded-lg font-bold shadow-xl hover:bg-white hover:text-primary transition-all duration-300">
+                    class="px-10 py-4 bg-primary text-white rounded-lg font-bold shadow-xl hover:bg-white hover:text-primary transition duration-300">
                     Contáctenos Ahora
                 </a>
             </div>

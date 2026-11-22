@@ -1,28 +1,28 @@
 <x-layout
-    title="Sobre Otium"
-    description="Contabilidad, impuestos y consultoría con criterio profesional. Outsourcing contable, gestión tributaria, auditoría y consultoría empresarial con enfoque digital."
+    title="Nosotros: equipo y forma de trabajo | Otium"
+    description="Conozca al equipo de Otium en La Paz y Santa Cruz: contabilidad, impuestos y consultoría con criterio profesional y herramientas digitales."
 >
     <!-- Hero Section -->
     <section class="relative pt-32 pb-20 md:pt-48 md:pb-32 overflow-hidden text-white">
         <div class="absolute inset-0">
-            <img src="/images/hero-corporate.png" alt="Sobre Otium" class="w-full h-full object-cover">
+            <img src="/images/hero-corporate.webp" alt="" width="1024" height="1024" fetchpriority="high" class="w-full h-full object-cover">
             <div class="absolute inset-0 bg-gradient-to-r from-secondary/95 to-secondary/80"></div>
         </div>
 
         <div class="container mx-auto px-6 relative z-10 text-center">
-            <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight" data-aos="fade-up">
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
                 {{ __('Sobre') }} <span class="text-primary">Otium</span>
             </h1>
-            <p class="text-xl md:text-2xl text-white/90 mb-4 font-light" data-aos="fade-up" data-aos-delay="100">
+            <p class="text-xl md:text-2xl text-white/90 mb-4 font-light">
                 {{ __('Contabilidad, impuestos y consultoría con criterio profesional') }}
             </p>
-            <p class="text-lg text-white/80 max-w-2xl mx-auto mb-10" data-aos="fade-up" data-aos-delay="200">
+            <p class="text-lg text-white/80 max-w-2xl mx-auto mb-10">
                 {{ __('Outsourcing contable, gestión tributaria, auditoría y consultoría empresarial con enfoque digital.') }}
             </p>
-            <p class="text-base text-white/70 max-w-2xl mx-auto mb-10" data-aos="fade-up" data-aos-delay="300">
+            <p class="text-base text-white/70 max-w-2xl mx-auto mb-10">
                 {{ __('Otium acompaña a empresas que buscan ordenar su gestión contable, tributaria y documental, entender mejor sus números y tomar decisiones con mayor respaldo.') }}
             </p>
-            <div class="flex flex-col sm:flex-row gap-4 justify-center" data-aos="fade-up" data-aos-delay="400">
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
                 <a href="{{ route('contact') }}"
                     class="inline-flex items-center justify-center px-8 py-4 bg-primary text-white font-semibold rounded-lg hover:bg-primary/90 transition-colors">
                     {{ __('Solicitar diagnóstico gratuito') }}
@@ -58,7 +58,7 @@
 
                 <div class="flex flex-col gap-5 align-center" data-aos="fade-left">
                     <div class="bg-gray-100 rounded-2xl overflow-hidden h-120">
-                        <img src="/images/otium/about-us/about_us.jpeg" alt="Fotografía corporativa Otium" class="w-full h-full object-cover">
+                        <img src="/images/otium/about-us/about_us.webp" alt="Fotografía corporativa Otium" width="1448" height="1086" loading="lazy" class="w-full h-full object-cover">
                     </div>
                     {{-- <div class="border-l-4 border-secondary bg-gray-50 rounded-r-xl px-5 py-4">
                         <p class="text-sm text-gray-600 leading-relaxed">
@@ -76,10 +76,10 @@
         <div class="container mx-auto px-6">
             {{-- Bloque del .docx de GGI (punto 4c): colores exactos de marca --}}
             <div class="max-w-[720px] mx-auto flex gap-4.5 items-start p-5.5 bg-white border border-[#E2E8F0] rounded-[14px]" data-aos="fade-up">
-                <div class="flex-none w-10.5 h-10.5 rounded-[10px] bg-[#FFF6F1] flex items-center justify-center text-[#B42E25]" aria-hidden="true">🌐</div>
+                <div class="flex-none w-10.5 h-10.5 rounded-[10px] bg-[#FFF6F1] flex items-center justify-center text-[#B42E25]" aria-hidden="true"><x-service-icon name="internacional" class="w-5 h-5" /></div>
                 <div>
                     <span class="block mb-1 text-[11px] font-bold leading-none tracking-widest uppercase text-[#B42E25]">{{ __('International Presence') }}</span>
-                    <h4 class="text-[15px] font-bold leading-[1.3] text-[#0F172A]">{{ __('Otium is an Independent Member of GGI.') }}</h4>
+                    <p class="text-[15px] font-bold leading-[1.3] text-[#0F172A]">{{ __('Otium is an Independent Member of GGI.') }}</p>
                     <p class="mt-1.5 text-[13.5px] text-[#64748B]">{{ __('Formamos parte de una alianza global de firmas profesionales independientes, sin dejar de ser el mismo equipo boliviano de siempre.') }}</p>
                     <a href="{{ route('international') }}"
                         class="inline-flex gap-1.5 mt-2.5 text-[13px] font-semibold leading-none text-[#B42E25] hover:underline">
@@ -143,7 +143,7 @@
                     ];
                 @endphp
                 @foreach ($steps as $i => $step)
-                    <div class="bg-gray-50 rounded-xl p-8 border border-gray-100 hover:border-secondary/40 hover:shadow-sm transition-all" data-aos="fade-up" data-aos-delay="{{ $i * 100 }}">
+                    <div class="bg-gray-50 rounded-xl p-8 border border-gray-100 hover:border-secondary/40 hover:shadow-sm transition" data-aos="fade-up" data-aos-delay="{{ $i * 100 }}">
                         <div class="w-8 h-8 rounded-full bg-gray-900 text-white text-xs font-bold flex items-center justify-center mb-4">{{ $step[0] }}</div>
                         <h3 class="text-lg font-bold text-gray-900 mb-3">{{ $step[1] }}</h3>
                         <p class="text-gray-600 text-sm leading-relaxed">{{ $step[2] }}</p>
@@ -171,27 +171,10 @@
                 {{ __('Acompañamos a empresas en distintas etapas de su gestión contable, tributaria, laboral y empresarial.') }}
             </p>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                @php
-                    $services = [
-                        ['📊', __('Outsourcing Contable Digital'), __('Gestión contable mensual con organización documental, seguimiento y herramientas digitales según el alcance del servicio.'), 'services.outsourcing'],
-                        ['🧾', __('Gestión Tributaria'), __('Asesoramiento y control tributario para apoyar el cumplimiento, reducir riesgos y mejorar la lectura fiscal de la empresa.'), 'services.gestion-tributaria'],
-                        ['👥', __('Outsourcing Laboral'), __('Acompañamiento en procesos laborales, planillas y obligaciones vinculadas al personal, según las necesidades del cliente.'), 'services.outsourcing-laboral'],
-                        ['🔍', __('Auditoría'), __('Revisión independiente de información financiera y procesos, con criterio técnico y enfoque en riesgos relevantes.'), 'services.audit'],
-                        ['📈', __('Consultoría Empresarial'), __('Apoyo en análisis, control de gestión, due diligence, reportes financieros y lectura de información para tomar mejores decisiones.'), 'services.consultoria'],
-                        ['🏗', __('Constitución y Formalización'), __('Acompañamiento en etapas de constitución, formalización y ordenamiento inicial de empresas que operan en Bolivia.'), 'services.constitucion-empresas'],
-                    ];
-                @endphp
-                @foreach ($services as $i => $service)
-                    <div class="bg-white rounded-xl p-8 shadow-sm border border-gray-100 flex flex-col hover:border-secondary/40 hover:shadow-md hover:-translate-y-0.5 transition-all" data-aos="fade-up" data-aos-delay="{{ $i * 100 }}">
-                        <div class="text-4xl mb-4">{{ $service[0] }}</div>
-                        <h3 class="text-lg font-bold text-gray-900 mb-3">{{ $service[1] }}</h3>
-                        <p class="text-gray-600 text-sm leading-relaxed flex-1 mb-6">{{ $service[2] }}</p>
-                        <a href="{{ route($service[3]) }}"
-                            class="inline-flex items-center gap-2 text-secondary font-semibold text-sm hover:gap-3 transition-all">
-                            {{ __('Ver servicio') }} <span>→</span>
-                        </a>
-                    </div>
+            {{-- Misma tarjeta y misma lista que /servicios (config/services_catalog.php) --}}
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                @foreach (config('services_catalog') as $i => $service)
+                    <x-service-card :service="$service" :delay="($i % 3) * 75" />
                 @endforeach
             </div>
         </div>
@@ -263,7 +246,7 @@
             @endphp
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 @foreach ($values as $i => $value)
-                    <div class="p-8 rounded-xl bg-white border border-gray-100 hover:border-secondary/40 hover:shadow-sm transition-all" data-aos="fade-up" data-aos-delay="{{ $i * 100 }}">
+                    <div class="p-8 rounded-xl bg-white border border-gray-100 hover:border-secondary/40 hover:shadow-sm transition" data-aos="fade-up" data-aos-delay="{{ $i * 100 }}">
                         <div class="w-8 h-1 bg-secondary rounded-full mb-5"></div>
                         <h3 class="text-lg font-bold text-gray-900 mb-3">{{ $value[0] }}</h3>
                         <p class="text-gray-600 text-sm leading-relaxed">{{ $value[1] }}</p>
@@ -281,18 +264,18 @@
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 
-                <div class="bg-gray-50 border border-gray-100 rounded-2xl p-8 text-center hover:shadow-sm hover:border-secondary/30 transition-all" data-aos="fade-right">
+                <div class="bg-gray-50 border border-gray-100 rounded-2xl p-8 text-center hover:shadow-sm hover:border-secondary/30 transition" data-aos="fade-right">
                     <div class="w-12 h-12 bg-secondary/10 rounded-xl flex items-center justify-center mx-auto mb-5">
-                        <span class="text-secondary text-xl">🏛</span>
+                        <x-service-icon name="caub" class="w-6 h-6 text-secondary shrink-0" />
                     </div>
                     <p class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-3">Firma registrada</p>
                     <p class="text-3xl font-bold text-gray-900 mb-2">CAUB</p>
                     <p class="text-sm text-gray-500">Colegio de Auditores de Bolivia</p>
                 </div>
 
-                <div class="bg-gray-50 border border-gray-100 rounded-2xl p-8 text-center hover:shadow-sm hover:border-secondary/30 transition-all" data-aos="fade-left">
+                <div class="bg-gray-50 border border-gray-100 rounded-2xl p-8 text-center hover:shadow-sm hover:border-secondary/30 transition" data-aos="fade-left">
                     <div class="w-12 h-12 bg-secondary/10 rounded-xl flex items-center justify-center mx-auto mb-5">
-                        <span class="text-secondary text-xl">✦</span>
+                        <x-service-icon name="profesionales" class="w-6 h-6 text-secondary shrink-0" />
                     </div>
                     <p class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-3">Profesionales registrados</p>
                     <p class="text-xl font-bold text-gray-900 mb-2">CAULP · CAUCRUZ · CAUB</p>
@@ -313,9 +296,9 @@
                 <!-- Zaulo -->
                 <div class="bg-white rounded-2xl p-10 shadow-sm border border-gray-100 flex flex-col gap-6" data-aos="fade-right">
                     <div class="flex items-center gap-6">
-                        <div class="w-20 h-20 rounded-full bg-gray-200 shrink-0 flex items-center justify-center text-2xl font-bold text-gray-500 shadow-md border-4 border-white">
-                            ZV
-                        </div>
+                        <img src="/images/equipo/zaulo-vasquez_bn.webp" alt="Zaulo Vásquez, Manager de Otium"
+                             width="112" height="112" loading="lazy"
+                             class="w-28 h-28 rounded-full object-cover shrink-0 shadow-md border-4 border-white">
                         <div>
                             <h3 class="text-xl font-bold text-gray-900">Zaulo Vásquez</h3>
                             <p class="text-primary font-medium text-sm">Manager | Impuestos, Consultoría y Datos</p>
@@ -328,18 +311,24 @@
                     <p class="text-gray-600 leading-relaxed text-sm">
                         Zaulo acompaña a empresas en temas contables y tributarios, combinando experiencia en distintos modelos de negocio con consultoría empresarial, análisis de datos y herramientas digitales. Su trabajo parte del cumplimiento y la revisión de riesgos, pero se extiende hacia control de gestión, automatización y toma de decisiones con mayor respaldo. Fuera de la oficina, estudia filosofía y dedica tiempo a la historia griega, la romana y la literatura filosófica crítica.
                     </p>
-                    <a href="https://www.linkedin.com/in/zaulo-vasquez/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-primary transition-colors font-medium">
-                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-                        LinkedIn
-                    </a>
+                    <div class="flex flex-wrap items-center gap-6">
+                        <a href="https://www.linkedin.com/in/zaulo-vasquez/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-primary transition-colors font-medium">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                            LinkedIn
+                        </a>
+                        <a href="https://wa.me/59170654104" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-[#25D366] transition-colors font-medium">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                            WhatsApp
+                        </a>
+                    </div>
                 </div>
 
                 <!-- Brian -->
                 <div class="bg-white rounded-2xl p-10 shadow-sm border border-gray-100 flex flex-col gap-6" data-aos="fade-left">
                     <div class="flex items-center gap-6">
-                        <div class="w-20 h-20 rounded-full bg-gray-200 shrink-0 flex items-center justify-center text-2xl font-bold text-gray-500 shadow-md border-4 border-white">
-                            BJ
-                        </div>
+                        <img src="/images/equipo/brian-jauregui_bn.webp" alt="Brian Jauregui, Manager de Otium"
+                             width="112" height="112" loading="lazy"
+                             class="w-28 h-28 rounded-full object-cover shrink-0 shadow-md border-4 border-white">
                         <div>
                             <h3 class="text-xl font-bold text-gray-900">Brian Jauregui</h3>
                             <p class="text-primary font-medium text-sm">Manager | Impuestos, Auditoría y Finanzas</p>
@@ -352,10 +341,16 @@
                     <p class="text-gray-600 leading-relaxed text-sm">
                         Brian acompaña a empresas en gestión tributaria, auditoría y finanzas, con experiencia en contingencias tributarias, auditorías financieras y proyectos especiales bajo NIIF. Desde la oficina de Otium en La Paz, trabaja con clientes empresariales que necesitan cumplimiento, criterio técnico y una lectura clara de sus riesgos financieros y fiscales. Apasionado de las historietas — género que conoce en profundidad —, en su tiempo libre juega fútbol y se mantiene activo en videojuegos en línea.
                     </p>
-                    <a href="https://www.linkedin.com/in/brian-jauregui-oc/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-primary transition-colors font-medium">
-                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-                        LinkedIn
-                    </a>
+                    <div class="flex flex-wrap items-center gap-6">
+                        <a href="https://www.linkedin.com/in/brian-jauregui-oc/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-primary transition-colors font-medium">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                            LinkedIn
+                        </a>
+                        <a href="https://wa.me/59172505583" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-[#25D366] transition-colors font-medium">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                            WhatsApp
+                        </a>
+                    </div>
                 </div>
 
             </div>
@@ -375,11 +370,11 @@
             </p>
             <div class="flex flex-col sm:flex-row justify-center gap-4" data-aos="fade-up" data-aos-delay="200">
                 <a href="{{ route('contact') }}"
-                    class="px-10 py-4 bg-primary text-white rounded-lg font-bold shadow-xl hover:bg-white hover:text-primary transition-all duration-300">
+                    class="px-10 py-4 bg-primary text-white rounded-lg font-bold shadow-xl hover:bg-white hover:text-primary transition duration-300">
                     {{ __('Solicitar diagnóstico gratuito') }}
                 </a>
                 <a href="{{ route('services.index') }}"
-                    class="px-10 py-4 bg-white/10 text-white rounded-lg font-bold border border-white/20 hover:bg-white/20 transition-all duration-300">
+                    class="px-10 py-4 bg-white/10 text-white rounded-lg font-bold border border-white/20 hover:bg-white/20 transition duration-300">
                     {{ __('Ver servicios') }}
                 </a>
             </div>

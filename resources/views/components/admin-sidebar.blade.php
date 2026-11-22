@@ -7,7 +7,7 @@
 <aside class="hidden lg:flex lg:flex-col w-64 bg-primary text-white shrink-0">
     {{-- Logo --}}
     <div class="flex items-center px-6 py-5 border-b border-white/10">
-        <img src="https://otium.com.bo/images/logo-otium.webp" alt="OTIUM" class="h-8 brightness-0 invert">
+        <img src="/images/logo-otium.svg" alt="Otium" class="h-8 brightness-0 invert">
         <span class="ml-3 text-sm font-semibold text-white/70 uppercase tracking-wider">Admin</span>
     </div>
 
@@ -125,11 +125,11 @@
          x-transition:enter="transition ease-in-out duration-300 transform"
          x-transition:enter-start="-translate-x-full"
          x-transition:enter-end="translate-x-0"
-         x-transition:leave="transition ease-in-out duration-300 transform"
+         x-transition:leave="transition ease-out-out duration-300 transform"
          x-transition:leave-start="translate-x-0"
          x-transition:leave-end="-translate-x-full">
         <div class="flex items-center px-6 py-5 border-b border-white/10">
-            <img src="https://otium.com.bo/images/logo-otium.webp" alt="OTIUM" class="h-8 brightness-0 invert">
+            <img src="/images/logo-otium.svg" alt="Otium" class="h-8 brightness-0 invert">
             <span class="ml-3 text-sm font-semibold text-white/70 uppercase tracking-wider">Admin</span>
             <button @click="sidebarOpen = false" class="ml-auto text-white/70 hover:text-white">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">

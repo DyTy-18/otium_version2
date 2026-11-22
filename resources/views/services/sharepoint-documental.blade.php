@@ -1,6 +1,6 @@
 <x-layout
-    title="Gestión Documental en SharePoint Bolivia | Microsoft 365 | Otium"
-    description="Implementamos SharePoint como el centro documental de tu empresa: bibliotecas, permisos, listas de control y acceso remoto dentro de Microsoft 365. Bolivia."
+    title="Gestión documental en SharePoint en Bolivia | Otium"
+    description="Implementamos SharePoint como el centro documental de su empresa: bibliotecas, permisos, listas de control y acceso remoto dentro de Microsoft 365. Bolivia."
 >
     @php
         $wa = env('WHATSAPP_NUMBER', '59170654104');
@@ -12,7 +12,7 @@
         $h2   = 'text-[clamp(28px,3.5vw,42px)] font-bold leading-[1.05] tracking-[-0.02em] mt-1.5';
         $head = 'grid grid-cols-1 lg:grid-cols-[.72fr_1.28fr] gap-4 lg:gap-7 items-end mb-5';
         $desc = 'text-[#4d4748] max-w-[760px]';
-        $btn  = 'inline-flex items-center justify-center gap-2.25 px-4.25 py-3.25 rounded-[13px] font-extrabold text-sm transition-all hover:-translate-y-px';
+        $btn  = 'inline-flex items-center justify-center gap-2.25 px-4.25 py-3.25 rounded-[13px] font-extrabold text-sm transition hover:-translate-y-px';
         $eco  = 'p-3.25 rounded-[14px] border border-[#E6E1DE] bg-[#F7F4F2]';
         $note = 'mt-4 px-3.75 py-3.25 rounded-[14px] bg-primary/7 text-[#713229] text-[13px]';
     @endphp
@@ -22,11 +22,11 @@
     <!-- Hero -->
     <section class="pt-32 pb-7 md:pt-36">
         <div class="container-2026 grid grid-cols-1 lg:grid-cols-[1.18fr_.82fr] gap-6 items-stretch">
-            <article class="{{ $card }} relative overflow-hidden p-5.25 md:p-9" data-aos="fade-up">
+            <article class="{{ $card }} relative overflow-hidden p-5.25 md:p-9">
                 <span class="absolute -right-30 -bottom-36 w-65 h-65 rounded-full bg-[radial-gradient(circle,rgba(84,186,199,.20),transparent_68%)] pointer-events-none"></span>
                 <div class="inline-flex mb-4.5 px-3 py-2 rounded-full bg-primary/8 {{ $tag }}">OTIUM | {{ __('Gestión Documental y Automatización en SharePoint') }}</div>
-                <h1 class="text-[clamp(36px,5vw,60px)] font-bold leading-[1.02] tracking-[-0.02em] max-w-[850px]">{{ __('La información de tu empresa no debería depender de saber quién tiene el archivo.') }}</h1>
-                <p class="mt-5 text-[#453f40] text-[17px] md:text-[19px] leading-normal max-w-[760px]">{{ __('OTIUM diseña e implementa una estructura documental en SharePoint para centralizar respaldos, responsables, vencimientos y evidencias dentro de Microsoft 365, con una lógica adaptada a los procesos reales de tu empresa.') }}</p>
+                <h1 class="text-[clamp(36px,5vw,60px)] font-bold leading-[1.02] tracking-[-0.02em] max-w-[850px]">{{ __('La información de su empresa no debería depender de saber quién tiene el archivo.') }}</h1>
+                <p class="mt-5 text-[#453f40] text-[17px] md:text-[19px] leading-normal max-w-[760px]">{{ __('Otium diseña e implementa una estructura documental en SharePoint para centralizar respaldos, responsables, vencimientos y evidencias dentro de Microsoft 365, con una lógica adaptada a los procesos reales de tu empresa.') }}</p>
                 <div class="relative z-10 flex flex-wrap gap-3 mt-6.5">
                     <a href="#arquitectura" class="{{ $btn }} bg-[#1F1617] text-white">{{ __('Ver cómo lo organizamos') }}</a>
                     <a href="#entregables" class="{{ $btn }} bg-accent/13 text-[#175864]">{{ __('Ver qué recibe tu empresa') }}</a>
@@ -36,7 +36,7 @@
                 </div>
             </article>
 
-            <aside class="{{ $card }} flex flex-col gap-4 p-5.25 md:p-6.75" data-aos="fade-left" data-aos-delay="100">
+            <aside class="{{ $card }} flex flex-col gap-4 p-5.25 md:p-6.75">
                 <div class="{{ $tag }}">{{ __('La idea central') }}</div>
                 <h2 class="text-[23px] font-bold leading-[1.15] tracking-[-0.02em]">{{ __('SharePoint no es el fin. El objetivo es ordenar cómo se trabaja con la información.') }}</h2>
                 <div class="grid gap-2.75">
@@ -46,7 +46,7 @@
                         [true,  __('Puede crecer por módulos'),                   __('Automatizaciones y reportes se incorporan cuando el alcance y la operación lo justifican.')],
                     ] as [$yes, $t, $d])
                     <div class="grid grid-cols-[35px_1fr] gap-3 p-3.5 rounded-2xl border border-[#E6E1DE] bg-[#F7F4F2]">
-                        <div class="w-8.75 h-8.75 grid place-items-center rounded-[11px] font-black {{ $yes ? 'text-[#176473] bg-accent/16' : 'text-primary bg-primary/9' }}">{{ $yes ? '✓' : '×' }}</div>
+                        <div class="w-8.75 h-8.75 grid place-items-center rounded-[11px] font-black {{ $yes ? 'text-[#176473] bg-accent/16' : 'text-primary bg-primary/9' }}" role="img" aria-label="{{ $yes ? __('Sí') : __('No') }}">{{ $yes ? '✓' : '×' }}</div>
                         <div><strong class="block text-sm mb-0.75">{{ $t }}</strong><span class="text-[#5F5A5B] text-[13px]">{{ $d }}</span></div>
                     </div>
                     @endforeach
@@ -84,7 +84,7 @@
         <div class="container-2026">
             <div class="{{ $head }}" data-aos="fade-up">
                 <div><div class="{{ $tag }}">{{ __('Antes de implementar') }}</div><h2 class="{{ $h2 }}">{{ __('¿Qué es SharePoint dentro de Microsoft 365?') }}</h2></div>
-                <p class="{{ $desc }}">{{ __('Es una plataforma de Microsoft 365 para organizar información compartida de una empresa mediante sitios, bibliotecas de documentos, listas, permisos, vistas y espacios de colaboración. OTIUM la utiliza como base para construir un sistema documental ordenado y utilizable.') }}</p>
+                <p class="{{ $desc }}">{{ __('Es una plataforma de Microsoft 365 para organizar información compartida de una empresa mediante sitios, bibliotecas de documentos, listas, permisos, vistas y espacios de colaboración. Otium la utiliza como base para construir un sistema documental ordenado y utilizable.') }}</p>
             </div>
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-4.5">
                 <article class="{{ $card }} p-6.5" data-aos="fade-right">
@@ -118,7 +118,7 @@
                         <div class="{{ $eco }}"><b class="block text-[13px] mb-0.75">{{ $b }}</b><span class="text-[#5F5A5B] text-xs">{{ $s }}</span></div>
                         @endforeach
                     </div>
-                    <div class="{{ $note }}">{{ __('Si la empresa todavía no cuenta con una estructura adecuada de Microsoft 365, OTIUM puede orientar sobre las condiciones necesarias. En determinados servicios también puede trabajarse desde un entorno documental de OTIUM.') }}</div>
+                    <div class="{{ $note }}">{{ __('Si la empresa todavía no cuenta con una estructura adecuada de Microsoft 365, Otium puede orientar sobre las condiciones necesarias. En determinados servicios también puede trabajarse desde un entorno documental de Otium.') }}</div>
                 </article>
             </div>
         </div>
@@ -157,10 +157,10 @@
                 <div><div class="{{ $tag }}">{{ __('La arquitectura documental') }}</div><h2 class="text-[clamp(28px,3.5vw,42px)] font-bold leading-[1.55] tracking-[-0.02em]">{{ __('De fuentes dispersas a un sistema documental que se puede seguir.') }}</h2></div>
                 <p class="max-w-[640px] text-[#5F5A5B]">{{ __('Esta es la pieza central del servicio: entender de dónde viene la información, cómo debe organizarse y qué controles necesita para poder encontrarse, seguirse y reconstruirse.') }}</p>
             </div>
-            <div class="grid grid-cols-1 lg:grid-cols-[1fr_.12fr_1.15fr_.12fr_1.15fr_.12fr_1fr] gap-2.5 items-stretch" role="img" aria-label="{{ __('Arquitectura documental del servicio SharePoint OTIUM') }}">
+            <div class="grid grid-cols-1 lg:grid-cols-[1fr_.12fr_1.15fr_.12fr_1.15fr_.12fr_1fr] gap-2.5 items-stretch" role="img" aria-label="{{ __('Arquitectura documental del servicio SharePoint Otium') }}">
                 @foreach ([
                     ['bg-white',                                                                       __('Fuentes actuales'),         __('La información que ya existe'),            [__('Carpetas locales'), 'OneDrive / Drive / Dropbox', __('Correos y documentos físicos'), __('Archivos por persona o área')]],
-                    ['bg-linear-to-b from-accent/12 to-white/96 border-accent/35!',                    __('Diseño OTIUM'),             __('La estructura que ordena el proceso'),     [__('Bibliotecas y carpetas'), __('Listas y metadatos'), __('Vistas y responsables'), __('Permisos y reglas de uso')]],
+                    ['bg-linear-to-b from-accent/12 to-white/96 border-accent/35!',                    __('Diseño Otium'),             __('La estructura que ordena el proceso'),     [__('Bibliotecas y carpetas'), __('Listas y metadatos'), __('Vistas y responsables'), __('Permisos y reglas de uso')]],
                     ['bg-linear-to-b from-secondary/12 to-white/96',                                   __('SharePoint en operación'),  __('Documentos + controles + evidencia'),      [__('Archivos centralizados'), __('Pendientes visibles'), __('Vencimientos y estados'), __('Históricos y respaldo')]],
                     ['bg-white',                                                                       __('Uso empresarial'),          __('Información lista para trabajar'),         [__('Contabilidad e impuestos'), __('Laboral y administración'), __('Auditoría y revisiones'), __('Gerencia y seguimiento')]],
                 ] as $i => [$bg, $label, $title, $items])
@@ -214,7 +214,7 @@
             <article class="{{ $card }} p-5.25 md:p-6.25" data-aos="fade-right">
                 <div class="{{ $tag }}">{{ __('Módulos complementarios') }}</div>
                 <h3 class="text-2xl font-bold tracking-[-0.02em] mb-2.5">{{ __('Automatización cuando el proceso la necesita') }}</h3>
-                <p class="text-[#5F5A5B]">{{ __('Una vez que la información está bien estructurada, pueden incorporarse flujos adicionales. OTIUM los evalúa y cotiza según el proceso, el volumen y la complejidad.') }}</p>
+                <p class="text-[#5F5A5B]">{{ __('Una vez que la información está bien estructurada, pueden incorporarse flujos adicionales. Otium los evalúa y cotiza según el proceso, el volumen y la complejidad.') }}</p>
                 <div class="flex flex-wrap gap-2.25 mt-4.25">
                     @foreach ([__('Alertas de vencimiento'), __('Documentos pendientes'), __('Flujos de aprobación'), __('Recordatorios'), __('Actualización de estados'), __('Alertas a responsables')] as $pill)
                     <span class="px-2.75 py-2 border border-[#E6E1DE] bg-[#F7F4F2] rounded-full text-xs font-bold">{{ $pill }}</span>
@@ -251,7 +251,7 @@
                             __('Guía de uso y procedimientos documentales'),
                             __('Capacitación y acompañamiento inicial'),
                         ] as $item)
-                        <div class="grid grid-cols-[20px_1fr] gap-2 text-[#494344] text-[13px]"><i class="not-italic text-[#176473] font-black">✓</i><span>{{ $item }}</span></div>
+                        <div class="grid grid-cols-[20px_1fr] gap-2 text-[#494344] text-[13px]"><i class="not-italic text-[#176473] font-black" aria-hidden="true">✓</i><span>{{ $item }}</span></div>
                         @endforeach
                     </div>
                 </article>
@@ -273,11 +273,11 @@
         <div class="container-2026">
             <div class="{{ $head }}" data-aos="fade-up">
                 <div><div class="{{ $tag }}">{{ __('Responsabilidades') }}</div><h2 class="{{ $h2 }}">{{ __('La implementación funciona mejor cuando cada parte sabe qué debe aportar.') }}</h2></div>
-                <p class="{{ $desc }}">{{ __('OTIUM diseña e implementa la estructura. El cliente aporta el conocimiento de su operación, define autorizaciones y valida que el modelo represente su forma de trabajo.') }}</p>
+                <p class="{{ $desc }}">{{ __('Otium diseña e implementa la estructura. El cliente aporta el conocimiento de su operación, define autorizaciones y valida que el modelo represente su forma de trabajo.') }}</p>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4.5">
                 @foreach ([
-                    ['OTIUM', [
+                    ['Otium', [
                         __('Diagnostica la situación documental actual.'),
                         __('Diseña bibliotecas, listas, vistas y criterios de organización.'),
                         __('Configura la estructura y permisos básicos acordados.'),
@@ -297,7 +297,7 @@
                     <div class="grid gap-2.25">
                         @foreach ($items as $item)
                         <div class="grid grid-cols-[24px_1fr] gap-2.5 items-start text-[13px] text-[#4b4546]">
-                            <span class="w-6 h-6 grid place-items-center rounded-lg font-black text-[#176473] bg-accent/13">✓</span><span>{{ $item }}</span>
+                            <span class="w-6 h-6 grid place-items-center rounded-lg font-black text-[#176473] bg-accent/13" aria-hidden="true">✓</span><span>{{ $item }}</span>
                         </div>
                         @endforeach
                     </div>
@@ -317,7 +317,7 @@
             <div class="{{ $card }} overflow-hidden" data-aos="fade-up">
                 <div class="grid grid-cols-2 text-[11px] font-black tracking-[.11em] uppercase">
                     <div class="p-3 md:px-4.5 md:py-3.75 bg-primary/8 text-primary">{{ __('Sin un proceso estructurado') }}</div>
-                    <div class="p-3 md:px-4.5 md:py-3.75 bg-accent/12 text-[#176473]">{{ __('Con una estructura OTIUM en SharePoint') }}</div>
+                    <div class="p-3 md:px-4.5 md:py-3.75 bg-accent/12 text-[#176473]">{{ __('Con una estructura Otium en SharePoint') }}</div>
                 </div>
                 @foreach ([
                     [__('Archivos repartidos entre personas y carpetas'),           __('Documentos centralizados según una lógica común')],
@@ -340,7 +340,7 @@
         <div class="container-2026 {{ $card }} p-5.25 md:p-6" data-aos="fade-up">
             <div class="{{ $tag }}">{{ __('Cuando el caso requiere un alcance especial') }}</div>
             <h3 class="text-[22px] font-bold tracking-[-0.02em] mb-2.5">{{ __('Algunos trabajos se evalúan y cotizan por separado.') }}</h3>
-            <p class="text-[#5F5A5B] text-sm">{{ __('La implementación base no incluye automáticamente actividades que requieren mayor volumen, especialidad técnica o servicios distintos de OTIUM.') }}</p>
+            <p class="text-[#5F5A5B] text-sm">{{ __('La implementación base no incluye automáticamente actividades que requieren mayor volumen, especialidad técnica o servicios distintos de Otium.') }}</p>
             <ul class="list-disc pl-5 mt-3.5 text-[#4a4445] text-[13px] md:columns-2 gap-7.5">
                 @foreach ([
                     __('Migración histórica o masiva de documentos.'),

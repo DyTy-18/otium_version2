@@ -14,18 +14,18 @@
         <div class="container-2026 relative z-10">
             <div class="grid grid-cols-1 lg:grid-cols-[1.08fr_.92fr] gap-9 lg:gap-18 items-center">
                 <div>
-                    <span class="inline-block mb-3 text-xs font-bold uppercase tracking-[.105em] text-primary" data-aos="fade-up">OTIUM | {{ __('Gestión Tributaria') }}</span>
-                    <h1 class="text-[clamp(46px,6vw,78px)] font-extrabold leading-[1.08] tracking-[-0.02em] text-black max-w-[800px]" data-aos="fade-up" data-aos-delay="50">
+                    <span class="inline-block mb-3 text-xs font-bold uppercase tracking-[.105em] text-primary">OTIUM | {{ __('Gestión Tributaria') }}</span>
+                    <h1 class="text-[clamp(46px,6vw,78px)] font-extrabold leading-[1.08] tracking-[-0.02em] text-black max-w-[800px]">
                         {{ __('Declarar es una parte.') }} <span class="text-primary">{{ __('Gestionar bien') }}</span> {{ __('es revisar antes.') }}
                     </h1>
-                    <p class="mt-6 text-muted text-[clamp(17px,1.45vw,20px)] max-w-[720px]" data-aos="fade-up" data-aos-delay="100">
+                    <p class="mt-6 text-muted text-[clamp(17px,1.45vw,20px)] max-w-[720px]">
                         {{ __('Acompañamos el cumplimiento tributario periódico con revisión de información, control de RCV, bancarización y sustento documental, atención de consultas puntuales y documentación del trabajo para que el proceso sea más claro, trazable y sostenible.') }}
                     </p>
-                    <div class="flex flex-wrap gap-3 mt-8" data-aos="fade-up" data-aos-delay="150">
+                    <div class="flex flex-wrap gap-3 mt-8">
                         <x-svc.btn href="#proceso">{{ __('Ver cómo trabajamos') }} ↓</x-svc.btn>
                         <x-svc.btn href="#entregables" variant="secondary">{{ __('Ver entregables') }}</x-svc.btn>
                     </div>
-                    <div class="flex gap-2.5 items-start mt-6.5 max-w-[720px] text-sm text-muted" data-aos="fade-up" data-aos-delay="200">
+                    <div class="flex gap-2.5 items-start mt-6.5 max-w-[720px] text-sm text-muted">
                         <span class="text-accent text-base leading-tight">●</span>
                         <span><b class="text-black">{{ __('Puede contratarse de forma independiente') }}</b> {{ __('o integrarse con Outsourcing Contable cuando el cliente necesita una estructura más completa entre registros, respaldo y cumplimiento.') }}</span>
                     </div>
@@ -114,7 +114,7 @@
                 :label="__('Modelo digital de la gestión tributaria')"
                 :nodes="[
                     ['label' => __('Entrada'),       'title' => __('Información'),                 'desc' => __('Registros, RCV, documentos y consultas del período.')],
-                    ['label' => __('Trabajo OTIUM'), 'title' => __('Revisión + control'),          'desc' => __('Validaciones, observaciones, seguimiento y evidencia.')],
+                    ['label' => __('Trabajo Otium'), 'title' => __('Revisión + control'),          'desc' => __('Validaciones, observaciones, seguimiento y evidencia.')],
                     ['label' => __('Salida'),        'title' => __('Cumplimiento + trazabilidad'), 'desc' => __('Declaraciones, reportes, pendientes y respaldo organizado.')],
                 ]" />
         </div>
@@ -173,7 +173,7 @@
     <section id="cambio" class="py-16 md:py-22 bg-white">
         <div class="container-2026">
             <x-svc.section-head :eyebrow="__('Qué cambia para el cliente')" :title="__('El valor se ve en la forma de trabajar.')">
-                {{ __('OTIUM no promete eliminar todo riesgo tributario. Busca que el proceso sea más ordenado, visible y documentado para reducir errores operativos evitables.') }}
+                {{ __('Otium no promete eliminar todo riesgo tributario. Busca que el proceso sea más ordenado, visible y documentado para reducir errores operativos evitables.') }}
             </x-svc.section-head>
             <x-svc.change :pairs="[
                 [__('Información llega al cierre con poco tiempo para revisar.'), __('Revisión previa y observaciones visibles antes de declarar.')],

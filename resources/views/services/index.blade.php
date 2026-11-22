@@ -1,21 +1,22 @@
 <x-layout
-    title="Nuestros Servicios"
-    description="Descubre todos los servicios de OTIUM Consultores: outsourcing contable, operaciones financieras, auditoría, transformación digital y constitución de empresas en Bolivia."
+    title="Servicios de contabilidad, impuestos y auditoría | Otium"
+    description="Outsourcing contable, gestión tributaria, auditoría, administración laboral, QuickBooks, SharePoint y constitución de empresas en Bolivia."
 >
     <!-- Cabecera — gris plano #F6F6F6 (Brief Web Otium 2026, cambio 9) -->
     <section class="pt-36 pb-16 bg-soft border-b border-line">
         <div class="container-2026">
-            <p class="mb-4.5 text-[13px] text-muted" data-aos="fade-up"><a href="{{ route('home') }}" class="text-primary hover:underline">{{ __('Inicio') }}</a> / {{ __('Servicios') }}</p>
-            <h1 class="text-[clamp(36px,5vw,56px)] font-bold tracking-[-0.02em] text-black" data-aos="fade-up" data-aos-delay="50">{{ __('Nuestros Servicios') }}</h1>
-            <p class="mt-3.5 text-lg text-muted max-w-[56ch]" data-aos="fade-up" data-aos-delay="100">{{ __('Soluciones integrales diseñadas para impulsar el crecimiento y la estabilidad de tu empresa.') }}</p>
+            <p class="mb-4.5 text-[13px] text-muted"><a href="{{ route('home') }}" class="text-primary hover:underline">{{ __('Inicio') }}</a> / {{ __('Servicios') }}</p>
+            <h1 class="text-[clamp(36px,5vw,56px)] font-bold tracking-[-0.02em] text-black">{{ __('Servicios de contabilidad, impuestos y auditoría') }}</h1>
+            <p class="mt-3.5 text-lg text-muted max-w-[56ch]">{{ __('Soluciones integrales diseñadas para impulsar el crecimiento y la estabilidad de tu empresa.') }}</p>
         </div>
     </section>
 
     <!-- Catálogo — 9 cards con un solo tratamiento (cambio 10). Fuente: config/services_catalog.php -->
-    <section class="py-22 bg-white">
+    <section class="py-22 bg-white" aria-labelledby="catalogo-servicios">
+        <h2 id="catalogo-servicios" class="sr-only">{{ __('Catálogo de servicios') }}</h2>
         <div class="container-2026 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             @foreach (config('services_catalog') as $i => $service)
-                <x-service-card :service="$service" :label="__('Ver one pager')" :delay="($i % 3) * 75" />
+                <x-service-card :service="$service" :label="__('Ver servicio')" :delay="($i % 3) * 75" />
             @endforeach
         </div>
     </section>

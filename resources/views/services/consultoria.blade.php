@@ -1,5 +1,5 @@
 <x-layout
-    title="Consultoría Empresarial Bolivia | Diagnóstico Financiero | Otium"
+    title="Consultoría empresarial y financiera en Bolivia | Otium"
     description="Diagnóstico financiero, modelos de decisión y acompañamiento gerencial para empresas en Bolivia. Análisis sobre números reales, no recomendaciones genéricas."
 >
     @php
@@ -13,7 +13,7 @@
         $h2      = 'text-[clamp(29px,3.4vw,43px)] font-bold leading-[1.55] tracking-[-0.025em] mb-1.25';
         $h3      = 'text-[1.17em] font-bold leading-[1.55] tracking-[-0.025em] mb-2.25';
         $desc    = 'max-w-[800px] text-[#4E4849] text-[17px] mb-4';
-        $btn     = 'inline-flex items-center justify-center gap-2.25 px-4.5 py-3.5 rounded-[14px] font-bold text-[15px] transition-all hover:-translate-y-px';
+        $btn     = 'inline-flex items-center justify-center gap-2.25 px-4.5 py-3.5 rounded-[14px] font-bold text-[15px] transition hover:-translate-y-px';
         $dots    = ['bg-primary', 'bg-secondary', 'bg-brand-light', 'bg-accent'];
         $chips   = ['bg-primary/10 text-primary', 'bg-secondary/17 text-[#8A5146]', 'bg-brand-light/45 text-[#76564E]', 'bg-accent/15 text-[#17616E]'];
     @endphp
@@ -23,7 +23,7 @@
     <!-- Hero -->
     <section class="pt-32 pb-7.5 md:pt-36">
         <div class="container-2026 grid grid-cols-1 lg:grid-cols-[1.24fr_.76fr] gap-6 items-stretch">
-            <article class="{{ $card }} relative overflow-hidden p-5.5 md:p-9.5" data-aos="fade-up">
+            <article class="{{ $card }} relative overflow-hidden p-5.5 md:p-9.5">
                 <span class="absolute -right-30 -bottom-35 w-65 h-65 rounded-full bg-[radial-gradient(circle,rgba(84,186,199,.14),rgba(84,186,199,0))] pointer-events-none"></span>
                 <div class="inline-flex items-center gap-2 mb-4.5 px-3 py-2 rounded-full bg-primary/8 text-primary text-[11px] uppercase tracking-[.13em] font-extrabold">OTIUM | {{ __('Consultoría Empresarial') }}</div>
                 <h1 class="text-[clamp(38px,5vw,62px)] font-bold leading-[1.02] tracking-[-0.025em] max-w-[860px] mb-4.5">{{ __('Decidir mejor empieza por entender mejor su empresa.') }}</h1>
@@ -38,7 +38,7 @@
                 </div>
             </article>
 
-            <aside class="{{ $card }} flex flex-col justify-between gap-5.5 p-5.5 md:p-7" aria-label="{{ __('Qué conectamos en la consultoría') }}" data-aos="fade-left" data-aos-delay="100">
+            <aside class="{{ $card }} flex flex-col justify-between gap-5.5 p-5.5 md:p-7" aria-label="{{ __('Qué conectamos en la consultoría') }}">
                 <div>
                     <div class="{{ $tag }}">{{ __('Una mirada conectada') }}</div>
                     <h2 class="text-[23px] font-bold leading-[1.55] tracking-[-0.025em] mb-2.25">{{ __('No analizamos una empresa desde una sola hoja.') }}</h2>
@@ -291,11 +291,11 @@
             <div class="mb-4.75" data-aos="fade-up">
                 <div class="{{ $tag }}">{{ __('Responsabilidades') }}</div>
                 <h2 class="{{ $h2 }}">{{ __('La consultoría funciona mejor cuando cada parte sabe qué debe aportar.') }}</h2>
-                <p class="{{ $desc }}">{{ __('OTIUM analiza y estructura; la empresa aporta la información, valida los hechos y conserva la decisión final sobre su gestión.') }}</p>
+                <p class="{{ $desc }}">{{ __('Otium analiza y estructura; la empresa aporta la información, valida los hechos y conserva la decisión final sobre su gestión.') }}</p>
             </div>
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-4.5">
                 @foreach ([
-                    ['OTIUM', '✓', 'text-accent', [
+                    ['Otium', '✓', 'text-accent', [
                         __('Releva el problema y define el marco de análisis del proyecto.'),
                         __('Revisa, ordena y analiza la información incluida en el alcance.'),
                         __('Prepara modelos, matrices, reportes y recomendaciones acordados.'),
@@ -312,7 +312,7 @@
                     <h3 class="{{ $h3 }}">{{ $who }}</h3>
                     <div class="grid gap-2.5 mt-3.5">
                         @foreach ($items as $item)
-                        <div class="grid grid-cols-[22px_1fr] gap-2.5 text-sm text-[#474142]"><i class="not-italic font-extrabold {{ $color }}">{{ $mark }}</i><span>{{ $item }}</span></div>
+                        <div class="grid grid-cols-[22px_1fr] gap-2.5 text-sm text-[#474142]"><i class="not-italic font-extrabold {{ $color }}" aria-hidden="true">{{ $mark }}</i><span>{{ $item }}</span></div>
                         @endforeach
                     </div>
                 </article>
@@ -354,11 +354,11 @@
                 <h2 class="{{ $h2 }}">{{ __('Más que un informe: una estructura para ver y decidir.') }}</h2>
             </div>
             <div class="{{ $card }} overflow-hidden p-2" data-aos="fade-up">
-                <table class="w-full border-collapse text-[13px] md:text-sm" aria-label="{{ __('Antes y con OTIUM') }}">
+                <table class="w-full border-collapse text-[13px] md:text-sm" aria-label="{{ __('Antes y con Otium') }}">
                     <thead>
                         <tr>
                             <th class="text-left px-2.25 py-3 md:px-3.5 md:py-3.75 text-[11px] uppercase tracking-[.12em] border-b border-[#E6E1DE] text-[#81584F]">{{ __('Sin un proceso estructurado') }}</th>
-                            <th class="text-left px-2.25 py-3 md:px-3.5 md:py-3.75 text-[11px] uppercase tracking-[.12em] border-b border-[#E6E1DE] text-[#17616E]">{{ __('Con OTIUM') }}</th>
+                            <th class="text-left px-2.25 py-3 md:px-3.5 md:py-3.75 text-[11px] uppercase tracking-[.12em] border-b border-[#E6E1DE] text-[#17616E]">{{ __('Con Otium') }}</th>
                         </tr>
                     </thead>
                     <tbody>

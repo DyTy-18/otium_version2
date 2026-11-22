@@ -1,6 +1,5 @@
-<x-layout title="Outsourcing Contable, Impuestos y Transformación Digital en Bolivia | Otium"
-    description="OTIUM Consultores: expertos en outsourcing contable y financiero, auditoría integral, transformación digital y constitución de empresas en Bolivia. Más de 15 años de experiencia."
-    ogImage="/images/otium/hero/hero.png">
+<x-layout title="Contabilidad, impuestos y auditoría en Bolivia | Otium"
+    description="Firma boliviana de contabilidad, impuestos, auditoría y consultoría en La Paz y Santa Cruz. Independent Member of GGI. Agende su diagnóstico gratuito.">
 
 
     
@@ -8,10 +7,10 @@
     <!-- 2. Hero Section — Brand Guidelines 2026: fondo plano + reporte mensual de ejemplo -->
     <section id="home" class="pt-32 pb-20 md:pt-36 bg-white">
         <div class="container-2026 grid grid-cols-1 lg:grid-cols-[1.05fr_.95fr] gap-14 items-center">
-            <div data-aos="fade-up">
+            <div>
                 <p class="mb-3 text-xs font-bold tracking-[.14em] uppercase text-primary">{{ __('Outsourcing contable · Impuestos · Transformación digital') }}</p>
                 <h1 class="text-[clamp(38px,5.4vw,62px)] font-bold leading-[1.06] tracking-[-0.02em] text-black">
-                    {{ __('Transformamos la gestión') }} <span class="text-primary">{{ __('Financiera y Digital') }}</span> {{ __('de tu empresa') }}
+                    {{ __('Contabilidad, impuestos y') }} <span class="text-primary">{{ __('gestión digital') }}</span> {{ __('para su empresa en Bolivia') }}
                 </h1>
                 <p class="mt-5.5 text-lg text-muted max-w-[52ch]">
                     {{ __('Gestionamos tu contabilidad, impuestos y nómina. Y te entregamos un dashboard mensual que tu gerencia entiende — con Microsoft 365, SharePoint y Power BI.') }}
@@ -28,7 +27,7 @@
             </div>
 
             {{-- Ejemplo del reporte mensual que recibe el cliente (datos ilustrativos) --}}
-            <div class="p-6.5 bg-white border border-line border-t-4 border-t-primary" aria-label="{{ __('Ejemplo de reporte mensual') }}" data-aos="fade-left" data-aos-delay="150">
+            <div class="p-6.5 bg-white border border-line border-t-4 border-t-primary" aria-label="{{ __('Ejemplo de reporte mensual') }}">
                 <div class="flex justify-between items-baseline gap-3 mb-4.5">
                     <span class="font-bold">{{ __('Reporte mensual a gerencia') }}</span>
                     <span class="text-[11px] tracking-widest uppercase text-muted">{{ __('Ejemplo') }}</span>
@@ -71,7 +70,7 @@
         <!-- Columna izquierda (50%): 40% vacío + imagen pegada a la derecha (60%) -->
         <div class="w-full md:w-1/2 relative self-stretch min-h-[50vh] md:min-h-0">
             <div class="absolute inset-y-0 right-0 w-4/5">
-                <img src="/images/otium/hero/hero2.jpeg" alt="OTIUM Corporate"
+                <img src="/images/otium/hero/hero2.webp" alt="" width="1448" height="1086" fetchpriority="high"
                     class="w-full h-full object-cover" style="filter: blur(3px);">
             </div>
         </div>
@@ -80,16 +79,16 @@
         <div class="w-full md:w-1/2 relative z-10 flex items-center justify-start px-4 py-16 md:py-0">
             <div class="bg-white/55 backdrop-blur-2xl rounded-2xl p-10 md:p-14 shadow-2xl border border-white/40 w-[105%] -translate-x-[20%]">
                 <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 leading-tight mb-8">
-                    {{ __('Transformamos la gestión') }}
-                    <span class="text-primary">{{ __('Financiera y Digital') }}</span>
-                    {{ __('de tu empresa') }}
+                    {{ __('Contabilidad, impuestos y') }}
+                    <span class="text-primary">{{ __('gestión digital') }}</span>
+                    {{ __('para su empresa en Bolivia') }}
                 </h1>
                 <p class="text-lg md:text-xl text-gray-600 mb-10">
                     {{ __('Gestionamos tu contabilidad, impuestos y nómina. Y te entregamos un dashboard mensual que tu gerencia entiende — con Microsoft 365, SharePoint y Power BI.') }}
                 </p>
                 <div class="flex flex-col sm:flex-row gap-5">
                     <a href="{{ route('contact') }}"
-                        class="px-9 py-4 bg-primary text-white rounded-lg text-lg font-semibold shadow-lg hover:bg-red-700 hover:shadow-xl transition-all transform hover:-translate-y-1 text-center">
+                        class="px-9 py-4 bg-primary text-white rounded-lg text-lg font-semibold shadow-lg hover:bg-red-700 hover:shadow-xl transition transform hover:-translate-y-1 text-center">
                         {{ __('Agenda tu diagnóstico gratuito') }}
                     </a>
                     <a href="{{ route('services.index') }}"
@@ -131,7 +130,7 @@
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                 <!-- Item 1 -->
-                <div class="bg-white p-8 rounded-xl border border-gray-100 shadow-md hover:shadow-xl transition-all hover:-translate-y-2 duration-300"
+                <div class="bg-white p-8 rounded-xl border border-gray-100 shadow-md hover:shadow-xl transition hover:-translate-y-2 duration-300"
                     data-aos="fade-up">
                     <div class="w-12 h-12 bg-teal-50 rounded-lg flex items-center justify-center mb-6 text-accent">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -144,7 +143,7 @@
                 </div>
 
                 <!-- Item 2 -->
-                <div class="bg-white p-8 rounded-xl border border-gray-100 shadow-md hover:shadow-xl transition-all hover:-translate-y-2 duration-300"
+                <div class="bg-white p-8 rounded-xl border border-gray-100 shadow-md hover:shadow-xl transition hover:-translate-y-2 duration-300"
                     data-aos="fade-up" data-aos-delay="100">
                     <div class="w-12 h-12 bg-teal-50 rounded-lg flex items-center justify-center mb-6 text-accent">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -157,7 +156,7 @@
                 </div>
 
                 <!-- Item 3 -->
-                <div class="bg-white p-8 rounded-xl border border-gray-100 shadow-md hover:shadow-xl transition-all hover:-translate-y-2 duration-300"
+                <div class="bg-white p-8 rounded-xl border border-gray-100 shadow-md hover:shadow-xl transition hover:-translate-y-2 duration-300"
                     data-aos="fade-up" data-aos-delay="200">
                     <div class="w-12 h-12 bg-teal-50 rounded-lg flex items-center justify-center mb-6 text-accent">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -171,7 +170,7 @@
                 </div>
 
                 <!-- Item 4 -->
-                <div class="bg-white p-8 rounded-xl border border-gray-100 shadow-md hover:shadow-xl transition-all hover:-translate-y-2 duration-300"
+                <div class="bg-white p-8 rounded-xl border border-gray-100 shadow-md hover:shadow-xl transition hover:-translate-y-2 duration-300"
                     data-aos="fade-up" data-aos-delay="300">
                     <div class="w-12 h-12 bg-teal-50 rounded-lg flex items-center justify-center mb-6 text-accent">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -185,7 +184,7 @@
                 </div>
 
                 <!-- Item 5 -->
-                <div class="bg-white p-8 rounded-xl border border-gray-100 shadow-md hover:shadow-xl transition-all hover:-translate-y-2 duration-300"
+                <div class="bg-white p-8 rounded-xl border border-gray-100 shadow-md hover:shadow-xl transition hover:-translate-y-2 duration-300"
                     data-aos="fade-up" data-aos-delay="400">
                     <div class="w-12 h-12 bg-teal-50 rounded-lg flex items-center justify-center mb-6 text-accent">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -199,7 +198,7 @@
                 </div>
 
                 <!-- Item 6 -->
-                <div class="bg-white p-8 rounded-xl border border-gray-100 shadow-md hover:shadow-xl transition-all hover:-translate-y-2 duration-300"
+                <div class="bg-white p-8 rounded-xl border border-gray-100 shadow-md hover:shadow-xl transition hover:-translate-y-2 duration-300"
                     data-aos="fade-up" data-aos-delay="500">
                     <div class="w-12 h-12 bg-teal-50 rounded-lg flex items-center justify-center mb-6 text-accent">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -282,7 +281,7 @@
 
                 <!-- Image Side -->
                 <div class="relative h-full min-h-[400px]" data-aos="fade-left">
-                    <img src="/images/otium/chouse/img_seccion_porqueelegrinos.jpeg" alt="Why Choose Us"
+                    <img src="/images/otium/chouse/img_seccion_porqueelegrinos.webp" alt="Equipo de Otium revisando información contable" width="1200" height="675" loading="lazy"
                         class="absolute inset-0 w-full h-full object-cover rounded-2xl shadow-xl">
                     <div class="absolute inset-0 bg-accent/20 rounded-2xl mix-blend-multiply"></div>
                 </div>
@@ -303,8 +302,8 @@
             <div class="grid grid-cols-2 md:grid-cols-5 gap-6 mb-12" data-aos="fade-up" data-aos-delay="100">
 
                 <!-- Microsoft 365 -->
-                <div class="flex flex-col items-center gap-3 group bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition-all duration-300">
-                    <div class="grayscale group-hover:grayscale-0 transition-all duration-300 opacity-60 group-hover:opacity-100">
+                <div class="flex flex-col items-center gap-3 group bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition duration-300">
+                    <div class="grayscale group-hover:grayscale-0 transition duration-300 opacity-60 group-hover:opacity-100">
                         <svg width="56" height="56" viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <rect x="1"  y="1"  width="10" height="10" fill="#F25022"/>
                             <rect x="12" y="1"  width="10" height="10" fill="#7FBA00"/>
@@ -316,8 +315,8 @@
                 </div>
 
                 <!-- SharePoint -->
-                <div class="flex flex-col items-center gap-3 group bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition-all duration-300">
-                    <div class="grayscale group-hover:grayscale-0 transition-all duration-300 opacity-60 group-hover:opacity-100">
+                <div class="flex flex-col items-center gap-3 group bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition duration-300">
+                    <div class="grayscale group-hover:grayscale-0 transition duration-300 opacity-60 group-hover:opacity-100">
                         <svg width="56" height="56" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <circle cx="30" cy="18" r="12" fill="#0364B8"/>
                             <circle cx="18" cy="28" r="10" fill="#0078D4"/>
@@ -329,8 +328,8 @@
                 </div>
 
                 <!-- Power BI -->
-                <div class="flex flex-col items-center gap-3 group bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition-all duration-300">
-                    <div class="grayscale group-hover:grayscale-0 transition-all duration-300 opacity-60 group-hover:opacity-100">
+                <div class="flex flex-col items-center gap-3 group bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition duration-300">
+                    <div class="grayscale group-hover:grayscale-0 transition duration-300 opacity-60 group-hover:opacity-100">
                         <svg width="56" height="56" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <rect x="6"  y="28" width="8"  height="14" rx="2" fill="#F2C811"/>
                             <rect x="18" y="20" width="8"  height="22" rx="2" fill="#F2C811"/>
@@ -341,15 +340,15 @@
                 </div>
 
                 <!-- QuickBooks — nuevo. Sin archivo oficial de Intuit en el paquete: marca de texto neutra hasta tener el logo -->
-                <div class="flex flex-col items-center gap-3 group bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition-all duration-300 ring-1 ring-primary">
+                <div class="flex flex-col items-center gap-3 group bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition duration-300 ring-1 ring-primary">
                     <div class="w-14 h-14 rounded-lg bg-gray-100 grid place-items-center text-sm font-bold text-gray-500">QB</div>
                     <span class="text-sm font-semibold text-gray-800 text-center">QuickBooks</span>
                     <span class="-mt-2 text-[11px] font-bold text-primary">{{ __('Nuevo') }}</span>
                 </div>
 
                 <!-- Odoo -->
-                <div class="flex flex-col items-center gap-3 group bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition-all duration-300">
-                    <div class="grayscale group-hover:grayscale-0 transition-all duration-300 opacity-60 group-hover:opacity-100">
+                <div class="flex flex-col items-center gap-3 group bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition duration-300">
+                    <div class="grayscale group-hover:grayscale-0 transition duration-300 opacity-60 group-hover:opacity-100">
                         <svg width="56" height="56" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <circle cx="24" cy="24" r="22" fill="#714B67"/>
                             <circle cx="24" cy="24" r="10" fill="white"/>
@@ -396,7 +395,7 @@
                 <!-- Enlarged Layout without rotation -->
                 <div class="w-full md:w-1/2 relative" data-aos="fade-right">
                     <div class="relative w-full h-[500px] md:h-[600px] rounded-2xl overflow-hidden shadow-2xl">
-                        <img src="/images/otium/carousel/outsourcung_contable.png" alt="Equipo OTIUM" class="w-full h-full object-cover">
+                        <img src="/images/otium/carousel/outsourcung_contable.webp" alt="Reunión de trabajo revisando reportes financieros" width="1600" height="873" loading="lazy" class="w-full h-full object-cover">
                         <!-- Gradient fade to white at the bottom -->
                         <div
                             class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-white via-white/40 to-transparent">
@@ -449,7 +448,7 @@
                                     class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white font-bold text-sm">
                                     JCM</div>
                                 <div>
-                                    <h4 class="font-bold text-gray-900">Juan Carlos Medina</h4>
+                                    <p class="font-bold text-gray-900">Juan Carlos Medina</p>
                                     <p class="text-xs text-gray-500">Gerente General, Casa del Camba</p>
                                 </div>
                             </div>
@@ -465,7 +464,7 @@
                                     class="w-12 h-12 bg-accent rounded-full flex items-center justify-center text-white font-bold text-sm">
                                     BF</div>
                                 <div>
-                                    <h4 class="font-bold text-gray-900">Bianca Foianini</h4>
+                                    <p class="font-bold text-gray-900">Bianca Foianini</p>
                                     <p class="text-xs text-gray-500">CEO/Founder, La Fábrica de Biancaflor</p>
                                 </div>
                             </div>
@@ -481,7 +480,7 @@
                                     class="w-12 h-12 bg-secondary rounded-full flex items-center justify-center text-white font-bold text-sm">
                                     DA</div>
                                 <div>
-                                    <h4 class="font-bold text-gray-900">Dalcy Aguilar</h4>
+                                    <p class="font-bold text-gray-900">Dalcy Aguilar</p>
                                     <p class="text-xs text-gray-500">Gerente General, Intesprog SRL</p>
                                 </div>
                             </div>
@@ -500,7 +499,7 @@
                                     class="w-12 h-12 bg-accent rounded-full flex items-center justify-center text-white font-bold text-sm">
                                     ME</div>
                                 <div>
-                                    <h4 class="font-bold text-gray-900">Marcelo Espinoza</h4>
+                                    <p class="font-bold text-gray-900">Marcelo Espinoza</p>
                                     <p class="text-xs text-gray-500">Gerente General, iTeam SRL</p>
                                 </div>
                             </div>
@@ -516,7 +515,7 @@
                                     class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white font-bold text-sm">
                                     KS</div>
                                 <div>
-                                    <h4 class="font-bold text-gray-900">Karan Sharma</h4>
+                                    <p class="font-bold text-gray-900">Karan Sharma</p>
                                     <p class="text-xs text-gray-500">Propietario, Sabor de la India</p>
                                 </div>
                             </div>
@@ -532,7 +531,7 @@
                                     class="w-12 h-12 bg-secondary rounded-full flex items-center justify-center text-white font-bold text-sm">
                                     SC</div>
                                 <div>
-                                    <h4 class="font-bold text-gray-900">Stefano Ciccioriccio</h4>
+                                    <p class="font-bold text-gray-900">Stefano Ciccioriccio</p>
                                     <p class="text-xs text-gray-500">Partner, Ciccioriccio e Associati</p>
                                 </div>
                             </div>
@@ -543,9 +542,9 @@
 
             <!-- Controls (Dots) -->
             <div class="flex justify-center mt-12 gap-3">
-                <button @click="activePage = 0" class="w-3 h-3 rounded-full transition-all duration-300"
+                <button type="button" @click="activePage = 0" aria-label="{{ __('Testimonios, página 1') }}" :aria-current="activePage === 0" class="w-3 h-3 rounded-full transition duration-300"
                     :class="activePage === 0 ? 'bg-primary scale-125' : 'bg-gray-300 hover:bg-gray-400'"></button>
-                <button @click="activePage = 1" class="w-3 h-3 rounded-full transition-all duration-300"
+                <button type="button" @click="activePage = 1" aria-label="{{ __('Testimonios, página 2') }}" :aria-current="activePage === 1" class="w-3 h-3 rounded-full transition duration-300"
                     :class="activePage === 1 ? 'bg-primary scale-125' : 'bg-gray-300 hover:bg-gray-400'"></button>
             </div>
         </div>
@@ -571,12 +570,12 @@
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                     @foreach ($latestPosts as $i => $post)
                         <article
-                            class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all hover:-translate-y-2 duration-300 cursor-pointer"
+                            class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition hover:-translate-y-2 duration-300 cursor-pointer"
                             data-aos="fade-up" data-aos-delay="{{ $i * 100 }}">
                             <a href="{{ route('blog.show', $post->slug) }}" class="block">
                                 @if ($post->image)
                                     <div class="h-48 overflow-hidden">
-                                        <img src="{{ $post->image_url }}" alt="{{ $post->title }}"
+                                        <img src="{{ $post->image_url }}" alt="{{ $post->title }}" width="1600" height="900" loading="lazy"
                                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                                     </div>
                                 @else
@@ -608,7 +607,7 @@
                                         {{ $post->excerpt }}</p>
                                 @endif
                                 <span
-                                    class="text-primary text-sm font-semibold inline-flex items-center gap-1 group-hover:gap-2 transition-all duration-300">
+                                    class="text-primary text-sm font-semibold inline-flex items-center gap-1 group-hover:gap-2 transition-[gap] duration-300">
                                     {{ __('Leer más') }}
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -641,7 +640,7 @@
 
             <div class="grid grid-cols-2 md:grid-cols-3 gap-4" data-aos="fade-up" data-aos-delay="100">
 
-                <div class="group relative bg-gray-50 border border-gray-100 rounded-2xl p-4 md:p-6 hover:border-primary/40 hover:shadow-lg transition-all duration-300 overflow-hidden">
+                <div class="group relative bg-gray-50 border border-gray-100 rounded-2xl p-4 md:p-6 hover:border-primary/40 hover:shadow-lg transition duration-300 overflow-hidden">
                     <div class="absolute inset-0 bg-linear-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                     <div class="relative z-10 flex flex-col md:flex-row items-center md:items-center gap-2 md:gap-4 text-center md:text-left">
                         <div class="w-10 h-10 md:w-12 md:h-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0 group-hover:bg-primary/20 transition-colors duration-300">
@@ -653,7 +652,7 @@
                     </div>
                 </div>
 
-                <div class="group relative bg-gray-50 border border-gray-100 rounded-2xl p-4 md:p-6 hover:border-primary/40 hover:shadow-lg transition-all duration-300 overflow-hidden">
+                <div class="group relative bg-gray-50 border border-gray-100 rounded-2xl p-4 md:p-6 hover:border-primary/40 hover:shadow-lg transition duration-300 overflow-hidden">
                     <div class="absolute inset-0 bg-linear-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                     <div class="relative z-10 flex flex-col md:flex-row items-center md:items-center gap-2 md:gap-4 text-center md:text-left">
                         <div class="w-10 h-10 md:w-12 md:h-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0 group-hover:bg-primary/20 transition-colors duration-300">
@@ -665,7 +664,7 @@
                     </div>
                 </div>
 
-                <div class="group relative bg-gray-50 border border-gray-100 rounded-2xl p-4 md:p-6 hover:border-primary/40 hover:shadow-lg transition-all duration-300 overflow-hidden">
+                <div class="group relative bg-gray-50 border border-gray-100 rounded-2xl p-4 md:p-6 hover:border-primary/40 hover:shadow-lg transition duration-300 overflow-hidden">
                     <div class="absolute inset-0 bg-linear-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                     <div class="relative z-10 flex flex-col md:flex-row items-center md:items-center gap-2 md:gap-4 text-center md:text-left">
                         <div class="w-10 h-10 md:w-12 md:h-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0 group-hover:bg-primary/20 transition-colors duration-300">
@@ -677,7 +676,7 @@
                     </div>
                 </div>
 
-                <div class="group relative bg-gray-50 border border-gray-100 rounded-2xl p-4 md:p-6 hover:border-primary/40 hover:shadow-lg transition-all duration-300 overflow-hidden">
+                <div class="group relative bg-gray-50 border border-gray-100 rounded-2xl p-4 md:p-6 hover:border-primary/40 hover:shadow-lg transition duration-300 overflow-hidden">
                     <div class="absolute inset-0 bg-linear-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                     <div class="relative z-10 flex flex-col md:flex-row items-center md:items-center gap-2 md:gap-4 text-center md:text-left">
                         <div class="w-10 h-10 md:w-12 md:h-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0 group-hover:bg-primary/20 transition-colors duration-300">
@@ -689,7 +688,7 @@
                     </div>
                 </div>
 
-                <div class="group relative bg-gray-50 border border-gray-100 rounded-2xl p-4 md:p-6 hover:border-primary/40 hover:shadow-lg transition-all duration-300 overflow-hidden">
+                <div class="group relative bg-gray-50 border border-gray-100 rounded-2xl p-4 md:p-6 hover:border-primary/40 hover:shadow-lg transition duration-300 overflow-hidden">
                     <div class="absolute inset-0 bg-linear-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                     <div class="relative z-10 flex flex-col md:flex-row items-center md:items-center gap-2 md:gap-4 text-center md:text-left">
                         <div class="w-10 h-10 md:w-12 md:h-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0 group-hover:bg-primary/20 transition-colors duration-300">
@@ -701,7 +700,7 @@
                     </div>
                 </div>
 
-                <div class="group relative bg-gray-50 border border-gray-100 rounded-2xl p-4 md:p-6 hover:border-primary/40 hover:shadow-lg transition-all duration-300 overflow-hidden">
+                <div class="group relative bg-gray-50 border border-gray-100 rounded-2xl p-4 md:p-6 hover:border-primary/40 hover:shadow-lg transition duration-300 overflow-hidden">
                     <div class="absolute inset-0 bg-linear-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                     <div class="relative z-10 flex flex-col md:flex-row items-center md:items-center gap-2 md:gap-4 text-center md:text-left">
                         <div class="w-10 h-10 md:w-12 md:h-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0 group-hover:bg-primary/20 transition-colors duration-300">
@@ -739,7 +738,7 @@
                 </div>
                 <div class="p-5 bg-[#FFF6F1] border border-[#E2E8F0] rounded-[14px]" data-aos="fade-left" data-aos-delay="100">
                     <div class="inline-flex items-center px-3.5 py-2.5 bg-white border border-[#E2E8F0] rounded-[10px]">
-                        <img src="{{ asset('images/ggi-independent-member.png') }}" alt="GGI Independent Member" class="h-8.5 w-auto">
+                        <img src="{{ asset('images/ggi-independent-member.png') }}" alt="GGI Independent Member" width="1000" height="319" loading="lazy" class="h-8.5 w-auto">
                     </div>
                 </div>
             </div>
@@ -779,7 +778,7 @@
                         </li>
                     </ul>
                     <a href="{{ route('doing-business') }}"
-                        class="inline-flex items-center gap-2 px-8 py-3 bg-accent text-white rounded-lg font-semibold shadow-lg hover:bg-teal-600 transition-all transform hover:-translate-y-1">
+                        class="inline-flex items-center gap-2 px-8 py-3 bg-accent text-white rounded-lg font-semibold shadow-lg hover:bg-teal-600 transition transform hover:-translate-y-1">
                         {{ __('Ver guía completa') }}
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                     </a>

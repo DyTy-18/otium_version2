@@ -7,6 +7,6 @@
     $heightClass = $heights[$size] ?? $heights['md'];
 @endphp
 <div {{ $attributes->merge(['class' => 'inline-flex items-center justify-center rounded-xl px-6 py-5 shrink-0']) }}>
-    <img src="{{ asset('images/ggi-independent-member.png') }}" alt="GGI Independent Member"
+    <img src="{{ asset('images/ggi-independent-member.png') }}" alt="GGI Independent Member" width="1000" height="319" loading="lazy"
         class="{{ $heightClass }} w-auto max-w-full">
 </div>
