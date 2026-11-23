@@ -22,12 +22,12 @@
                 {{ __('International Support') }}
             </h1>
             <p class="mt-5.5 text-muted text-base md:text-lg max-w-[660px]">
-                {{ __('Tu equipo en Bolivia, con acceso directo a especialistas de GGI en más de 120 países — coordinación centralizada, sin perder a tu contacto de siempre.') }}
+                {{ __('Su equipo en Bolivia, con acceso directo a especialistas de GGI en más de 120 países. Nosotros coordinamos y usted mantiene su contacto de siempre.') }}
             </p>
             <div class="flex flex-wrap gap-3 mt-7.5">
                 <a href="{{ $waSupport }}" target="_blank" rel="noopener"
                     class="inline-flex items-center justify-center gap-2 min-h-12 px-5.5 bg-primary border border-primary text-white text-sm font-bold hover:bg-[#98261f] hover:border-[#98261f] transition-colors">
-                    {{ __('Agendar Consulta Gratuita') }}
+                    {{ __('Agende una consulta gratuita') }}
                 </a>
                 <a href="{{ route('international') }}#ggi"
                     class="inline-flex items-center justify-center gap-2 min-h-12 px-5.5 bg-white border border-primary text-primary text-sm font-bold hover:bg-brand-light transition-colors">
@@ -43,16 +43,16 @@
             <div class="grid grid-cols-1 lg:grid-cols-[1.12fr_.88fr] gap-4 lg:gap-13.5 items-end mb-10 pb-4.5 border-b-2 border-accent" data-aos="fade-up">
                 <div>
                     <span class="inline-block mb-3 text-xs font-bold uppercase tracking-[.105em] text-primary">{{ __('La oportunidad') }}</span>
-                    <h2 class="text-[clamp(30px,3.6vw,46px)] font-extrabold leading-[1.08] tracking-[-0.02em] text-black">{{ __('¿Cuándo necesitás soporte internacional?') }}</h2>
+                    <h2 class="text-[clamp(30px,3.6vw,46px)] font-extrabold leading-[1.08] tracking-[-0.02em] text-black">{{ __('¿Cuándo necesita soporte internacional?') }}</h2>
                 </div>
                 <p class="text-muted max-w-xl lg:justify-self-end">{{ __('Tres momentos típicos en los que una empresa boliviana necesita una firma de confianza fuera del país.') }}</p>
             </div>
 
             @php
                 $moments = [
-                    ['bar' => 'bg-primary',   'title' => __('Expansión al exterior'),         'desc' => __('Constituís presencia, filial o representación en otro país y necesitás una firma confiable en destino, desde el primer trámite.')],
-                    ['bar' => 'bg-secondary', 'title' => __('Operación multi-país en marcha'), 'desc' => __('Ya operás en varios países y necesitás consolidar reportes, cumplimiento e impuestos bajo un mismo criterio.')],
-                    ['bar' => 'bg-accent',    'title' => __('Especialista puntual'),           'desc' => __('Necesitás una opinión legal, fiscal o de auditoría en un país específico, para una operación o transacción concreta.')],
+                    ['bar' => 'bg-primary',   'title' => __('Expansión al exterior'),         'desc' => __('Va a abrir una filial, sucursal o representación en otro país y necesita una firma confiable allí desde el primer trámite.')],
+                    ['bar' => 'bg-secondary', 'title' => __('Operación multi-país en marcha'), 'desc' => __('Ya opera en varios países y necesita consolidar reportes, cumplimiento e impuestos bajo un mismo criterio.')],
+                    ['bar' => 'bg-accent',    'title' => __('Especialista puntual'),           'desc' => __('Necesita una opinión legal, fiscal o de auditoría en un país específico, para una operación o transacción concreta.')],
                 ];
             @endphp
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4.5">
@@ -79,10 +79,10 @@
 
                 @php
                     $steps = [
-                        ['title' => __('Diagnóstico'),   'desc' => __('Entendemos qué necesitás: un país, una función, o coordinación entre varios países.')],
+                        ['title' => __('Diagnóstico'),   'desc' => __('Entendemos qué necesita: un país, una función o la coordinación entre varios países.')],
                         ['title' => __('Conexión GGI'),  'desc' => __('Identificamos la firma miembro con la especialidad y jurisdicción que corresponde.')],
                         ['title' => __('Introducción'),  'desc' => __('Coordinamos el primer contacto y definimos alcance, honorarios y cronograma.')],
-                        ['title' => __('Punto único'),   'desc' => __('Vos seguís hablando con tu equipo de Otium en Bolivia.')],
+                        ['title' => __('Punto único'),   'desc' => __('Usted sigue hablando con su equipo de Otium en Bolivia.')],
                         ['title' => __('Seguimiento'),   'desc' => __('Damos seguimiento al avance y centralizamos comunicación y entregables.')],
                         ['title' => __('Consolidación'), 'desc' => __('Si hay varios países a la vez, consolidamos reportes bajo un mismo criterio.')],
                     ];
@@ -102,7 +102,7 @@
                 </div>
 
                 <div class="mt-5 px-4.5 py-4 bg-soft border-l-4 border-primary text-muted text-sm">
-                    <strong class="text-black">{{ __('Coordinamos con firmas miembro de GGI en más de 120 países') }}</strong>, {{ __('sin que pierdas a tu equipo de siempre en Bolivia. Un solo punto de contacto, criterio consistente, alcance verdaderamente global.') }}
+                    <strong class="text-black">{{ __('Coordinamos con firmas miembro de GGI en más de 120 países') }}</strong>, {{ __('sin que pierda a su equipo de siempre en Bolivia. Un solo punto de contacto y el mismo criterio en cada país.') }}
                 </div>
             </div>
         </div>
@@ -114,9 +114,9 @@
             <div class="grid grid-cols-1 lg:grid-cols-[1.12fr_.88fr] gap-4 lg:gap-13.5 items-end mb-10 pb-4.5 border-b-2 border-accent" data-aos="fade-up">
                 <div>
                     <span class="inline-block mb-3 text-xs font-bold uppercase tracking-[.105em] text-primary">{{ __('Lo que hacemos') }}</span>
-                    <h2 class="text-[clamp(30px,3.6vw,46px)] font-extrabold leading-[1.08] tracking-[-0.02em] text-black">{{ __('Otium coordina tu operación fuera de Bolivia de punta a punta') }}</h2>
+                    <h2 class="text-[clamp(30px,3.6vw,46px)] font-extrabold leading-[1.08] tracking-[-0.02em] text-black">{{ __('Otium coordina su operación fuera de Bolivia de principio a fin') }}</h2>
                 </div>
-                <p class="text-muted max-w-xl lg:justify-self-end">{{ __('No tercerizamos y desaparecemos: seguimos siendo tu equipo en Bolivia durante todo el proceso.') }}</p>
+                <p class="text-muted max-w-xl lg:justify-self-end">{{ __('No derivamos el trabajo y desaparecemos: seguimos siendo su equipo en Bolivia durante todo el proceso.') }}</p>
             </div>
 
             @php
@@ -159,7 +159,7 @@
                     <span class="inline-block mb-3 text-xs font-bold uppercase tracking-[.105em] text-primary">{{ __('Respaldo institucional') }}</span>
                     <h2 class="text-[clamp(33px,4vw,54px)] font-extrabold leading-[1.08] tracking-[-0.02em] text-black">{{ __('Coordinado a través de GGI') }}</h2>
                     <p class="mt-3.5 text-muted text-[15px] max-w-[56ch]">{{ __('Como Independent Member of GGI, Otium no improvisa contactos: coordina con firmas que ya forman parte de la misma alianza internacional, con los mismos estándares de calidad e independencia profesional.') }}</p>
-                    <a href="{{ route('international') }}#ggi" class="inline-flex gap-1.5 mt-4 text-[13px] font-bold text-primary hover:underline">{{ __('Ver Global Reach through GGI') }} →</a>
+                    <a href="{{ route('international') }}#ggi" class="inline-flex gap-1.5 mt-4 text-[13px] font-bold text-primary hover:underline">{{ __('Ver la red GGI') }} →</a>
                 </div>
                 <div class="flex flex-col items-center gap-3 p-6.5 bg-white border border-line text-center" data-aos="fade-left" data-aos-delay="100">
                     <img src="{{ asset('images/ggi-independent-member.png') }}" alt="GGI Independent Member" width="1000" height="319" loading="lazy" class="max-w-[180px] h-auto">
@@ -182,7 +182,7 @@
                     ['q' => __('¿Otium cobra por coordinar con una firma GGI en otro país?'), 'a' => __('La coordinación inicial y el diagnóstico son gratuitos. Los honorarios de la firma miembro en destino se acuerdan directamente y se comunican con transparencia antes de comenzar.')],
                     ['q' => __('¿Qué tipo de especialistas puedo pedir?'),                     'a' => __('Contables, tributarios, legales, de auditoría o de asesoría empresarial — según lo que ofrezca la firma miembro de GGI en cada país.')],
                     ['q' => __('¿Puedo pedir soporte en varios países a la vez?'),             'a' => __('Sí. Coordinamos con más de una firma miembro simultáneamente y consolidamos el seguimiento desde Bolivia.')],
-                    ['q' => __('¿Sigo trabajando con mi equipo de Otium?'),                    'a' => __('Sí. Tu punto de contacto en Bolivia no cambia — nosotros coordinamos con la firma en el otro país y seguimos el trabajo junto a vos.')],
+                    ['q' => __('¿Sigo trabajando con mi equipo de Otium?'),                    'a' => __('Sí. Su punto de contacto en Bolivia no cambia: nosotros coordinamos con la firma del otro país y seguimos el trabajo junto a usted.')],
                     ['q' => __('¿Qué es GGI exactamente?'),                                    'a' => __('Una alianza internacional de firmas profesionales independientes, presente en más de 120 países. Cada firma miembro opera de forma independiente, con el mismo criterio riguroso. Más detalle en nuestra página International.')],
                 ];
             @endphp
@@ -201,7 +201,7 @@
 
             <div class="flex gap-3 items-start mt-6 px-5 py-4.5 bg-soft border border-line" data-aos="fade-up">
                 <div>
-                    <p class="text-sm text-black"><strong>{{ __('¿Tu empresa también necesita instalarse en Bolivia?') }}</strong> {{ __('Gestionamos constitución, NIT y cumplimiento local desde el primer día.') }}</p>
+                    <p class="text-sm text-black"><strong>{{ __('¿Su empresa también necesita instalarse en Bolivia?') }}</strong> {{ __('Gestionamos constitución, NIT y cumplimiento local desde el primer día.') }}</p>
                     <a href="{{ route('doing-business') }}" class="inline-flex gap-1.5 mt-2 text-[13px] font-bold text-primary hover:underline">{{ __('Ver Doing Business in Bolivia') }} →</a>
                 </div>
             </div>
@@ -211,12 +211,12 @@
     <!-- CTA Final -->
     <section class="py-14 bg-primary text-white text-center">
         <div class="container-2026">
-            <h2 class="text-[clamp(26px,3.6vw,40px)] font-bold leading-[1.08] tracking-[-0.02em] text-white" data-aos="fade-up">{{ __('¿Necesitás una firma de confianza fuera de Bolivia?') }}</h2>
-            <p class="mt-2.5 text-[15px] text-[#FFD9D0] max-w-3xl mx-auto" data-aos="fade-up" data-aos-delay="100">{{ __('Contanos qué necesitás y en qué país. Te conectamos con la firma miembro de GGI correcta y coordinamos el trabajo de principio a fin.') }}</p>
+            <h2 class="text-[clamp(26px,3.6vw,40px)] font-bold leading-[1.08] tracking-[-0.02em] text-white" data-aos="fade-up">{{ __('¿Necesita una firma de confianza fuera de Bolivia?') }}</h2>
+            <p class="mt-2.5 text-[15px] text-[#FFD9D0] max-w-3xl mx-auto" data-aos="fade-up" data-aos-delay="100">{{ __('Cuéntenos qué necesita y en qué país. Lo conectamos con la firma miembro de GGI adecuada y coordinamos el trabajo de principio a fin.') }}</p>
             <a href="{{ $waSupport }}" target="_blank" rel="noopener"
                 class="inline-flex items-center justify-center gap-2 min-h-12 px-5.5 mt-6.5 bg-white border border-white text-primary text-sm font-bold hover:bg-brand-light transition-colors"
                 data-aos="fade-up" data-aos-delay="200">
-                {{ __('Agendar Consulta Gratuita') }}
+                {{ __('Agende una consulta gratuita') }}
             </a>
         </div>
     </section>

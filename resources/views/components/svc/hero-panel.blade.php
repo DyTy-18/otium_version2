@@ -1,34 +1,25 @@
-{{-- Panel lateral del hero: título + etiqueta y una lista de pasos numerados unidos por una línea. --}}
+{{-- Panel lateral del hero: título + etiqueta y pasos numerados unidos por una línea fina. --}}
 @props(['title', 'status' => null, 'steps', 'label' => null])
 
-@php
-    $num = fn ($i) => match (true) {
-        $i === 0 => 'border-primary text-primary bg-white',
-        $i === 1 => 'border-secondary text-secondary bg-white',
-        $i === 2 => 'border-brand-light text-primary bg-brand-light',
-        default  => 'border-accent text-[#2e8792] bg-white',
-    };
-@endphp
-<aside class="p-5.5 md:p-7.5 bg-white border border-line border-t-[5px] border-t-primary shadow-[0_10px_26px_rgba(0,0,0,.055)]"
-    @if ($label) aria-label="{{ $label }}" @endif data-aos="fade-left" data-aos-delay="150">
-    <div class="flex items-center justify-between gap-4.5 pb-4.5 mb-2 border-b-2 border-accent">
-        <strong class="text-[19px]">{{ $title }}</strong>
+<aside class="rounded-lg border border-[#DCDCDC] bg-white shadow-[0_20px_40px_-24px_rgb(0_0_0/.25)] overflow-hidden" @if ($label) aria-label="{{ $label }}" @endif>
+    <div class="flex items-center justify-between gap-4 px-6 md:px-7 py-5 border-b border-[#DCDCDC] bg-[#FAFAFA]">
+        <strong class="text-[17px] font-semibold text-[#151515]">{{ $title }}</strong>
         @if ($status)
-            <span class="shrink-0 px-2 py-1.5 bg-brand-light text-primary text-[10px] font-extrabold uppercase tracking-[.06em]">{{ $status }}</span>
+            <span class="shrink-0 px-2 py-1 rounded bg-brand-light font-['IBM_Plex_Mono',ui-monospace,monospace] text-[11px] font-medium text-[#8C4F43]">{{ $status }}</span>
         @endif
     </div>
-    <div class="grid">
+    <ol class="px-6 md:px-7 py-3">
         @foreach ($steps as $i => $s)
-        <div class="relative grid grid-cols-[42px_1fr] gap-3 items-start py-4">
-            @unless ($loop->last)
-            <span class="absolute left-4 top-12 -bottom-0.5 w-px bg-mid"></span>
-            @endunless
-            <span class="w-8.5 h-8.5 grid place-items-center border text-[11px] font-extrabold {{ $num($i) }}">{{ str_pad($i + 1, 2, '0', STR_PAD_LEFT) }}</span>
-            <span>
-                <strong class="block mb-0.5 text-sm">{{ $s['title'] }}</strong>
-                <small class="block text-muted text-[12.5px]">{{ $s['desc'] }}</small>
-            </span>
-        </div>
+            <li class="relative grid grid-cols-[32px_1fr] gap-3.5 items-start py-3.5">
+                @unless ($loop->last)
+                    <span class="absolute left-[15.5px] top-[46px] -bottom-[2px] w-px bg-[#DCDCDC]" aria-hidden="true"></span>
+                @endunless
+                <span class="w-8 h-8 grid place-items-center rounded-full border font-['IBM_Plex_Mono',ui-monospace,monospace] text-[11px] font-medium tabular-nums {{ $loop->first ? 'bg-primary border-primary text-white' : 'bg-white border-[#DCDCDC] text-primary' }}">{{ str_pad($i + 1, 2, '0', STR_PAD_LEFT) }}</span>
+                <span>
+                    <strong class="block text-[15px] font-semibold text-[#151515]">{{ $s['title'] }}</strong>
+                    <small class="block mt-0.5 text-[13.5px] leading-snug text-[#4f5455]">{{ $s['desc'] }}</small>
+                </span>
+            </li>
         @endforeach
-    </div>
+    </ol>
 </aside>

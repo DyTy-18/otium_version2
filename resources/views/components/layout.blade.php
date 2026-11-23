@@ -1,5 +1,5 @@
 @props([
-    'title'       => 'Otium | Outsourcing Contable Digital Bolivia · Santa Cruz · La Paz',
+    'title'       => 'Contabilidad, impuestos y auditoría en Bolivia | Otium',
     'description' => 'Firma boliviana especializada en outsourcing contable, auditoría integral y transformación digital para medianas y grandes empresas.',
     'ogImage'     => '/images/og/otium-og.jpg',
     'headerOverlay' => false, // header blanco sobre un hero oscuro
@@ -78,6 +78,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -130,7 +131,7 @@
         {{-- WhatsApp --}}
         <div class="relative flex items-center gap-3 group">
             <span class="absolute right-full mr-3 opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition duration-300 bg-gray-900 text-white text-sm font-medium px-4 py-2 rounded-xl shadow-lg whitespace-nowrap pointer-events-none">
-                Escríbenos por WhatsApp
+                Escríbanos por WhatsApp
             </span>
             <a href="https://wa.me/{{ $wa }}?text=Hola%2C%20me%20comunico%20desde%20el%20sitio%20web%20de%20Otium.%20Quisiera%20m%C3%A1s%20informaci%C3%B3n."
                target="_blank" rel="noopener" aria-label="Contactar por WhatsApp"

@@ -21,12 +21,12 @@
                     {{ __('Doing Business in Bolivia') }}
                 </h1>
                 <p class="text-xl md:text-2xl text-white/90 mb-8 leading-relaxed font-light">
-                    {{ __('Tu socio local experto para constitución legal, cumplimiento tributario, contabilidad y nómina — desde el primer día y en tu idioma.') }}
+                    {{ __('Su socio local para la constitución legal, el cumplimiento tributario, la contabilidad y la nómina, desde el primer día y en su idioma.') }}
                 </p>
                 <div class="flex flex-col sm:flex-row gap-4">
                     <a href="{{ route('contact') }}"
                         class="inline-block px-8 py-4 bg-primary text-white font-bold rounded-lg shadow-lg hover:bg-white hover:text-primary transition transform hover:-translate-y-1 text-center">
-                        {{ __('Agendar Consulta Gratuita') }}
+                        {{ __('Agende una consulta gratuita') }}
                     </a>
                     <a href="{{ route('services.constitucion-empresas') }}"
                         class="inline-block px-8 py-4 border-2 border-white/50 text-white font-semibold rounded-lg hover:bg-white/10 transition text-center">
@@ -92,11 +92,11 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
                 @php
                 $steps = [
-                    ['num' => '01', 'title' => __('Decisión de estructura legal'), 'desc' => __('Sucursal o nueva sociedad (SRL/SA). Evaluamos tu actividad, socios y objetivos para recomendar la estructura correcta.')],
+                    ['num' => '01', 'title' => __('Decisión de estructura legal'), 'desc' => __('Sucursal o nueva sociedad (SRL/SA). Evaluamos su actividad, sus socios y sus objetivos para recomendar la estructura adecuada.')],
                     ['num' => '02', 'title' => __('Apostilla y traducción de documentos'), 'desc' => __('Los documentos societarios extranjeros (estatutos, poderes notariales) deben ser apostillados y traducidos. Coordinamos toda la cadena.')],
                     ['num' => '03', 'title' => __('Inscripción en SEPREC'), 'desc' => __('Registro de comercio ante el Servicio Plurinacional de Registro de Comercio. Obligatorio antes de cualquier otro paso.')],
                     ['num' => '04', 'title' => __('NIT — Registro Tributario (SIN)'), 'desc' => __('Inscripción en el Servicio de Impuestos Nacionales de Bolivia, incluyendo la selección del régimen tributario aplicable.')],
-                    ['num' => '05', 'title' => __('Habilitación de facturación electrónica'), 'desc' => __('Bolivia utiliza facturación electrónica obligatoria. Configuramos tu sistema para que puedas facturar desde el primer día.')],
+                    ['num' => '05', 'title' => __('Habilitación de facturación electrónica'), 'desc' => __('En Bolivia la facturación electrónica es obligatoria. Configuramos su sistema para que pueda facturar desde el primer día.')],
                     ['num' => '06', 'title' => __('Cumplimiento continuo'), 'desc' => __('IVA mensual, impuesto corporativo (IUE), nómina (AFP/CNS) e informes financieros — gestionado por nuestro equipo.')],
                 ];
                 @endphp
@@ -130,7 +130,7 @@
                     <span class="text-sm font-semibold uppercase tracking-wider text-accent mb-2 block">{{ __('Lo que hacemos') }}</span>
                     <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6">{{ __('Otium gestiona la instalación operativa completa') }}</h2>
                     <p class="text-gray-600 text-lg leading-relaxed mb-6">
-                        {{ __('No somos un estudio jurídico ni una oficina de trámites. Somos una firma multidisciplinaria — abogados asociados, contadores, asesores tributarios y equipo tecnológico — trabajando juntos para que tu empresa arranque sin brechas de cumplimiento.') }}
+                        {{ __('No somos un estudio jurídico ni una oficina de trámites. Somos una firma multidisciplinaria: abogados asociados, contadores, asesores tributarios y un equipo tecnológico que trabajan juntos para que su empresa empiece a operar sin brechas de cumplimiento.') }}
                     </p>
                     <ul class="space-y-4">
                         @foreach([
@@ -138,8 +138,8 @@
                             __('Contabilidad mensual y cierre financiero'),
                             __('Declaraciones impositivas (IVA, IT, IUE) ante el SIN'),
                             __('Nómina, AFP y trámites ante el Ministerio de Trabajo'),
-                            __('Dashboards ejecutivos en Power BI en tu idioma'),
-                            __('Gestión Documental en SharePoint'),
+                            __('Dashboards ejecutivos en Power BI en su idioma'),
+                            __('Gestión documental en SharePoint'),
                         ] as $item)
                         <li class="flex items-start gap-3">
                             <svg class="w-5 h-5 text-accent shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -210,7 +210,7 @@
     <!-- FAQ -->
     <section class="py-20 bg-white">
         <div class="container mx-auto px-6 max-w-4xl">
-            <h2 class="text-3xl font-bold text-gray-900 text-center mb-12" data-aos="fade-up">{{ __('Preguntas Frecuentes') }}</h2>
+            <h2 class="text-3xl font-bold text-gray-900 text-center mb-12" data-aos="fade-up">{{ __('Preguntas frecuentes') }}</h2>
             <div class="space-y-4" x-data="{ active: null }">
                 @php
                 $faqs = [
@@ -220,11 +220,11 @@
                     ],
                     [
                         'q' => __('¿Necesito una oficina física en Bolivia?'),
-                        'a' => __('Se requiere un domicilio legal registrado para SEPREC y el SIN. Otium puede orientarte sobre soluciones eficientes según tu modelo operativo.'),
+                        'a' => __('Se requiere un domicilio legal registrado para SEPREC y el SIN. Otium puede orientarle sobre las opciones que mejor se ajustan a su modelo operativo.'),
                     ],
                     [
                         'q' => __('¿Otium puede comunicarse en inglés o portugués?'),
-                        'a' => __('Sí. Nuestro equipo trabaja en español, inglés y portugués. Los reportes, dashboards y la comunicación habitual pueden entregarse en tu idioma preferido.'),
+                        'a' => __('Sí. Nuestro equipo trabaja en español, inglés y portugués. Los reportes, los dashboards y la comunicación habitual pueden entregarse en el idioma que usted prefiera.'),
                     ],
                     [
                         'q' => __('¿Cuánto tiempo toma la instalación completa?'),
@@ -232,7 +232,7 @@
                     ],
                     [
                         'q' => __('¿Qué obligaciones recurrentes tiene mi empresa en Bolivia?'),
-                        'a' => __('Mensualmente: declaraciones de IVA e IT. Anualmente: declaración del IUE (impuesto corporativo). Si tenés empleados: aportes mensuales a AFP y CNS. Otium gestiona todas estas obligaciones como parte de nuestros servicios de outsourcing.'),
+                        'a' => __('Mensualmente: declaraciones de IVA e IT. Anualmente: declaración del IUE (impuesto corporativo). Si tiene empleados: aportes mensuales a AFP y CNS. Otium gestiona todas estas obligaciones como parte de nuestros servicios de outsourcing.'),
                     ],
                 ];
                 @endphp
@@ -253,7 +253,7 @@
             {{-- Cruce del .docx de GGI (punto 4d): colores exactos de marca --}}
             <div class="mt-6 max-w-3xl mx-auto flex gap-2.5 p-4 bg-[#FFF6F1] border border-[#E2E8F0] rounded-xl" data-aos="fade-up">
                 <div>
-                    <p class="text-[13px] text-[#334155]"><strong>{{ __('¿Tu operación también necesita soporte fuera de Bolivia?') }}</strong> {{ __('Coordinamos especialistas en más de 120 países a través de GGI.') }}</p>
+                    <p class="text-[13px] text-[#334155]"><strong>{{ __('¿Su operación también necesita soporte fuera de Bolivia?') }}</strong> {{ __('Coordinamos especialistas en más de 120 países a través de GGI.') }}</p>
                     <a href="{{ route('international-support') }}"
                         class="inline-flex gap-1.5 mt-1.5 text-[13px] font-semibold leading-none text-[#B42E25] hover:underline">
                         {{ __('Ver International Support') }} →
@@ -270,12 +270,12 @@
         <div class="container mx-auto px-6 relative z-10 text-center">
             <h2 class="text-3xl md:text-5xl font-bold text-white mb-6" data-aos="fade-up">{{ __('¿Listo para entrar al mercado boliviano?') }}</h2>
             <p class="text-xl text-white/90 mb-10 max-w-3xl mx-auto" data-aos="fade-up" data-aos-delay="100">
-                {{ __('Agenda una consulta inicial gratuita. Revisamos tu estructura, cronograma y requisitos de cumplimiento — sin compromiso.') }}
+                {{ __('Agende una consulta inicial gratuita. Revisamos su estructura, su cronograma y los requisitos de cumplimiento, sin compromiso.') }}
             </p>
             <div class="flex flex-col sm:flex-row justify-center gap-4" data-aos="fade-up" data-aos-delay="200">
                 <a href="{{ route('contact') }}"
                     class="px-10 py-4 bg-primary text-white rounded-lg font-bold shadow-xl hover:bg-white hover:text-primary transition duration-300">
-                    {{ __('Agendar Consulta Gratuita') }}
+                    {{ __('Agende una consulta gratuita') }}
                 </a>
                 <a href="{{ route('services.constitucion-empresas') }}"
                     class="px-10 py-4 border-2 border-white/50 text-white rounded-lg font-semibold hover:bg-white/10 transition duration-300">

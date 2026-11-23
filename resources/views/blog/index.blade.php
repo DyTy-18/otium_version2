@@ -86,7 +86,7 @@
                                         <span class="font-bold text-primary group-hover:text-primary transition-colors">{{ $post->category->name }}</span>
                                         <span>•</span>
                                     @endif
-                                    <span>{{ $post->published_at->format('d M, Y') }}</span>
+                                    <span>{{ $post->published_at->locale('es')->isoFormat('D MMM YYYY') }}</span>
                                     <span>•</span>
                                     <span>{{ $post->reading_time }} {{ __('min lectura') }}</span>
                                 </div>

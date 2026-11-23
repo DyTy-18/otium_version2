@@ -160,7 +160,7 @@
                             </svg>
                         </div>
                         <div>
-                            <p class="text-sm text-white/80 font-normal">{{ __('Respuesta inmediata') }}</p>
+                            <p class="text-sm text-white/80 font-normal">{{ __('Le respondemos en el día hábil') }}</p>
                             <p class="text-lg">{{ __('Chatear por WhatsApp') }}</p>
                         </div>
                         <svg class="w-5 h-5 ml-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -180,7 +180,7 @@
                                 </svg>
                             </div>
                             <div>
-                                <h3 class="font-bold text-lg text-gray-900 mb-1">{{ __('Correo Electrónico Central') }}</h3>
+                                <h3 class="font-bold text-lg text-gray-900 mb-1">{{ __('Correo electrónico central') }}</h3>
                                 <p class="text-gray-600 hover:text-primary transition-colors cursor-pointer">
                                     info@otium.com.bo</p>
                             </div>

@@ -27,9 +27,9 @@ Route::get('/lang/{locale}', function (string $locale) {
 // Rutas públicas
 // ─────────────────────────────────────────
 Route::get('/', fn () => view('welcome'))->name('home');
-// Inicio nuevo en prueba (noindex). Cuando se apruebe, reemplaza a 'welcome'.
-Route::get('/inicio-v2', fn () => view('welcome-v2'))->name('home.v2');
-Route::get('/inicio-v3', fn () => view('welcome-v3'))->name('home.v3');
+// Versiones de prueba del inicio que ya no existen
+Route::redirect('/inicio-v2', '/', 301);
+Route::redirect('/inicio-v3', '/', 301);
 Route::get('/servicios', fn () => view('services.index'))->name('services.index');
 Route::get('/servicios/outsourcing-contable', fn () => view('services.outsourcing'))->name('services.outsourcing');
 Route::get('/servicios/gestion-tributaria', fn () => view('services.gestion-tributaria'))->name('services.gestion-tributaria');
@@ -63,6 +63,18 @@ Route::post('/diagnostico-gratuito', [ContactController::class, 'store'])
     ->name('contact.store');
 
 // Blog público
+// Sitemap: páginas fijas + servicios del catálogo + artículos publicados (se actualiza solo)
+Route::get('/sitemap.xml', function () {
+    $pages = collect(['home', 'services.index'])
+        ->merge(array_column(config('services_catalog'), 'route'))
+        ->merge(['about', 'international', 'doing-business', 'international-support', 'contact', 'blog.index'])
+        ->map(fn ($name) => route($name));
+
+    return response()
+        ->view('sitemap', ['pages' => $pages, 'posts' => \App\Models\Post::published()->latest('published_at')->get(['slug', 'updated_at'])])
+        ->header('Content-Type', 'application/xml');
+})->name('sitemap');
+
 Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');
 Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show');
 Route::get('/blog/{post:slug}/documento', [DocumentController::class, 'show'])->name('documents.show');

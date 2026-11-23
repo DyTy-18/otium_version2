@@ -53,7 +53,7 @@
                         {{ $post->author_name }}
                     </span>
                     <span>•</span>
-                    <span>{{ $post->published_at->format('d \d\e F, Y') }}</span>
+                    <span>{{ $post->published_at->locale('es')->isoFormat('D [de] MMMM [de] YYYY') }}</span>
                     <span>•</span>
                     <span>{{ $post->reading_time }} {{ __('min de lectura') }}</span>
                 </div>
@@ -215,7 +215,7 @@
                                     {{ $relPost->title }}
                                 </a>
                             </h3>
-                            <p class="text-xs text-gray-400">{{ $relPost->published_at->format('d M, Y') }}</p>
+                            <p class="text-xs text-gray-400">{{ $relPost->published_at->locale('es')->isoFormat('D MMM YYYY') }}</p>
                         </div>
                     </article>
                 @endforeach

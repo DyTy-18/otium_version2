@@ -1,7 +1,7 @@
 <x-mail::message>
 # Nuevo diagnóstico gratuito
 
-Has recibido una solicitud desde el formulario de **OTIUM Consultores**.
+Has recibido una solicitud desde el formulario del sitio de **Otium**.
 
 | | |
 |---|---|
@@ -33,5 +33,5 @@ Responder por WhatsApp
 @endif
 
 Gracias,<br>
-Sistema OTIUM Consultores
+Sitio web de Otium
 </x-mail::message>

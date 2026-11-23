@@ -13,7 +13,7 @@
                     {{ __('Dashboards y reportes gerenciales') }}<span class="text-primary"> {{ __('que su empresa entiende') }}</span>
                 </h1>
                 <p class="text-xl md:text-2xl text-white/90 mb-10 leading-relaxed font-light">
-                    {{ __('¿Tus datos están en diez archivos distintos y nadie los entiende en una reunión de directorio?') }}
+                    {{ __('¿Sus datos están en diez archivos distintos y nadie los entiende en una reunión de directorio?') }}
                 </p>
                 <a href="{{ route('contact') }}"
                     class="inline-block px-8 py-4 bg-primary text-white font-bold rounded-lg shadow-lg hover:bg-white hover:text-primary transition transform hover:-translate-y-1">
@@ -38,7 +38,7 @@
                     <span class="text-primary font-bold tracking-wider uppercase text-sm mb-2 block">Power BI & Analytics</span>
                     <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6">{{ __('De datos dispersos a visión ejecutiva') }}</h2>
                     <p class="text-gray-600 text-lg leading-relaxed mb-6">
-                        Tomamos datos de tu ERP, Excel, banco o cualquier fuente y los transformamos en un dashboard interactivo actualizado mensualmente — listo para tu reunión de directorio.
+                        Tomamos datos de su ERP, Excel, banco o cualquier otra fuente y los transformamos en un dashboard interactivo actualizado cada mes, listo para su reunión de directorio.
                     </p>
                     <p class="text-gray-600 text-lg leading-relaxed">
                         En <strong class="text-secondary">Otium</strong> nos encargamos del diseño, la conexión de datos y la capacitación. Sin necesidad de un equipo de TI interno.
@@ -57,7 +57,7 @@
                     <div class="w-14 h-14 bg-red-50 rounded-lg flex items-center justify-center mb-6 text-primary">
                         <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
                     </div>
-                    <h3 class="text-xl font-bold text-gray-900 mb-3">{{ __('KPIs en tiempo real') }}</h3>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">{{ __('KPIs actualizados en cada cierre') }}</h3>
                     <p class="text-gray-600">Ventas, costos, rentabilidad y liquidez visibles en una sola pantalla actualizada.</p>
                 </div>
                 <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-xl transition duration-300 border-t-4 border-primary" data-aos="fade-up" data-aos-delay="100">
@@ -79,7 +79,7 @@
                         <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
                     </div>
                     <h3 class="text-xl font-bold text-gray-900 mb-3">{{ __('Acceso desde cualquier dispositivo') }}</h3>
-                    <p class="text-gray-600">Consulta tu información desde celular, tablet o computadora en cualquier momento.</p>
+                    <p class="text-gray-600">Consulte su información desde el celular, la tablet o la computadora en cualquier momento.</p>
                 </div>
                 <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-xl transition duration-300 border-t-4 border-primary" data-aos="fade-up" data-aos-delay="400">
                     <div class="w-14 h-14 bg-red-50 rounded-lg flex items-center justify-center mb-6 text-primary">
@@ -93,7 +93,7 @@
                         <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
                     </div>
                     <h3 class="text-xl font-bold text-gray-900 mb-3">{{ __('Capacitación incluida') }}</h3>
-                    <p class="text-gray-600">Entrenamos a tu equipo para interpretar y usar el dashboard de forma autónoma.</p>
+                    <p class="text-gray-600">Entrenamos a su equipo para interpretar y usar el dashboard de forma autónoma.</p>
                 </div>
             </div>
         </div>
@@ -128,7 +128,7 @@
                     </div>
                     <div>
                         <h3 class="text-xl font-bold text-gray-900 mb-1">Integración con SAP, Odoo o Excel existente</h3>
-                        <p class="text-gray-600">Conectamos Power BI con tu sistema actual sin necesidad de migrar datos ni cambiar herramientas.</p>
+                        <p class="text-gray-600">Conectamos Power BI con su sistema actual sin necesidad de migrar datos ni cambiar herramientas.</p>
                     </div>
                 </div>
                 <div class="flex gap-4" data-aos="fade-left">
@@ -136,8 +136,8 @@
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
                     </div>
                     <div>
-                        <h3 class="text-xl font-bold text-gray-900 mb-1">Acceso en tiempo real desde cualquier dispositivo</h3>
-                        <p class="text-gray-600">Consulta tu dashboard desde celular, tablet o computadora con acceso seguro por usuario.</p>
+                        <h3 class="text-xl font-bold text-gray-900 mb-1">Acceso desde cualquier dispositivo</h3>
+                        <p class="text-gray-600">Consulte su dashboard desde el celular, la tablet o la computadora con acceso seguro por usuario.</p>
                     </div>
                 </div>
                 <div class="flex gap-4" data-aos="fade-right">
@@ -146,7 +146,7 @@
                     </div>
                     <div>
                         <h3 class="text-xl font-bold text-gray-900 mb-1">Capacitación para el equipo gerencial</h3>
-                        <p class="text-gray-600">Entrenamiento para que tu equipo interprete y use el dashboard con autonomía desde el primer mes.</p>
+                        <p class="text-gray-600">Entrenamiento para que su equipo interprete y use el dashboard con autonomía desde el primer mes.</p>
                     </div>
                 </div>
             </div>
@@ -191,7 +191,7 @@
     <!-- FAQ Section -->
     <section class="py-20 bg-gray-50">
         <div class="container mx-auto px-6 max-w-4xl">
-            <h2 class="text-3xl font-bold text-gray-900 text-center mb-12">{{ __('Preguntas Frecuentes') }}</h2>
+            <h2 class="text-3xl font-bold text-gray-900 text-center mb-12">{{ __('Preguntas frecuentes') }}</h2>
             <div class="space-y-4" x-data="{ active: null }">
                 <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
                     <button @click="active = (active === 1 ? null : 1)" class="w-full px-6 py-4 text-left flex justify-between items-center bg-gray-50 hover:bg-gray-100 transition-colors">
@@ -199,7 +199,7 @@
                         <span x-text="active === 1 ? '-' : '+'" class="text-2xl text-primary font-bold"></span>
                     </button>
                     <div x-show="active === 1" class="px-6 py-4 text-gray-600 border-t border-gray-100" x-transition>
-                        No. Los dashboards se publican en Power BI Service (web) y se acceden desde cualquier navegador. Solo necesitas una licencia de Microsoft 365, que podemos ayudarte a gestionar.
+                        No. Los dashboards se publican en Power BI Service (web) y se acceden desde cualquier navegador. Solo necesita una licencia de Microsoft 365, y podemos ayudarle a gestionarla.
                     </div>
                 </div>
                 <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
@@ -226,7 +226,7 @@
                         <span x-text="active === 4 ? '-' : '+'" class="text-2xl text-primary font-bold"></span>
                     </button>
                     <div x-show="active === 4" class="px-6 py-4 text-gray-600 border-t border-gray-100" x-transition>
-                        Sí. Los dashboards evolucionan con tu negocio. Incluimos un número de modificaciones mensuales y ajustamos indicadores según cambien las prioridades de tu empresa.
+                        Sí. Los dashboards evolucionan con su negocio. Incluimos un número de modificaciones mensuales y ajustamos indicadores según cambien las prioridades de su empresa.
                     </div>
                 </div>
                 <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
@@ -235,7 +235,7 @@
                         <span x-text="active === 5 ? '-' : '+'" class="text-2xl text-primary font-bold"></span>
                     </button>
                     <div x-show="active === 5" class="px-6 py-4 text-gray-600 border-t border-gray-100" x-transition>
-                        Power BI Service usa la infraestructura segura de Microsoft Azure con encriptación en tránsito y en reposo. Configuramos permisos de acceso por usuario para garantizar confidencialidad.
+                        Power BI Service usa la infraestructura segura de Microsoft Azure con encriptación en tránsito y en reposo. Configuramos permisos de acceso por usuario para proteger la confidencialidad.
                     </div>
                 </div>
             </div>
@@ -247,9 +247,9 @@
         <div class="absolute top-0 left-0 w-64 h-64 bg-white opacity-5 rounded-full -translate-x-1/2 -translate-y-1/2"></div>
         <div class="absolute bottom-0 right-0 w-96 h-96 bg-primary opacity-20 rounded-full translate-x-1/3 translate-y-1/3"></div>
         <div class="container mx-auto px-6 relative z-10 text-center">
-            <h2 class="text-3xl md:text-5xl font-bold text-white mb-8" data-aos="fade-up">{{ __('¿Quieres ver tus datos en tiempo real?') }}</h2>
+            <h2 class="text-3xl md:text-5xl font-bold text-white mb-8" data-aos="fade-up">{{ __('¿Quiere ver sus propios datos en Power BI?') }}</h2>
             <p class="text-xl text-white opacity-90 mb-12 max-w-3xl mx-auto" data-aos="fade-up" data-aos-delay="100">
-                {{ __('Contactanos hoy para una demo gratuita con tus propios datos.') }}
+                {{ __('Contáctenos y le preparamos una demostración gratuita con sus datos.') }}
             </p>
             <div class="flex flex-col sm:flex-row justify-center gap-4" data-aos="fade-up" data-aos-delay="200">
                 <a href="{{ route('contact') }}" class="px-10 py-4 bg-primary text-white rounded-lg font-bold shadow-xl hover:bg-white hover:text-primary transition duration-300">{{ __('Solicitar Demo') }}</a>

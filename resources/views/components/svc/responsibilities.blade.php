@@ -1,21 +1,23 @@
-{{-- Dos columnas de checks: lo que hace OTIUM (rojo) y lo que aporta el cliente (turquesa). --}}
+{{-- Dos columnas de checks: lo que hace Otium y lo que aporta el cliente. --}}
 @props(['otium', 'client', 'clientTitle' => null])
 
-<div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-px bg-[#DCDCDC] border border-[#DCDCDC] rounded-lg overflow-hidden">
     @foreach ([
-        ['Otium', 'border-t-primary', 'bg-brand-light text-primary', $otium],
-        [$clientTitle ?? __('Su empresa'), 'border-t-accent', 'bg-accent/14 text-[#2e8792]', $client],
-    ] as $i => [$who, $border, $check, $items])
-    <div class="p-7.5 bg-white border border-line border-t-[5px] {{ $border }}" data-aos="fade-up" data-aos-delay="{{ $i * 100 }}">
-        <h3 class="text-[25px] font-bold leading-[1.08] tracking-[-0.02em] mb-4.5">{{ $who }}</h3>
-        <div class="grid gap-3">
-            @foreach ($items as $item)
-            <div class="grid grid-cols-[27px_1fr] gap-2.5 text-muted">
-                <i class="w-6 h-6 grid place-items-center not-italic font-black {{ $check }}" aria-hidden="true">✓</i>
-                <span>{{ $item }}</span>
-            </div>
-            @endforeach
+        ['Otium', 'bg-primary text-white', $otium, 'bg-white'],
+        [$clientTitle ?? __('Su empresa'), 'bg-[#EEF7F8] text-[#2B6971]', $client, 'bg-white'],
+    ] as [$who, $check, $items, $bg])
+        <div class="{{ $bg }} px-7 lg:px-9 py-8">
+            <h3 class="text-[22px] font-medium tracking-[-0.01em] text-[#151515]">{{ $who }}</h3>
+            <ul class="mt-5 grid gap-3.5">
+                @foreach ($items as $item)
+                    <li class="grid grid-cols-[24px_1fr] gap-3 text-[15px] leading-relaxed text-[#424242]">
+                        <span class="mt-0.5 w-6 h-6 grid place-items-center rounded-full {{ $check }}" aria-hidden="true">
+                            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>
+                        </span>
+                        <span>{{ $item }}</span>
+                    </li>
+                @endforeach
+            </ul>
         </div>
-    </div>
     @endforeach
 </div>

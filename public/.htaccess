@@ -14,6 +14,10 @@
 
     RewriteEngine On
 
+    # otium.com.bo (sin www) -> https://www.otium.com.bo, para no tener el sitio duplicado
+    RewriteCond %{HTTP_HOST} ^otium\.com\.bo$ [NC]
+    RewriteRule ^ https://www.otium.com.bo%{REQUEST_URI} [L,R=301]
+
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
