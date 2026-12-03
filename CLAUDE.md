@@ -40,6 +40,14 @@ composer run setup      # Full project setup
 ### Routing → Views
 All 8 routes in `routes/web.php` map directly to Blade views. Route names: `home`, `services.index`, `services.outsourcing`, `services.financial`, `services.audit`, `services.digital`, `services.legal`, `about`, `contact`.
 
+### Languages
+- The language comes from the URL (`app/Http/Middleware/SetLocale.php`): `/en/...` is English, everything else Spanish. No cookie or geolocation.
+- English routes are named `en.` + the Spanish route name (`en.doing-business` ↔ `doing-business`). `lroute()` and `route_pair()` / `localized_urls()` in `app/helpers.php` use that convention for internal links, the language switcher and `hreflang` tags.
+- English text lives in `lang/en.json` (keys are the Spanish strings). `/en` has its own view (`resources/views/en/home.blade.php`); the other English pages reuse the Spanish views.
+
+### Hosting
+- On the server the domain root is the project folder and a root `.htaccess` (not in the repo) rewrites to `public/`. In `public/.htaccess`, build redirect targets from the captured path (`$1`) or `%{THE_REQUEST}`, never `%{REQUEST_URI}` (it already contains `/public/`).
+
 ### Blade Layout System
 - `resources/views/components/layout.blade.php` — master HTML shell
 - `resources/views/components/header.blade.php` — nav with Alpine.js dropdown

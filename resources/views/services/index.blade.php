@@ -38,7 +38,7 @@
             <h1 class="mt-6 max-w-[18ch] text-[clamp(40px,5.2vw,64px)] font-medium leading-[1.08] tracking-[-0.035em] text-[#151515] text-balance">{{ __('Servicios de contabilidad, impuestos y auditoría') }}</h1>
             <p class="mt-6 max-w-[56ch] text-[18px] leading-[1.6] text-[#424242]">{{ __('Contabilidad, impuestos, auditoría y gestión digital para empresas en Bolivia, con el mismo equipo todos los meses.') }}</p>
             <div class="mt-8 flex flex-wrap gap-3">
-                <a href="{{ route('contact') }}" class="{{ $btn }} bg-primary text-white hover:bg-[#962219]">{{ __('Agende su diagnóstico gratuito') }}</a>
+                <a href="{{ route('contact') }}" class="{{ $btn }} bg-primary text-white hover:bg-[#962219]">{{ __('Agende una reunión sin costo') }}</a>
                 <a href="#como-trabajamos" class="{{ $btn }} bg-white text-[#151515] shadow-[inset_0_0_0_1px_#151515] hover:bg-[#F6F6F6]">{{ __('Cómo trabajamos') }}</a>
             </div>
         </div>
@@ -68,11 +68,11 @@
                 @endforeach
                 <li class="bg-[#151515]">
                     <a href="{{ route('contact') }}" class="group h-full flex flex-col p-7 lg:p-8 text-white hover:bg-primary transition-colors duration-200">
-                        <span class="{{ $chip }} text-[12px] text-accent group-hover:text-white transition-colors duration-200">{{ __('Diagnóstico gratuito') }}</span>
+                        <span class="{{ $chip }} text-[12px] text-accent group-hover:text-white transition-colors duration-200">{{ __('Reunión sin costo') }}</span>
                         <span class="mt-6 text-[20px] font-medium leading-snug tracking-[-0.01em]">{{ __('¿No sabe cuál necesita?') }}</span>
                         <span class="mt-2.5 flex-1 text-[15px] leading-relaxed text-white/75 group-hover:text-white/90 transition-colors duration-200">{{ __('Revisamos su caso sin costo y le recomendamos por dónde empezar.') }}</span>
                         <span class="mt-6 inline-flex items-center gap-1.5 text-[15px] font-semibold">
-                            {{ __('Agende su diagnóstico gratuito') }} <span aria-hidden="true" class="transition-transform duration-200 ease-out group-hover:translate-x-1">→</span>
+                            {{ __('Agende una reunión sin costo') }} <span aria-hidden="true" class="transition-transform duration-200 ease-out group-hover:translate-x-1">→</span>
                         </span>
                     </a>
                 </li>
@@ -197,11 +197,13 @@
                 <h2 class="{{ $h2 }}">{{ __('Preguntas frecuentes') }}</h2>
             </div>
             <div class="border-t {{ $rule }}">
-                @foreach ([
+                @php $faqs = [
                     [__('¿Trabajan con empresas de todos los tamaños?'), __('Sí, adaptamos nuestros servicios tanto para startups y PYMES como para grandes corporaciones.')],
                     [__('¿Ofrecen servicios internacionales?'),          __('Sí, contamos con experiencia en normativas internacionales y podemos asistir a empresas con operaciones en el extranjero.')],
                     [__('¿Cómo se estructuran sus tarifas?'),            __('Nuestras tarifas se basan en la complejidad y alcance del proyecto. Ofrecemos cotizaciones personalizadas tras una evaluación inicial gratuita.')],
-                ] as [$q, $a])
+                ]; @endphp
+                <x-faq-schema :items="$faqs" />
+                @foreach ($faqs as [$q, $a])
                     <details class="group border-b {{ $rule }}">
                         <summary class="flex items-center justify-between gap-6 py-5 text-[17px] font-medium text-[#151515] cursor-pointer list-none [&::-webkit-details-marker]:hidden">
                             {{ $q }}

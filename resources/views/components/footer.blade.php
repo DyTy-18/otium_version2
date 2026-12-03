@@ -18,7 +18,7 @@
                     {{-- Misma lista que el catálogo (config/services_catalog.php) --}}
                     @foreach (config('services_catalog') as $service)
                     <li>
-                        <a href="{{ route($service['route']) }}" class="hover:underline">{{ __($service['name']) }}</a>
+                        <a href="{{ lroute($service['route']) }}" class="hover:underline">{{ __($service['name']) }}</a>
                         @if (! empty($service['new']))
                             <span class="ml-1.5 px-1.5 py-0.5 rounded-sm bg-primary text-white text-[10px] font-bold tracking-[.08em] uppercase">{{ __('Nuevo') }}</span>
                         @endif
@@ -34,7 +34,7 @@
                     <li><a href="{{ route('about') }}" class="hover:underline">{{ __('Nosotros') }}</a></li>
                     <li><a href="{{ route('blog.index') }}" class="hover:underline">{{ __('Blog') }}</a></li>
                     <li><a href="{{ route('international') }}" class="hover:underline">{{ __('International') }}</a></li>
-                    <li><a href="{{ route('contact') }}" class="hover:underline">{{ __('Diagnóstico Gratuito') }}</a></li>
+                    <li><a href="{{ route('contact') }}" class="hover:underline">{{ __('Agendar reunión') }}</a></li>
                 </ul>
             </div>
 

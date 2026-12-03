@@ -14,14 +14,21 @@ use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\ProfileController;
 
 // ─────────────────────────────────────────
-// Selector de idioma
+// Idioma
 // ─────────────────────────────────────────
-Route::get('/lang/{locale}', function (string $locale) {
-    if (in_array($locale, ['es', 'en', 'pt'])) {
-        session(['locale' => $locale]);
-    }
-    return redirect()->back()->withFragment(request()->query('section', ''));
-})->name('lang.switch');
+// El idioma sale de la dirección: /en/... en inglés, todo lo demás en español (ver SetLocale).
+// Los enlaces viejos del selector (/lang/en, /lang/es) llevan a la portada de cada idioma.
+Route::get('/lang/{locale}', fn (string $locale) => redirect($locale === 'en' ? '/en' : '/', 301))->name('lang.switch');
+
+// Versión en inglés, primera etapa. Cada nombre es "en." + el nombre de su par en español:
+// así lroute() y las etiquetas hreflang del layout encuentran el par sin otra tabla.
+Route::prefix('en')->name('en.')->group(function () {
+    Route::get('/', fn () => view('en.home'))->name('home');
+    Route::get('/doing-business-in-bolivia', fn () => view('doing-business'))->name('doing-business');
+    Route::get('/advisory', fn () => view('services.advisory'))->name('services.advisory');
+    Route::get('/international-support', fn () => view('international-support'))->name('international-support');
+    Route::get('/company-formation-bolivia', fn () => view('services.constitucion-empresas'))->name('services.constitucion-empresas');
+});
 
 // ─────────────────────────────────────────
 // Rutas públicas
@@ -55,10 +62,11 @@ Route::get('/doing-business', fn () => view('doing-business'))->name('doing-busi
 Route::get('/international', fn () => view('international'))->name('international');
 Route::get('/international-support', fn () => view('international-support'))->name('international-support');
 
-// Contacto
-Route::get('/diagnostico-gratuito', fn () => view('contact'))->name('contact');
+// Contacto: reunión sin costo (antes "diagnóstico gratuito")
+Route::get('/agendar-reunion', fn () => view('contact'))->name('contact');
+Route::redirect('/diagnostico-gratuito', '/agendar-reunion', 301);
 // Máximo 5 envíos cada 10 minutos por IP (protección contra spam).
-Route::post('/diagnostico-gratuito', [ContactController::class, 'store'])
+Route::post('/agendar-reunion', [ContactController::class, 'store'])
     ->middleware('throttle:5,10')
     ->name('contact.store');
 
@@ -68,6 +76,7 @@ Route::get('/sitemap.xml', function () {
     $pages = collect(['home', 'services.index'])
         ->merge(array_column(config('services_catalog'), 'route'))
         ->merge(['about', 'international', 'doing-business', 'international-support', 'contact', 'blog.index'])
+        ->merge(collect(Route::getRoutes()->getRoutesByName())->keys()->filter(fn ($name) => str_starts_with($name, 'en.')))
         ->map(fn ($name) => route($name));
 
     return response()

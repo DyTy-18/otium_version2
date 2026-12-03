@@ -11,7 +11,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        // lroute() y route_pair(), usados en las vistas para la versión en inglés.
+        require_once app_path('helpers.php');
     }
 
     /**

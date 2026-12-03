@@ -1,5 +1,5 @@
 <x-mail::message>
-# Nuevo diagnóstico gratuito
+# Nueva solicitud de reunión sin costo
 
 Has recibido una solicitud desde el formulario del sitio de **Otium**.
 
@@ -24,7 +24,7 @@ Ver en el panel admin
 @if($contact->whatsapp)
 @php
     $waPhone = preg_replace('/\D/', '', $contact->whatsapp);
-    $waText  = urlencode("Hola {$contact->name}, soy del equipo de Otium. Me comunico con usted en respuesta a su solicitud de diagnóstico.");
+    $waText  = urlencode("Hola {$contact->name}, soy del equipo de Otium. Me comunico con usted en respuesta a su solicitud de reunión.");
 @endphp
 
 <x-mail::button :url="'https://wa.me/' . $waPhone . '?text=' . $waText">

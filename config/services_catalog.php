@@ -22,6 +22,6 @@ return [
     ['route' => 'services.sharepoint-documental', 'icon' => 'sharepoint',           'name' => 'Gestión documental en SharePoint',    'desc' => 'Sistema documental con criterio empresarial dentro de Microsoft 365.'],
     ['route' => 'services.revaluo-activos',       'icon' => 'revaluo',              'name' => 'Revalúo y gestión de activos fijos',  'desc' => 'Inventario físico, etiquetado QR, revalúo técnico y base patrimonial digital.'],
     ['route' => 'services.constitucion-empresas', 'icon' => 'constitucion',         'name' => 'Constitución de empresas en Bolivia', 'desc' => 'SEPREC · NIT · Facturación electrónica · Documentación desde el primer día.'],
-    ['route' => 'services.consultorio',           'icon' => 'consultorio',          'name' => 'Consultorio Otium',                   'desc' => 'Una consulta con un especialista sobre un problema puntual, con diagnóstico en la reunión e informe escrito.', 'new' => true],
+    ['route' => 'services.consultorio',           'icon' => 'consultorio',          'name' => 'Consultorio Otium',                   'desc' => 'Una consulta con un especialista sobre un problema puntual, con orientación en la reunión e informe escrito.', 'new' => true],
     ['route' => 'services.advisory',              'icon' => 'advisory',             'name' => 'Otium Advisory',                      'desc' => 'Inteligencia de mercado y búsqueda de socios y proveedores para empresas extranjeras que evalúan Bolivia.', 'new' => true],
 ];

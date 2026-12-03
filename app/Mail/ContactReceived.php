@@ -18,7 +18,7 @@ class ContactReceived extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Nuevo diagnóstico: ' . $this->contact->empresa . ' — ' . $this->contact->name,
+            subject: 'Nueva solicitud de reunión: ' . $this->contact->empresa . ' — ' . $this->contact->name,
         );
     }
 

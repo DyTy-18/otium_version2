@@ -1,5 +1,5 @@
 {{-- Consultorio: la consulta empieza por WhatsApp y termina en un informe escrito. --}}
-<x-svc.anim-frame :label="__('Una consulta por WhatsApp que termina en un informe escrito')" :title="__('Consultorio Otium')" tag="Bs 500">
+<x-svc.anim-frame :label="__('Una consulta por WhatsApp que termina en un informe escrito')" :title="__('Consultorio Otium')" :tag="__('Consulta + informe')">
     <div class="grid gap-2.5">
         <p class="sa justify-self-end max-w-[80%] rounded-2xl rounded-br-sm bg-[#DCF8C6] px-3.5 py-2.5 text-[13px] leading-snug text-[#151515]" style="--d: 0s">{{ __('Recibí una notificación del SIN. ¿Qué debo hacer?') }}</p>
         <p class="sa justify-self-start max-w-[80%] rounded-2xl rounded-bl-sm bg-[#F3F3F3] px-3.5 py-2.5 text-[13px] leading-snug text-[#151515]" style="--d: .9s">{{ __('Agendemos una consulta. Traiga la notificación y sus formularios.') }}</p>

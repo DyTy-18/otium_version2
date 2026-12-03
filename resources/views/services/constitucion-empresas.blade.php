@@ -1,6 +1,6 @@
 <x-layout
-    title="Constitución de empresas en Bolivia | Otium"
-    description="Constitución de empresas en Bolivia: SEPREC, NIT, facturación electrónica y documentación ordenada desde el primer día, con acompañamiento contable."
+    title="{{ __('Constitución de empresas en Bolivia | Otium') }}"
+    description="{{ __('Constitución de empresas en Bolivia: SEPREC, NIT, facturación electrónica y documentación ordenada desde el primer día, con acompañamiento contable.') }}"
 >
     {{-- Constitución de empresas con la estética del inicio: hero con la ruta de constitución animada, antes/después,
          qué hacemos, qué recibe, responsabilidades y servicios relacionados. --}}

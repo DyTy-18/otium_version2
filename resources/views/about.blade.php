@@ -31,7 +31,7 @@
                 <h1 class="mt-6 text-[clamp(40px,5.2vw,64px)] font-medium leading-[1.08] tracking-[-0.035em] text-[#151515]">{{ __('Sobre') }} <span class="text-primary">Otium</span></h1>
                 <p class="mt-6 max-w-[50ch] text-[18px] leading-[1.6] text-[#424242]">{{ __('Contabilidad, impuestos y consultoría con criterio profesional, desde 2011. Acompañamos a empresas que buscan ordenar su gestión contable, tributaria y documental, entender mejor sus números y decidir con más respaldo.') }}</p>
                 <div class="mt-8 flex flex-wrap gap-3">
-                    <a href="{{ route('contact') }}" class="{{ $btn }} bg-primary text-white hover:bg-[#962219]">{{ __('Agende su diagnóstico gratuito') }}</a>
+                    <a href="{{ route('contact') }}" class="{{ $btn }} bg-primary text-white hover:bg-[#962219]">{{ __('Agende una reunión sin costo') }}</a>
                     <a href="{{ route('services.index') }}" class="{{ $btn }} bg-white text-[#151515] shadow-[inset_0_0_0_1px_#151515] hover:bg-[#F6F6F6]">{{ __('Ver servicios') }}</a>
                 </div>
             </div>

@@ -1,31 +1,48 @@
 <x-layout
-    title="Diagnóstico gratuito para su empresa | Otium"
+    title="Agende una reunión sin costo | Otium"
     description="Una primera conversación sin costo para conocer su empresa y proponerle el servicio adecuado. La Paz y Santa Cruz, Bolivia."
 >
-    <!-- Hero Section -->
-    <section class="relative pt-32 pb-20 md:pt-48 md:pb-32 overflow-hidden text-white">
-        <!-- Background Image -->
-        <div class="absolute inset-0">
-            <img src="/images/meeting.webp" alt="" width="1024" height="1024" fetchpriority="high" class="w-full h-full object-cover">
-            <div class="absolute inset-0 bg-gradient-to-r from-secondary/95 to-secondary/80"></div>
-        </div>
-
-        <div class="container mx-auto px-6 relative z-10 text-center">
-            <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
-                {{ __('Diagnóstico gratuito') }}
-            </h1>
-            <p class="text-xl md:text-2xl text-white/90 mb-8 font-light max-w-3xl mx-auto">
-                {{ __('Una primera conversación sin costo para conocer su empresa y proponerle el servicio adecuado.') }}
-            </p>
-            <p class="text-base md:text-lg text-white/85 max-w-2xl mx-auto">
-                {{ __('Si tiene un problema puntual que necesita resolver,') }}
-                <a href="{{ route('services.consultorio') }}" class="font-semibold text-white underline underline-offset-4 hover:no-underline">{{ __('conozca el Consultorio Otium') }}</a>.
-            </p>
+    {{-- Reunión sin costo (antes "diagnóstico gratuito"). Encabezado con la estética del inicio, como en
+         paginas_muestra/Agendar_reunion.html: a la derecha, para quién es esta página y el desvío al Consultorio. --}}
+    @php
+        $wa = env('WHATSAPP_NUMBER', '59170654104');
+        $mono = "font-['IBM_Plex_Mono',ui-monospace,monospace] text-[13px] font-medium text-[#8C4F43]";
+        $btn = 'inline-flex items-center justify-center px-4 py-2.5 rounded-[4px] text-[15px] font-semibold transition-colors duration-200';
+    @endphp
+    <section class="relative pt-32 md:pt-40 pb-16 md:pb-20 bg-white overflow-hidden">
+        <div class="absolute top-0 right-0 -mr-24 -mt-24 w-[30rem] h-[30rem] bg-brand-light rounded-full mix-blend-multiply blur-3xl opacity-70 pointer-events-none" aria-hidden="true"></div>
+        <div class="absolute top-0 left-0 -ml-24 -mt-24 w-[30rem] h-[30rem] bg-teal-100 rounded-full mix-blend-multiply blur-3xl opacity-70 pointer-events-none" aria-hidden="true"></div>
+        <div class="relative container-2026 grid grid-cols-1 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,.9fr)] gap-10 lg:gap-14 items-center">
+            <div>
+                <nav aria-label="{{ __('Ruta') }}" class="{{ $mono }} text-[12px] text-[#6b6767]">
+                    <a href="{{ route('home') }}" class="hover:text-primary transition-colors">{{ __('Inicio') }}</a>
+                    <span aria-hidden="true" class="mx-1.5">/</span>
+                    <span aria-current="page" class="text-[#151515]">{{ __('Agendar reunión') }}</span>
+                </nav>
+                <h1 class="mt-6 text-[clamp(40px,5.2vw,64px)] font-medium leading-[1.08] tracking-[-0.035em] text-[#151515] text-balance">{{ __('Agende una reunión sin costo') }}</h1>
+                <p class="mt-6 max-w-[56ch] text-[18px] leading-[1.6] text-[#424242]">{{ __('Una primera conversación sin costo para conocer su empresa y proponerle el servicio mensual adecuado: contabilidad, impuestos, planillas o auditoría.') }}</p>
+                <div class="mt-8 flex flex-wrap gap-3">
+                    <a href="#formulario" class="{{ $btn }} bg-primary text-white hover:bg-[#962219]">{{ __('Completar el formulario') }}</a>
+                    <a href="https://wa.me/{{ $wa }}" target="_blank" rel="noopener" class="{{ $btn }} bg-white text-[#151515] shadow-[inset_0_0_0_1px_#151515] hover:bg-[#F6F6F6]">{{ __('Escribir por WhatsApp') }}</a>
+                </div>
+            </div>
+            <div class="rounded-lg border border-[#DCDCDC] bg-white overflow-hidden">
+                <div class="p-6 bg-[#EEF7F8]">
+                    <p class="{{ $mono }}">{{ __('Esta página es para usted si…') }}</p>
+                    <p class="mt-2 text-[18px] font-semibold text-[#151515]">{{ __('Busca que lleven su contabilidad o sus impuestos') }}</p>
+                    <p class="mt-1 text-[15px] text-[#424242]">{{ __('Sin costo · 30 minutos · presencial o por Teams') }}</p>
+                </div>
+                <div class="p-6 border-t border-[#DCDCDC]">
+                    <p class="{{ $mono }}">{{ __('¿Tiene una duda puntual?') }}</p>
+                    <p class="mt-2 text-[15px] leading-[1.6] text-[#424242]">{{ __('Si necesita resolver un tema concreto, con un informe escrito, le conviene el') }} <b class="text-[#151515]">{{ __('Consultorio Otium') }}</b>.</p>
+                    <a href="{{ route('services.consultorio') }}" class="mt-3 inline-flex items-center gap-1.5 text-[15px] font-semibold text-[#151515] underline decoration-[#DCDCDC] underline-offset-4 hover:decoration-primary transition-[text-decoration-color] duration-200">{{ __('Ir al Consultorio') }} <span aria-hidden="true">→</span></a>
+                </div>
+            </div>
         </div>
     </section>
 
     <!-- Content Section: Form & Info -->
-    <section class="py-20 bg-gray-50">
+    <section id="formulario" class="py-20 bg-gray-50 scroll-mt-24">
         <div class="container mx-auto px-6">
             <div class="flex flex-col lg:flex-row gap-16">
 
@@ -137,7 +154,7 @@
 
                             <button type="submit"
                                 class="w-full bg-primary text-white font-bold py-4 rounded-lg shadow-lg hover:bg-red-700 transition-colors transform hover:-translate-y-1">
-                                {{ __('Solicitar diagnóstico gratuito') }}
+                                {{ __('Solicitar reunión') }}
                             </button>
                         </form>
                     </div>
@@ -148,7 +165,7 @@
                     <h2 class="text-3xl font-bold text-gray-900 mb-8">{{ __('Información de Contacto') }}</h2>
 
                     <!-- WhatsApp CTA -->
-                    @php $wa = env('WHATSAPP_NUMBER', '59170654104'); @endphp
+                    
                     <a href="https://wa.me/{{ $wa }}?text=Hola%2C%20me%20comunico%20desde%20el%20sitio%20web%20de%20Otium.%20Quisiera%20m%C3%A1s%20informaci%C3%B3n."
                         target="_blank" rel="noopener"
                         class="flex items-center gap-4 p-5 rounded-2xl text-white font-semibold shadow-lg hover:shadow-xl hover:-translate-y-1 transition mb-10"

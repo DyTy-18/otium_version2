@@ -1,5 +1,5 @@
 <x-layout title="Contabilidad, impuestos y auditoría en Bolivia | Otium"
-    description="Firma boliviana de contabilidad, impuestos, auditoría y consultoría en La Paz y Santa Cruz. Independent Member of GGI. Agende su diagnóstico gratuito.">
+    description="Firma boliviana de contabilidad, impuestos, auditoría y consultoría en La Paz y Santa Cruz. Independent Member of GGI. Agende una reunión sin costo.">
     {{-- Inicio de bienvenida: presenta a Otium y orienta. El detalle de cada tema vive en su página
          (método en Servicios, sectores en Nosotros, empresas extranjeras en International).
          Estilo de "hoja contable": líneas finas y etiquetas monoespaciadas con los colores de Otium. Solo en español por ahora. --}}
@@ -62,7 +62,7 @@
                 </h1>
                 <p class="mt-6 max-w-[50ch] text-[18px] leading-[1.6] text-[#424242]">Somos Otium, una firma boliviana con oficinas en La Paz y Santa Cruz. Trabajamos sobre las herramientas que ya usa y le devolvemos información clara para decidir.</p>
                 <div class="mt-8 flex flex-wrap gap-3">
-                    <a href="{{ route('contact') }}" class="{{ $btn }} bg-primary text-white hover:bg-[#962219]">Agende su diagnóstico gratuito</a>
+                    <a href="{{ route('contact') }}" class="{{ $btn }} bg-primary text-white hover:bg-[#962219]">Agende una reunión sin costo</a>
                     <a href="#quienes" class="{{ $btn }} bg-white text-[#151515] shadow-[inset_0_0_0_1px_#151515] hover:bg-[#F6F6F6]">Conózcanos</a>
                 </div>
             </div>
@@ -130,6 +130,11 @@
                 @endforeach
             </dl>
         </div>
+        {{-- Empresas extranjeras (revisión del 2 dic. 2026, punto 5.4): lleva a la versión en inglés --}}
+        <p class="relative container-2026 mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[15px] text-[#424242]">
+            <span><strong class="font-semibold text-[#151515]">¿Su empresa viene de afuera?</strong> Atendemos en inglés.</span>
+            <a href="{{ route('en.home') }}" hreflang="en" lang="en" class="{{ $link }}">Foreign company? We work in English <span aria-hidden="true">→</span></a>
+        </p>
     </section>
 
     {{-- Servicios: arriba la rueda (servicios del catálogo alrededor del símbolo de Otium) junto al detalle del servicio
@@ -263,7 +268,7 @@
                     @foreach ([
                         ['Oficinas', 'La Paz y Santa Cruz'],
                         ['Clientes', 'Empresas bolivianas y extranjeras'],
-                        ['Idiomas', 'Español, inglés y portugués'],
+                        ['Idiomas', 'Español e inglés'],
                     ] as [$k, $v])
                         <div class="flex items-baseline justify-between gap-6 py-3.5 border-b {{ $rule }}">
                             <dt class="{{ $mono }}">{{ $k }}</dt>
@@ -281,14 +286,14 @@
                         <img src="/images/mapa-bolivia.svg" alt="" width="600" height="477" loading="lazy" class="absolute inset-0 w-full h-full">
                         <svg class="absolute inset-0 w-full h-full" viewBox="0 0 600 477" fill="none" aria-hidden="true">
                             {{-- Países vecinos --}}
-                            <g font-family="IBM Plex Mono, ui-monospace, monospace" font-size="11" fill="#8a8585" letter-spacing=".04em">
+                            <g font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#8a8585" letter-spacing=".04em">
                                 <text x="40" y="100">PERÚ</text>
                                 <text x="470" y="120">BRASIL</text>
                                 <text x="405" y="420">PARAGUAY</text>
                                 <text x="262" y="462">ARGENTINA</text>
                                 <text x="96" y="410">CHILE</text>
                             </g>
-                            <text x="232" y="170" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" font-weight="500" fill="#8C4F43" letter-spacing=".18em">BOLIVIA</text>
+                            <text x="232" y="170" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#8C4F43" letter-spacing=".18em">BOLIVIA</text>
 
                             {{-- Llegadas desde el exterior --}}
                             @foreach ($arrivals as $i => [$d, $begin])
@@ -338,7 +343,7 @@
     {{-- ¿Cómo podemos ayudarle?: tres caminos según lo que busca el visitante --}}
     @php
         $paths = [
-            ['outsourcing-contable', 'Quiero que lleven mi contabilidad', 'Contabilidad, impuestos y planillas de su empresa, cada mes, con el mismo equipo.', 'Agende su diagnóstico gratuito', route('contact')],
+            ['outsourcing-contable', 'Quiero que lleven mi contabilidad', 'Contabilidad, impuestos y planillas de su empresa, cada mes, con el mismo equipo.', 'Agende una reunión sin costo', route('contact')],
             ['consultorio', 'Tengo una duda puntual', 'Una consulta con un especialista y un informe escrito para resolver un tema contable, tributario o laboral.', 'Ir al Consultorio Otium', route('services.consultorio')],
             ['advisory', 'Mi empresa viene de afuera', 'Constitución, impuestos y contabilidad en Bolivia, o apoyo en otros países a través de GGI.', 'Ver International', route('international')],
         ];

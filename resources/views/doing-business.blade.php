@@ -26,9 +26,9 @@
                 <div class="flex flex-col sm:flex-row gap-4">
                     <a href="{{ route('contact') }}"
                         class="inline-block px-8 py-4 bg-primary text-white font-bold rounded-lg shadow-lg hover:bg-white hover:text-primary transition transform hover:-translate-y-1 text-center">
-                        {{ __('Agende una consulta gratuita') }}
+                        {{ __('Agende una reunión sin costo') }}
                     </a>
-                    <a href="{{ route('services.constitucion-empresas') }}"
+                    <a href="{{ lroute('services.constitucion-empresas') }}"
                         class="inline-block px-8 py-4 border-2 border-white/50 text-white font-semibold rounded-lg hover:bg-white/10 transition text-center">
                         {{ __('Constitución de Empresas') }}
                     </a>
@@ -54,7 +54,7 @@
                         </svg>
                     </div>
                     <h3 class="text-xl font-bold text-gray-900 mb-3">{{ __('Tasa de impuesto competitiva') }}</h3>
-                    <p class="text-gray-600">{{ __('25% de impuesto a las utilidades empresariales (IUE). Sin impuesto sobre ganancias de capital en utilidades reinvertidas. Marco tributario estable y con regulaciones claras.') }}</p>
+                    <p class="text-gray-600">{{ __('25% de impuesto a las utilidades empresariales (IUE). Marco tributario estable y con regulaciones claras.') }}</p>
                 </div>
 
                 <div class="bg-gray-50 rounded-xl p-8 border border-gray-100" data-aos="fade-up" data-aos-delay="100">
@@ -117,7 +117,7 @@
     <section class="py-12 bg-white border-t border-gray-100">
         <div class="container mx-auto px-6 max-w-3xl text-center" data-aos="fade-up">
             <p class="text-lg text-gray-600 leading-relaxed">
-                {{ __('Acompañamos a empresas extranjeras desde el primer trámite hasta el primer balance — constitución, cumplimiento tributario, nómina local y estructura contable en un solo equipo. Operamos en Santa Cruz y La Paz, y trabajamos en español, inglés e italiano.') }}
+                {{ __('Acompañamos a empresas extranjeras desde el primer trámite hasta el primer balance — constitución, cumplimiento tributario, nómina local y estructura contable en un solo equipo. Operamos en Santa Cruz y La Paz, y trabajamos en español e inglés.') }}
             </p>
         </div>
     </section>
@@ -165,7 +165,7 @@
                         <div class="text-sm text-gray-600">{{ __('Días hábiles para constituir') }}</div>
                     </div>
                     <div class="bg-accent/10 rounded-xl p-6 text-center">
-                        <div class="text-4xl font-bold text-accent mb-1">ES · EN · PT</div>
+                        <div class="text-4xl font-bold text-accent mb-1">ES · EN</div>
                         <div class="text-sm text-gray-600">{{ __('Idiomas en los que trabajamos') }}</div>
                     </div>
                 </div>
@@ -188,7 +188,7 @@
                         <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white font-bold text-sm">KS</div>
                         <div>
                             <p class="font-bold text-gray-900">Karan Sharma</p>
-                            <p class="text-xs text-gray-500">Propietario, Sabor de la India</p>
+                            <p class="text-xs text-gray-500">{{ __('Propietario, Sabor de la India') }}</p>
                         </div>
                     </div>
                 </div>
@@ -223,8 +223,8 @@
                         'a' => __('Se requiere un domicilio legal registrado para SEPREC y el SIN. Otium puede orientarle sobre las opciones que mejor se ajustan a su modelo operativo.'),
                     ],
                     [
-                        'q' => __('¿Otium puede comunicarse en inglés o portugués?'),
-                        'a' => __('Sí. Nuestro equipo trabaja en español, inglés y portugués. Los reportes, los dashboards y la comunicación habitual pueden entregarse en el idioma que usted prefiera.'),
+                        'q' => __('¿Otium puede comunicarse en inglés?'),
+                        'a' => __('Sí. Nuestro equipo trabaja en español e inglés. Las reuniones, los reportes y los dashboards pueden entregarse en inglés.'),
                     ],
                     [
                         'q' => __('¿Cuánto tiempo toma la instalación completa?'),
@@ -235,7 +235,16 @@
                         'a' => __('Mensualmente: declaraciones de IVA e IT. Anualmente: declaración del IUE (impuesto corporativo). Si tiene empleados: aportes mensuales a AFP y CNS. Otium gestiona todas estas obligaciones como parte de nuestros servicios de outsourcing.'),
                     ],
                 ];
+                // Solo en inglés (EN_Textos_Paginas_Ingles.md): retención sobre utilidades enviadas al exterior.
+                if (app()->getLocale() === 'en') {
+                    array_splice($faqs, 2, 1);
+                    array_push($faqs,
+                        ['q' => 'How are profits sent abroad taxed?', 'a' => 'Payments to beneficiaries abroad, including profit distributions, are subject to a withholding tax (IUE-BE) with an effective rate of 12.5%. We review each case before the first distribution.'],
+                        ['q' => 'Do you work in English?', 'a' => 'Yes. Meetings, reports and dashboards can be delivered in English.'],
+                    );
+                }
                 @endphp
+                <x-faq-schema :items="array_map(fn ($f) => [$f['q'], $f['a']], $faqs)" />
                 @foreach ($faqs as $i => $faq)
                 <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden" data-aos="fade-up">
                     <button @click="active = (active === {{ $i }} ? null : {{ $i }})"
@@ -254,7 +263,7 @@
             <div class="mt-6 max-w-3xl mx-auto flex gap-2.5 p-4 bg-[#FFF6F1] border border-[#E2E8F0] rounded-xl" data-aos="fade-up">
                 <div>
                     <p class="text-[13px] text-[#334155]"><strong>{{ __('¿Su operación también necesita soporte fuera de Bolivia?') }}</strong> {{ __('Coordinamos especialistas en más de 120 países a través de GGI.') }}</p>
-                    <a href="{{ route('international-support') }}"
+                    <a href="{{ lroute('international-support') }}"
                         class="inline-flex gap-1.5 mt-1.5 text-[13px] font-semibold leading-none text-[#B42E25] hover:underline">
                         {{ __('Ver International Support') }} →
                     </a>
@@ -270,14 +279,14 @@
         <div class="container mx-auto px-6 relative z-10 text-center">
             <h2 class="text-3xl md:text-5xl font-bold text-white mb-6" data-aos="fade-up">{{ __('¿Listo para entrar al mercado boliviano?') }}</h2>
             <p class="text-xl text-white/90 mb-10 max-w-3xl mx-auto" data-aos="fade-up" data-aos-delay="100">
-                {{ __('Agende una consulta inicial gratuita. Revisamos su estructura, su cronograma y los requisitos de cumplimiento, sin compromiso.') }}
+                {{ __('Agende una primera reunión sin costo. Revisamos su estructura, su cronograma y los requisitos de cumplimiento, sin compromiso.') }}
             </p>
             <div class="flex flex-col sm:flex-row justify-center gap-4" data-aos="fade-up" data-aos-delay="200">
                 <a href="{{ route('contact') }}"
                     class="px-10 py-4 bg-primary text-white rounded-lg font-bold shadow-xl hover:bg-white hover:text-primary transition duration-300">
-                    {{ __('Agende una consulta gratuita') }}
+                    {{ __('Agende una reunión sin costo') }}
                 </a>
-                <a href="{{ route('services.constitucion-empresas') }}"
+                <a href="{{ lroute('services.constitucion-empresas') }}"
                     class="px-10 py-4 border-2 border-white/50 text-white rounded-lg font-semibold hover:bg-white/10 transition duration-300">
                     {{ __('Detalles de Constitución de Empresas') }}
                 </a>

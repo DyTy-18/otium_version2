@@ -1,6 +1,8 @@
 {{-- Preguntas frecuentes de un servicio (título a la izquierda, preguntas desplegables a la derecha). items: [[pregunta, respuesta], ...] --}}
 @props(['items', 'title' => null, 'white' => false])
 
+<x-faq-schema :items="$items" />
+
 <section class="py-24 md:py-32 {{ $white ? 'bg-white' : 'bg-[#FAFAFA] border-y border-[#DCDCDC]' }}">
     <div class="container-2026 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] gap-10 lg:gap-20">
         <div>

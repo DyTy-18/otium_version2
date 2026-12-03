@@ -27,7 +27,7 @@
             <div class="flex flex-wrap gap-3 mt-7.5">
                 <a href="{{ $waSupport }}" target="_blank" rel="noopener"
                     class="inline-flex items-center justify-center gap-2 min-h-12 px-5.5 bg-primary border border-primary text-white text-sm font-bold hover:bg-[#98261f] hover:border-[#98261f] transition-colors">
-                    {{ __('Agende una consulta gratuita') }}
+                    {{ __('Agende una reunión sin costo') }}
                 </a>
                 <a href="{{ route('international') }}#ggi"
                     class="inline-flex items-center justify-center gap-2 min-h-12 px-5.5 bg-white border border-primary text-primary text-sm font-bold hover:bg-brand-light transition-colors">
@@ -130,9 +130,8 @@
                 ];
                 $stats = [
                     ['value' => '120+',     'label' => __('Países con presencia GGI')],
-                    ['value' => 'Top 10',   'label' => __('Alianzas internacionales')],
                     ['value' => '1',        'label' => __('Punto de contacto en Bolivia')],
-                    ['value' => 'ES·EN·PT', 'label' => __('Idiomas de coordinación')],
+                    ['value' => 'ES · EN', 'label' => __('Idiomas de coordinación')],
                 ];
             @endphp
             <ul class="grid gap-2 max-w-[60ch] mt-4" data-aos="fade-up">
@@ -140,7 +139,7 @@
                 <li class="relative pl-4.5 text-sm text-black before:content-[''] before:absolute before:left-0 before:top-[7px] before:w-1.5 before:h-1.5 before:rounded-full before:bg-primary">{{ $b }}</li>
                 @endforeach
             </ul>
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4.5 mt-6.5">
+            <div class="grid grid-cols-2 lg:grid-cols-3 gap-4.5 mt-6.5">
                 @foreach ($stats as $i => $st)
                 <div data-aos="fade-up" data-aos-delay="{{ $i * 100 }}">
                     <b class="block text-[clamp(22px,2.8vw,30px)] font-extrabold text-primary">{{ $st['value'] }}</b>
@@ -163,7 +162,6 @@
                 </div>
                 <div class="flex flex-col items-center gap-3 p-6.5 bg-white border border-line text-center" data-aos="fade-left" data-aos-delay="100">
                     <img src="{{ asset('images/ggi-independent-member.png') }}" alt="GGI Independent Member" width="1000" height="319" loading="lazy" class="max-w-[180px] h-auto">
-                    <span class="text-xs text-muted">{{ __('Sin testimonios propios todavía — sección a sumar cuando existan casos con la red GGI.') }}</span>
                 </div>
             </div>
         </div>
@@ -185,7 +183,12 @@
                     ['q' => __('¿Sigo trabajando con mi equipo de Otium?'),                    'a' => __('Sí. Su punto de contacto en Bolivia no cambia: nosotros coordinamos con la firma del otro país y seguimos el trabajo junto a usted.')],
                     ['q' => __('¿Qué es GGI exactamente?'),                                    'a' => __('Una alianza internacional de firmas profesionales independientes, presente en más de 120 países. Cada firma miembro opera de forma independiente, con el mismo criterio riguroso. Más detalle en nuestra página International.')],
                 ];
+                // En inglés van las cuatro preguntas de EN_Textos_Paginas_Ingles.md.
+                if (app()->getLocale() === 'en') {
+                    array_splice($faqs, 3, 1);
+                }
             @endphp
+            <x-faq-schema :items="array_map(fn ($f) => [$f['q'], $f['a']], $faqs)" />
             <div class="space-y-3" data-aos="fade-up">
                 @foreach ($faqs as $faq)
                 <details class="group px-5 bg-white border border-line" @if ($loop->first) open @endif>
@@ -202,7 +205,7 @@
             <div class="flex gap-3 items-start mt-6 px-5 py-4.5 bg-soft border border-line" data-aos="fade-up">
                 <div>
                     <p class="text-sm text-black"><strong>{{ __('¿Su empresa también necesita instalarse en Bolivia?') }}</strong> {{ __('Gestionamos constitución, NIT y cumplimiento local desde el primer día.') }}</p>
-                    <a href="{{ route('doing-business') }}" class="inline-flex gap-1.5 mt-2 text-[13px] font-bold text-primary hover:underline">{{ __('Ver Doing Business in Bolivia') }} →</a>
+                    <a href="{{ lroute('doing-business') }}" class="inline-flex gap-1.5 mt-2 text-[13px] font-bold text-primary hover:underline">{{ __('Ver Doing Business in Bolivia') }} →</a>
                 </div>
             </div>
         </div>
@@ -216,7 +219,7 @@
             <a href="{{ $waSupport }}" target="_blank" rel="noopener"
                 class="inline-flex items-center justify-center gap-2 min-h-12 px-5.5 mt-6.5 bg-white border border-white text-primary text-sm font-bold hover:bg-brand-light transition-colors"
                 data-aos="fade-up" data-aos-delay="200">
-                {{ __('Agende una consulta gratuita') }}
+                {{ __('Agende una reunión sin costo') }}
             </a>
         </div>
     </section>

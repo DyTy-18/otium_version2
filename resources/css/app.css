@@ -17,7 +17,34 @@
     --color-line: #E7E7E7;
     --color-soft: #F6F6F6;
 
-    --font-sans: 'Inter', 'ui-sans-serif', 'system-ui';
+    /* Tipografía de marca (Brand Guidelines 2026): Arial para textos; Segoe UI para títulos (más abajo). */
+    --font-sans: Arial, Helvetica, sans-serif;
+}
+
+/* Tipografía de marca: Segoe UI títulos · Arial texto (reemplaza Inter e IBM Plex Mono).
+   Va fuera de las capas de Tailwind, así gana a las clases de peso y espaciado sin !important.
+   Las etiquetas que usaban IBM Plex Mono (clase font-['IBM_Plex_Mono',...]) pasan a versalitas en Segoe UI. */
+:root {
+    --font-titulos: "Segoe UI", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+    --font-texto: Arial, Helvetica, sans-serif;
+}
+body, p, li, dd, dt, td, th, blockquote, figcaption, input, textarea, select, label {
+    font-family: var(--font-texto);
+}
+h1, h2, h3, h4, h5, h6, nav, header, footer a, button,
+[class*="font-semibold"], [class*="font-bold"], [class*="font-medium"] {
+    font-family: var(--font-titulos);
+}
+h1, h2 {
+    font-weight: 700;
+    letter-spacing: -0.015em;
+}
+[class*="IBM_Plex_Mono"] {
+    font-family: var(--font-titulos);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
 }
 
 /* Contenedor del sistema de diseño 2026 (páginas GGI / servicios): máx. 1180px, 20px de margen (14px en móvil) */

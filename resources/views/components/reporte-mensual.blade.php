@@ -4,7 +4,7 @@
 <style>
     .ot-demo{--ot-red:#B3271A;--ot-teal:#1590A6;--ot-ink:#151515;--ot-gray:#424242;--ot-muted:#6b6767;--ot-line:#DCDCDC;--ot-soft:#FAFAFA;
         background:#fff;border:1px solid var(--ot-line);border-radius:8px;overflow:hidden;box-shadow:0 20px 40px -24px rgb(0 0 0/.25);color:var(--ot-ink)}
-    .ot-demo .ot-mono{font-family:'IBM Plex Mono',ui-monospace,monospace;font-weight:500}
+    .ot-demo .ot-mono{font-family:var(--font-titulos);font-weight:600}
     .ot-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:20px 24px;border-bottom:1px solid var(--ot-line);background:var(--ot-soft)}
     .ot-head h3{margin:0;font-size:17px;font-weight:600}.ot-head small{display:block;color:var(--ot-muted);font-size:13px;margin-top:3px}
     .ot-badge{font-size:11px;color:#8C4F43;background:#FFE5DA;border-radius:4px;padding:4px 8px;white-space:nowrap}

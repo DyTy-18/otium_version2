@@ -16,7 +16,7 @@
         <ul class="mt-10 grid grid-cols-1 {{ $services->count() === 2 ? 'md:grid-cols-2' : 'md:grid-cols-3' }} gap-px bg-[#DCDCDC] border border-[#DCDCDC] rounded-lg overflow-hidden">
             @foreach ($services as $service)
                 <li class="bg-white">
-                    <a href="{{ route($service['route']) }}" class="group h-full flex flex-col p-7 lg:p-8 hover:bg-[#FFF8F5] transition-colors duration-200">
+                    <a href="{{ lroute($service['route']) }}" class="group h-full flex flex-col p-7 lg:p-8 hover:bg-[#FFF8F5] transition-colors duration-200">
                         <span class="w-11 h-11 grid place-items-center rounded-lg bg-brand-light text-primary [&>svg]:w-5 [&>svg]:h-5" aria-hidden="true"><x-service-icon :name="$service['icon']" /></span>
                         <h3 class="mt-6 text-[20px] font-medium leading-snug tracking-[-0.01em] text-[#151515]">{{ __($service['name']) }}</h3>
                         <p class="mt-2.5 flex-1 text-[15px] leading-relaxed text-[#424242]">{{ __($service['desc']) }}</p>

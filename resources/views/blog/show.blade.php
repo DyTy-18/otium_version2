@@ -2,70 +2,79 @@
     $seoTitle    = $post->meta_title ?? $post->title;
     $seoDesc     = $post->meta_description ?? $post->excerpt ?? 'Artículo de Otium sobre finanzas, tributación y tecnología empresarial.';
     $seoImage    = $post->image_url ?? '/images/og/otium-og.jpg';
+
+    // Un solo H1 por página: el título del artículo. Los H1 que vengan dentro del contenido (editor) bajan a H2.
+    $content = $post->content ? preg_replace('/<(\/?)h1(\b[^>]*)>/i', '<$1h2$2>', $post->content) : null;
+
+    // Autor y fechas, visibles y en el schema BlogPosting. El autor enlaza al equipo en Nosotros.
+    $authorUrl = route('about') . '#equipo';
+    $initials  = collect(preg_split('/\s+/', trim($post->author_name)))->take(2)->map(fn ($w) => mb_strtoupper(mb_substr($w, 0, 1)))->implode('');
+    $updated   = $post->updated_at && $post->updated_at->toDateString() > $post->published_at->toDateString() ? $post->updated_at : null;
+    $mono      = "font-['IBM_Plex_Mono',ui-monospace,monospace] text-[13px] font-medium text-[#8C4F43]";
+
+    $articleSchema = [
+        '@context' => 'https://schema.org',
+        '@type' => 'BlogPosting',
+        'headline' => $post->title,
+        'description' => $seoDesc,
+        'image' => url($seoImage),
+        'datePublished' => $post->published_at->toIso8601String(),
+        'dateModified' => ($post->updated_at ?? $post->published_at)->toIso8601String(),
+        'inLanguage' => 'es',
+        'mainEntityOfPage' => route('blog.show', $post->slug),
+        'author' => ['@type' => 'Person', 'name' => $post->author_name, 'url' => $authorUrl],
+        'publisher' => ['@type' => 'Organization', '@id' => 'https://www.otium.com.bo/#org', 'name' => 'Otium', 'logo' => ['@type' => 'ImageObject', 'url' => url('/images/logo-otium.svg')]],
+    ];
+    if ($post->category) {
+        $articleSchema['articleSection'] = $post->category->name;
+    }
 @endphp
 <x-layout :title="$seoTitle" :description="$seoDesc" :ogImage="$seoImage">
+    @push('meta')
+        <x-json-ld :data="$articleSchema" />
+    @endpush
 
-    {{-- Hero del artículo --}}
-    <section class="relative pt-32 pb-12 md:pt-44 md:pb-16 overflow-hidden">
-        @if($post->image)
-            <div class="absolute inset-0">
-                <img src="{{ $post->image_url }}" alt="{{ $post->title }}" width="1600" height="900" fetchpriority="high" class="w-full h-full object-cover">
-                <div class="absolute inset-0 bg-linear-to-t from-gray-900/90 via-gray-900/60 to-gray-900/30"></div>
-            </div>
-            <div class="container mx-auto px-6 relative z-10 text-white">
-        @else
-            <div class="bg-gray-900">
-            <div class="container mx-auto px-6 relative z-10 text-white py-8">
-        @endif
-                {{-- Breadcrumb --}}
-                <div class="flex items-center gap-2 text-sm text-white/70 mb-6">
-                    <a href="{{ route('blog.index') }}" class="hover:text-white transition-colors">Blog</a>
-                    <span>/</span>
-                    @if($post->category)
-                        <a href="{{ route('blog.index', ['categoria' => $post->category->slug]) }}" class="hover:text-white transition-colors">
-                            {{ $post->category->name }}
-                        </a>
-                        <span>/</span>
-                    @endif
-                    <span class="text-white/50 truncate max-w-xs">{{ $post->title }}</span>
-                </div>
-
-                @if($post->category)
-                    <span class="inline-block bg-primary text-white text-xs font-bold px-3 py-1 rounded-full mb-4">
-                        {{ $post->category->name }}
-                    </span>
+    {{-- Encabezado del artículo con la estética del inicio (paginas_muestra/Articulo_encabezado.html):
+         ruta, título, autor y fechas, y la imagen debajo. Reemplaza la foto de fondo con velo. --}}
+    <section class="relative pt-32 md:pt-40 pb-10 bg-white overflow-hidden">
+        <div class="absolute top-0 right-0 -mr-24 -mt-24 w-[30rem] h-[30rem] bg-brand-light rounded-full mix-blend-multiply blur-3xl opacity-70 pointer-events-none" aria-hidden="true"></div>
+        <div class="absolute top-0 left-0 -ml-24 -mt-24 w-[30rem] h-[30rem] bg-teal-100 rounded-full mix-blend-multiply blur-3xl opacity-70 pointer-events-none" aria-hidden="true"></div>
+        <div class="relative container-2026 max-w-[960px]">
+            <nav aria-label="{{ __('Ruta') }}" class="{{ $mono }} text-[12px] text-[#6b6767]">
+                <a href="{{ route('home') }}" class="hover:text-primary transition-colors">{{ __('Inicio') }}</a>
+                <span aria-hidden="true" class="mx-1.5">/</span>
+                <a href="{{ route('blog.index') }}" class="hover:text-primary transition-colors">{{ __('Blog') }}</a>
+                @if ($post->category)
+                    <span aria-hidden="true" class="mx-1.5">/</span>
+                    <a href="{{ route('blog.index', ['categoria' => $post->category->slug]) }}" class="hover:text-primary transition-colors">{{ $post->category->name }}</a>
                 @endif
-
-                <h1 class="text-3xl md:text-4xl lg:text-5xl font-bold mb-6 max-w-3xl leading-tight">
-                    {{ $post->title }}
-                </h1>
-
-                <div class="flex items-center gap-4 text-sm text-white/80 flex-wrap">
-                    <span class="flex items-center gap-2">
-                        @if($post->author_avatar)
-                            <img src="{{ $post->author_avatar_url }}" alt="{{ $post->author_name }}" width="28" height="28"
-                                 class="w-7 h-7 rounded-full object-cover">
-                        @else
-                            <div class="w-7 h-7 rounded-full bg-white/20 flex items-center justify-center text-xs font-bold">
-                                {{ strtoupper(substr($post->author_name, 0, 1)) }}
-                            </div>
-                        @endif
-                        {{ $post->author_name }}
-                    </span>
-                    <span>•</span>
-                    <span>{{ $post->published_at->locale('es')->isoFormat('D [de] MMMM [de] YYYY') }}</span>
-                    <span>•</span>
-                    <span>{{ $post->reading_time }} {{ __('min de lectura') }}</span>
-                </div>
+            </nav>
+            <h1 class="mt-6 text-[clamp(32px,4vw,50px)] font-medium leading-[1.12] text-[#151515] text-balance">{{ $post->title }}</h1>
+            <div class="mt-6 flex items-center gap-x-3 gap-y-1 flex-wrap text-[14px] text-[#424242]">
+                @if ($post->author_avatar)
+                    <img src="{{ $post->author_avatar_url }}" alt="" width="32" height="32" class="w-8 h-8 rounded-full object-cover">
+                @else
+                    <span class="w-8 h-8 grid place-items-center rounded-full bg-primary text-white text-[13px] font-bold" aria-hidden="true">{{ $initials }}</span>
+                @endif
+                <a href="{{ $authorUrl }}" rel="author" class="font-bold text-[#151515] hover:text-primary transition-colors">{{ $post->author_name }}</a>
+                <span aria-hidden="true">·</span>
+                <span>{{ __('Publicado el') }} <time datetime="{{ $post->published_at->toDateString() }}">{{ $post->published_at->locale('es')->isoFormat('D MMM YYYY') }}</time></span>
+                @if ($updated)
+                    <span aria-hidden="true">·</span>
+                    <span>{{ __('Actualizado el') }} <time datetime="{{ $updated->toDateString() }}">{{ $updated->locale('es')->isoFormat('D MMM YYYY') }}</time></span>
+                @endif
+                <span aria-hidden="true">·</span>
+                <span>{{ $post->reading_time }} {{ __('min de lectura') }}</span>
             </div>
-        @if($post->image)
+            @if ($post->image)
+                <figure class="mt-8">
+                    <img src="{{ $post->image_url }}" alt="" width="1600" height="900" fetchpriority="high" class="w-full aspect-video object-cover block rounded-lg border border-[#DCDCDC]">
+                </figure>
+            @endif
         </div>
-        @else
-        </div>
-        </div>
-        @endif
     </section>
 
+    {{-- Contenido principal --}}
     {{-- Contenido principal --}}
     <section class="py-16 bg-white">
         <div class="container mx-auto px-6">
@@ -112,7 +121,7 @@
                             prose-code:text-primary prose-code:bg-gray-50 prose-code:rounded prose-code:px-1
                             prose-img:rounded-xl prose-img:shadow-md
                             prose-ul:text-gray-700 prose-ol:text-gray-700">
-                    {!! $post->content !!}
+                    {!! $content !!}
                 </div>
                 @endif
 

@@ -6,15 +6,78 @@
     'noindex'     => false,   // páginas de prueba que Google no debe indexar
 ])
 @php
-    $pageTitle = str_contains($title, 'Otium') ? $title : $title . ' | Otium';
+    // La marca va una sola vez al final: "… | OTIUM" (títulos cargados en el panel) pasa a "… | Otium"
+    // y "… | OTIUM | Otium" queda en "… | Otium".
+    $pageTitle = preg_replace('/(\s*\|\s*otium)+\s*$/iu', ' | Otium', trim($title));
+    $pageTitle = str_contains($pageTitle, 'Otium') ? $pageTitle : $pageTitle . ' | Otium';
     $canonical = url()->current();
     // Redes sociales (WhatsApp, LinkedIn, Facebook) solo cargan og:image con URL absoluta.
     $ogImageUrl = str_starts_with($ogImage, 'http') ? $ogImage : url($ogImage);
     // /blog?tag= y /blog?categoria= repiten el contenido de /blog.
     $noindex = $noindex || (request()->routeIs('blog.index') && request()->hasAny(['tag', 'categoria']));
+    $locale = app()->getLocale();
+
+    // Par de idiomas de esta página (rutas "en.*"): hreflang solo cuando existen las dos versiones.
+    $pair = route_pair();
+    $urls = localized_urls();
+    $alternates = ($urls['es'] && $urls['en'])
+        ? ['es' => $urls['es'], 'en' => $urls['en'], 'x-default' => $urls['en']]
+        : [];
+
+    // Datos estructurados: la firma completa en el inicio y un Service en cada página de servicio.
+    // Las páginas con preguntas frecuentes y los artículos agregan los suyos con <x-json-ld> (stack "meta").
+    $site = 'https://www.otium.com.bo';
+    $org = ['@id' => $site . '/#org'];
+    $schema = null;
+    if (request()->routeIs('home', 'en.home')) {
+        $schema = [
+            '@context' => 'https://schema.org',
+            '@graph' => [
+                [
+                    '@type' => ['Organization', 'AccountingService'],
+                    '@id' => $site . '/#org',
+                    'name' => 'Otium',
+                    'url' => $site . '/',
+                    'logo' => $site . '/images/logo-otium.svg',
+                    'image' => $site . '/images/og/otium-og.jpg',
+                    'foundingDate' => '2011',
+                    'description' => $locale === 'en'
+                        ? 'Bolivian accounting, tax, audit and advisory firm in La Paz and Santa Cruz. Independent Member of GGI. Works with Bolivian companies and with foreign companies operating in Bolivia.'
+                        : 'Firma boliviana de contabilidad, impuestos, auditoría y consultoría en La Paz y Santa Cruz. Independent Member of GGI. Acompaña a empresas bolivianas y a empresas extranjeras que operan en Bolivia.',
+                    'email' => 'info@otium.com.bo',
+                    'telephone' => ['+59170654104', '+59172505583'],
+                    'areaServed' => [['@type' => 'Country', 'name' => 'Bolivia']],
+                    'knowsLanguage' => ['es', 'en'],
+                    'memberOf' => ['@type' => 'Organization', 'name' => 'GGI', 'url' => 'https://www.ggi.com'],
+                    'sameAs' => ['https://www.linkedin.com/company/otiumbo/'],
+                    'address' => [
+                        ['@type' => 'PostalAddress', 'streetAddress' => 'San Miguel, Calle Ferrecio Nro. 1154 A, Bloque C 14, Edif. Munditoys Piso 4', 'addressLocality' => 'La Paz', 'addressCountry' => 'BO'],
+                        ['@type' => 'PostalAddress', 'streetAddress' => 'Equipetrol, Calle Los Lirios Nro. 100, Av. San Martín', 'addressLocality' => 'Santa Cruz de la Sierra', 'addressCountry' => 'BO'],
+                    ],
+                    'employee' => [
+                        ['@type' => 'Person', 'name' => 'Zaulo Vásquez', 'jobTitle' => 'Manager · Impuestos, Consultoría y Datos', 'telephone' => '+59170654104', 'sameAs' => ['https://www.linkedin.com/in/zaulo-vasquez/']],
+                        ['@type' => 'Person', 'name' => 'Brian Jauregui', 'jobTitle' => 'Manager · Impuestos, Auditoría y Finanzas', 'telephone' => '+59172505583', 'sameAs' => ['https://www.linkedin.com/in/brian-jauregui-oc/']],
+                    ],
+                ],
+                ['@type' => 'WebSite', '@id' => $site . '/#website', 'url' => $site . '/', 'name' => 'Otium', 'inLanguage' => ['es-BO', 'en'], 'publisher' => $org],
+            ],
+        ];
+    } elseif (request()->routeIs('services.*', 'en.services.*') && ! request()->routeIs('services.index')) {
+        // Nombre del catálogo (config/services_catalog.php); si la ruta no está, el título sin la marca.
+        $catalogName = collect(config('services_catalog'))->firstWhere('route', $pair['es'])['name'] ?? null;
+        $schema = [
+            '@context' => 'https://schema.org',
+            '@type' => 'Service',
+            'name' => $catalogName ? __($catalogName) : preg_replace('/\s*\|\s*Otium$/', '', $pageTitle),
+            'url' => $canonical,
+            'description' => $description,
+            'areaServed' => ['@type' => 'Country', 'name' => 'Bolivia'],
+            'provider' => $org + ['name' => 'Otium', 'url' => $site . '/'],
+        ];
+    }
 @endphp
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="scroll-smooth">
+<html lang="{{ $locale }}" class="scroll-smooth">
 
 <head>
     <meta charset="utf-8">
@@ -22,6 +85,9 @@
     <title>{{ $pageTitle }}</title>
     <meta name="description" content="{{ $description }}">
     <link rel="canonical" href="{{ $canonical }}">
+    @foreach ($alternates as $hreflang => $href)
+    <link rel="alternate" hreflang="{{ $hreflang }}" href="{{ $href }}">
+    @endforeach
     @if($noindex)
     <meta name="robots" content="noindex, follow">
     @endif
@@ -35,7 +101,10 @@
     <meta property="og:title"       content="{{ $pageTitle }}">
     <meta property="og:description" content="{{ $description }}">
     <meta property="og:image"       content="{{ $ogImageUrl }}">
-    <meta property="og:locale"      content="es_BO">
+    <meta property="og:locale"      content="{{ $locale === 'en' ? 'en_US' : 'es_BO' }}">
+    @if ($alternates)
+    <meta property="og:locale:alternate" content="{{ $locale === 'en' ? 'es_BO' : 'en_US' }}">
+    @endif
     <meta property="og:site_name"   content="Otium">
 
     <!-- Twitter Card -->
@@ -44,41 +113,12 @@
     <meta name="twitter:description" content="{{ $description }}">
     <meta name="twitter:image"       content="{{ $ogImageUrl }}">
 
-    <!-- Schema.org LocalBusiness -->
-    <script type="application/ld+json">
-    {
-        "@@context": "https://schema.org",
-        "@@type": "AccountingService",
-        "name": "Otium",
-        "url": "{{ config('app.url') }}",
-        "logo": "{{ config('app.url') }}/images/logo-otium.webp",
-        "description": "{{ $description }}",
-        "telephone": ["+59172505583", "+59122792824"],
-        "email": "info@otium.com.bo",
-        "address": [
-            {
-                "@@type": "PostalAddress",
-                "streetAddress": "San Miguel, Calle Ferrecio Nro. 1154 A, Bloque C 14, Edif. Munditoys Piso 4",
-                "addressLocality": "La Paz",
-                "addressCountry": "BO"
-            },
-            {
-                "@@type": "PostalAddress",
-                "streetAddress": "Equipetrol, Calle Los Lirios Nro. 100, Av. San Martín",
-                "addressLocality": "Santa Cruz",
-                "addressCountry": "BO"
-            }
-        ],
-        "areaServed": "BO",
-        "sameAs": []
-    }
-    </script>
+    @if ($schema)
+    <x-json-ld :data="$schema" />
+    @endif
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+    {{-- Tipografía de marca (Brand Guidelines 2026): Segoe UI y Arial, fuentes del sistema; ya no se cargan
+         Inter ni IBM Plex Mono desde Google Fonts (ver resources/css/app.css). --}}
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -107,6 +147,10 @@
     @php
         $wa          = env('WHATSAPP_NUMBER', '59170654104');
         $latestPost  = \App\Models\Post::published()->latest('published_at')->first();
+        // Mensaje de WhatsApp en el idioma de la página (el de inglés viene de EN_Textos_Paginas_Ingles.md).
+        $waText      = app()->getLocale() === 'en'
+            ? 'Hello%2C%20I%27m%20contacting%20you%20from%20the%20Otium%20website.%20I%27d%20like%20to%20talk%20about%20doing%20business%20in%20Bolivia.'
+            : 'Hola%2C%20me%20comunico%20desde%20el%20sitio%20web%20de%20Otium.%20Quisiera%20m%C3%A1s%20informaci%C3%B3n.';
     @endphp
     <div class="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-4">
 
@@ -117,7 +161,7 @@
                 {{ Str::limit($latestPost->title, 40) }}
             </span>
             <a href="{{ route('blog.show', $latestPost->slug) }}"
-               aria-label="Ver último artículo"
+               aria-label="{{ __('Ver último artículo') }}"
                class="relative w-14 h-14 rounded-full shadow-xl flex items-center justify-center transition-transform hover:scale-110 duration-300 bg-primary">
                 <span class="absolute inset-0 rounded-full animate-ping opacity-20 bg-primary"></span>
                 <svg class="relative w-7 h-7 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
@@ -131,10 +175,10 @@
         {{-- WhatsApp --}}
         <div class="relative flex items-center gap-3 group">
             <span class="absolute right-full mr-3 opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition duration-300 bg-gray-900 text-white text-sm font-medium px-4 py-2 rounded-xl shadow-lg whitespace-nowrap pointer-events-none">
-                Escríbanos por WhatsApp
+                {{ __('Escríbanos por WhatsApp') }}
             </span>
-            <a href="https://wa.me/{{ $wa }}?text=Hola%2C%20me%20comunico%20desde%20el%20sitio%20web%20de%20Otium.%20Quisiera%20m%C3%A1s%20informaci%C3%B3n."
-               target="_blank" rel="noopener" aria-label="Contactar por WhatsApp"
+            <a href="https://wa.me/{{ $wa }}?text={{ $waText }}"
+               target="_blank" rel="noopener" aria-label="{{ __('Contactar por WhatsApp') }}"
                class="relative w-14 h-14 rounded-full shadow-xl flex items-center justify-center transition-transform hover:scale-110 duration-300"
                style="background:#25D366;">
                 <span class="absolute inset-0 rounded-full animate-ping opacity-30" style="background:#25D366;"></span>

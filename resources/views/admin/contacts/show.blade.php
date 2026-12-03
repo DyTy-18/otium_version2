@@ -57,7 +57,7 @@
                 </div>
             </div>
 
-            {{-- Datos del diagnóstico --}}
+            {{-- Datos de la solicitud de reunión --}}
             <div class="px-8 py-6 border-b border-gray-100">
                 @if($contact->empresa)
                     <dl class="grid grid-cols-2 md:grid-cols-3 gap-4 text-sm">

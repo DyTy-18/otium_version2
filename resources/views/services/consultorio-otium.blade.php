@@ -1,9 +1,10 @@
 <x-layout
     title="Consultorio contable y tributario | Otium"
-    description="Consulta con un especialista de Otium sobre un problema contable, tributario o laboral puntual. Diagnóstico en la reunión e informe escrito."
+    description="Consulta con un especialista de Otium sobre un problema contable, tributario o laboral puntual. Orientación en la reunión e informe escrito."
 >
-    {{-- Consultorio Otium con la estética del inicio. El H1, la tarifa y los botones (WhatsApp + Microsoft Bookings) vienen
-         de la página entregada por Otium (reporte, punto 2.1). Secciones: hero animado, casos, qué incluye el informe,
+    {{-- Consultorio Otium con la estética del inicio. El H1 y los botones (WhatsApp + Microsoft Bookings) vienen
+         de la página entregada por Otium (reporte, punto 2.1). La tarifa ya no se publica (revisión del 2 dic. 2026):
+         se confirma por WhatsApp antes de agendar; aquí no va ningún monto, tampoco en el schema. Secciones: hero animado, casos, qué incluye el informe,
          cómo agendar, preguntas frecuentes y servicios relacionados. --}}
     @php
         $waConsulta = 'https://wa.me/59170654104?text=' . rawurlencode('Hola, quiero agendar una consulta en el Consultorio Otium. Mi tema es: ');
@@ -12,15 +13,15 @@
     @endphp
 
     <x-svc.hero :name="__('Consultorio Otium')"
-        :lead="__('Para un problema contable, tributario, laboral o financiero puntual: un especialista le da el diagnóstico en la reunión y un informe por escrito en los días siguientes.')"
+        :lead="__('Para un problema contable, tributario, laboral o financiero puntual: un especialista le da su orientación en la reunión y un informe por escrito en los días siguientes.')"
         :primary-href="$waConsulta" :primary-label="__('Agendar por WhatsApp')" primary-external
         :secondary-href="$bookings" :secondary-label="__('Ver horarios en línea')" secondary-external
         :diffs="[
-            [__('Bs 500'), __('Consulta + informe escrito, con factura.')],
+            [__('Tarifa accesible'), __('Se la confirmamos por WhatsApp antes de agendar.')],
             [__('30 a 60 minutos'), __('Presencial o por Microsoft Teams.')],
             [__('Informe en 3 días hábiles'), __('De 2 a 3 páginas, en PDF.')],
         ]">
-        <x-slot:title>{{ __('Una consulta. Un diagnóstico.') }} <span class="text-primary">{{ __('Un informe por escrito.') }}</span></x-slot:title>
+        <x-slot:title>{{ __('Una consulta. Una respuesta clara.') }} <span class="text-primary">{{ __('Un informe por escrito.') }}</span></x-slot:title>
         <x-svc.anim.consultorio />
     </x-svc.hero>
 
@@ -64,11 +65,11 @@
         <div class="container-2026 grid grid-cols-1 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,.85fr)] gap-10 lg:gap-16 items-start">
             <div>
                 <p class="{{ $mono }}">{{ __('Cómo agendar') }}</p>
-                <h2 class="mt-3 text-[clamp(32px,3.6vw,46px)] font-medium leading-[1.15] tracking-[-0.025em] text-[#151515] text-balance">{{ __('Traiga su pregunta. Llévese un diagnóstico y un plan por escrito.') }}</h2>
+                <h2 class="mt-3 text-[clamp(32px,3.6vw,46px)] font-medium leading-[1.15] tracking-[-0.025em] text-[#151515] text-balance">{{ __('Traiga su pregunta. Llévese una respuesta y un plan por escrito.') }}</h2>
                 <ol class="mt-8 border-t border-[#DCDCDC]">
                     @foreach ([
                         __('Escríbanos por WhatsApp y cuéntenos el tema de su consulta.'),
-                        __('Coordinamos con usted la modalidad, el día y la hora.'),
+                        __('Le confirmamos la tarifa y coordinamos la modalidad, el día y la hora.'),
                         __('Pague por QR o transferencia; con el pago, la consulta queda confirmada.'),
                         __('Traiga a la reunión los documentos relacionados con el caso.'),
                     ] as $i => $step)
@@ -81,8 +82,8 @@
             </div>
             <div class="rounded-lg border border-[#DCDCDC] bg-white px-7 lg:px-9 py-8">
                 <p class="{{ $mono }}">{{ __('Consulta + informe escrito') }}</p>
-                <p class="mt-3 text-[48px] font-medium leading-none tracking-[-0.03em] text-[#151515] tabular-nums">Bs 500</p>
-                <p class="mt-3 text-[15px] leading-relaxed text-[#424242]">{{ __('Precio final con factura. Presencial o virtual.') }}</p>
+                <p class="mt-3 text-[30px] font-medium leading-tight tracking-[-0.02em] text-[#151515] text-balance">{{ __('Tarifa accesible, según su tema') }}</p>
+                <p class="mt-3 text-[15px] leading-relaxed text-[#424242]">{{ __('Escríbanos por WhatsApp con su consulta y le confirmamos la tarifa antes de agendar. Con factura. Presencial o virtual.') }}</p>
                 <div class="mt-7 flex flex-wrap gap-3">
                     <x-svc.btn :href="$waConsulta" external>{{ __('Agendar por WhatsApp') }}</x-svc.btn>
                     <x-svc.btn :href="$bookings" variant="secondary" external>{{ __('Ver horarios en línea') }}</x-svc.btn>
@@ -93,10 +94,10 @@
     </section>
 
     <x-svc.faq white :items="[
-        [__('¿Quién me atiende?'), __('Un especialista de Otium con experiencia en su tema. La misma persona le da el diagnóstico y firma el informe.')],
+        [__('¿Quién me atiende?'), __('Un especialista de Otium con experiencia en su tema. La misma persona lo atiende en la reunión y firma el informe.')],
             [__('¿Qué pasa si mi caso necesita más de una hora?'), __('Le decimos qué se resuelve con la consulta y, si hace falta más trabajo, le enviamos una propuesta antes de empezar.')],
             [__('¿El informe sirve para presentarlo ante el SIN o la alcaldía?'), __('No. Es una opinión profesional para que usted decida; no reemplaza un recurso, una declaración ni un dictamen.')],
-            [__('¿En qué se diferencia del diagnóstico gratuito?'), __('El diagnóstico gratuito sirve para conocer su empresa y proponerle un servicio. La consulta resuelve un problema concreto, con un informe por escrito.')],
+            [__('¿En qué se diferencia de la reunión sin costo?'), __('La reunión sin costo sirve para conocer su empresa y proponerle un servicio. La consulta resuelve un problema concreto, con un informe por escrito.')],
             [__('¿La información que comparto es confidencial?'), __('Sí. Tratamos su caso con la misma reserva que en todos nuestros servicios.')],
         ]" />
 

@@ -2,50 +2,53 @@
     title="Blog — Finanzas, Impuestos y Tecnología"
     description="Artículos y guías de Otium sobre contabilidad, tributación, auditoría y transformación digital para empresas en Bolivia."
 >
-    {{-- Hero --}}
-    <section class="relative pt-32 pb-20 md:pt-48 md:pb-28 overflow-hidden text-white">
-        <div class="absolute inset-0">
-            <img src="/images/carousel_innovation.webp" alt="" width="1024" height="1024" fetchpriority="high" class="w-full h-full object-cover">
-            <div class="absolute inset-0 bg-gradient-to-r from-secondary/95 to-secondary/80"></div>
-        </div>
-        <div class="container mx-auto px-6 relative z-10 text-center">
-            <span class="inline-block text-white/80 font-semibold tracking-wider uppercase text-sm mb-4">
-                {{ __('Conocimiento & Tendencias') }}
-            </span>
-            <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
-                {{ __('Artículos sobre impuestos y contabilidad en Bolivia') }}
-            </h1>
-            <p class="text-xl text-white/90 mb-8 font-light max-w-2xl mx-auto">
-                {{ __('Artículos sobre finanzas, auditoría, impuestos y transformación digital para empresas en Bolivia.') }}
-            </p>
-        </div>
-    </section>
-
-    {{-- Filtros por categoría --}}
-    @if($categories->isNotEmpty())
-    <section class="bg-white border-b border-gray-100 sticky top-0 z-30 shadow-sm">
-        <div class="container mx-auto px-6">
-            <div class="flex items-center gap-2 overflow-x-auto py-4 scrollbar-none">
-                <a href="{{ route('blog.index') }}"
-                   class="shrink-0 px-4 py-2 rounded-full text-sm font-medium transition-colors
-                          {{ !$activeCategory ? 'bg-primary text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200' }}">
-                    {{ __('Todos') }}
-                </a>
-                @foreach($categories as $cat)
-                    @if($cat->posts_count > 0)
-                    <a href="{{ route('blog.index', ['categoria' => $cat->slug]) }}"
-                       class="shrink-0 px-4 py-2 rounded-full text-sm font-medium transition-colors
-                              {{ $activeCategory === $cat->slug ? 'bg-primary text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200' }}">
-                        {{ $cat->name }}
-                        <span class="ml-1 text-xs opacity-70">({{ $cat->posts_count }})</span>
-                    </a>
-                    @endif
-                @endforeach
+    {{-- Encabezado con la estética del inicio (paginas_muestra/Blog_portada.html): título, bajada y categorías a la
+         izquierda; a la derecha, el último artículo. Reemplaza la foto con velo rosado. --}}
+    @php
+        $mono = "font-['IBM_Plex_Mono',ui-monospace,monospace] text-[13px] font-medium text-[#8C4F43]";
+        $featured = ($posts->onFirstPage() && ! $activeCategory) ? $posts->first() : null;
+        $chip = 'shrink-0 px-3.5 py-2 rounded-full text-[14px] font-semibold transition-colors duration-200';
+    @endphp
+    <section class="relative pt-32 md:pt-40 pb-16 md:pb-20 bg-white overflow-hidden">
+        <div class="absolute top-0 right-0 -mr-24 -mt-24 w-[30rem] h-[30rem] bg-brand-light rounded-full mix-blend-multiply blur-3xl opacity-70 pointer-events-none" aria-hidden="true"></div>
+        <div class="absolute top-0 left-0 -ml-24 -mt-24 w-[30rem] h-[30rem] bg-teal-100 rounded-full mix-blend-multiply blur-3xl opacity-70 pointer-events-none" aria-hidden="true"></div>
+        <div class="relative container-2026 grid grid-cols-1 {{ $featured ? 'lg:grid-cols-[minmax(0,1.1fr)_minmax(0,.9fr)]' : '' }} gap-10 lg:gap-14 items-center">
+            <div>
+                <nav aria-label="{{ __('Ruta') }}" class="{{ $mono }} text-[12px] text-[#6b6767]">
+                    <a href="{{ route('home') }}" class="hover:text-primary transition-colors">{{ __('Inicio') }}</a>
+                    <span aria-hidden="true" class="mx-1.5">/</span>
+                    <span aria-current="page" class="text-[#151515]">{{ __('Blog') }}</span>
+                </nav>
+                <h1 class="mt-6 text-[clamp(40px,5.2vw,64px)] font-medium leading-[1.08] tracking-[-0.035em] text-[#151515] text-balance">{{ __('Artículos sobre impuestos y contabilidad en Bolivia') }}</h1>
+                <p class="mt-6 max-w-[56ch] text-[18px] leading-[1.6] text-[#424242]">{{ __('Guías y novedades sobre impuestos, contabilidad, normativa laboral y gestión digital, escritas por el equipo de Otium.') }}</p>
+                @if ($categories->where('posts_count', '>', 0)->isNotEmpty())
+                    <div class="mt-8 flex flex-wrap gap-2">
+                        <a href="{{ route('blog.index') }}" @if (! $activeCategory) aria-current="page" @endif
+                           class="{{ $chip }} {{ ! $activeCategory ? 'bg-primary text-white' : 'bg-white text-[#151515] border border-[#DCDCDC] hover:border-primary' }}">{{ __('Todos') }}</a>
+                        @foreach ($categories->where('posts_count', '>', 0) as $cat)
+                            <a href="{{ route('blog.index', ['categoria' => $cat->slug]) }}" @if ($activeCategory === $cat->slug) aria-current="page" @endif
+                               class="{{ $chip }} {{ $activeCategory === $cat->slug ? 'bg-primary text-white' : 'bg-white text-[#151515] border border-[#DCDCDC] hover:border-primary' }}">{{ $cat->name }}</a>
+                        @endforeach
+                    </div>
+                @endif
             </div>
+
+            @if ($featured)
+                <a href="{{ route('blog.show', $featured->slug) }}" class="group block bg-white rounded-lg border border-[#DCDCDC] overflow-hidden hover:border-primary transition-colors duration-200">
+                    @if ($featured->image)
+                        <img src="{{ $featured->image_url }}" alt="" width="1600" height="900" fetchpriority="high" class="w-full aspect-video object-cover block">
+                    @endif
+                    <div class="p-6">
+                        <p class="{{ $mono }}">{{ __('Último artículo') }}@if ($featured->category) · {{ $featured->category->name }}@endif · <time datetime="{{ $featured->published_at->toDateString() }}">{{ $featured->published_at->locale('es')->isoFormat('D MMM YYYY') }}</time></p>
+                        <p class="mt-2 text-[20px] leading-snug font-semibold text-[#151515] group-hover:text-primary transition-colors duration-200">{{ $featured->title }}</p>
+                        <span class="mt-4 inline-flex items-center gap-1.5 text-[15px] font-semibold text-[#151515] underline decoration-[#DCDCDC] underline-offset-4 group-hover:decoration-primary transition-[text-decoration-color] duration-200">{{ __('Leer artículo') }} <span aria-hidden="true">→</span></span>
+                    </div>
+                </a>
+            @endif
         </div>
     </section>
-    @endif
 
+    {{-- Grid de posts --}}
     {{-- Grid de posts --}}
     <section class="py-20 bg-gray-50">
         <div class="container mx-auto px-6">

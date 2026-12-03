@@ -17,7 +17,7 @@
                 </p>
                 <a href="{{ route('contact') }}"
                     class="inline-block px-8 py-4 bg-primary text-white font-bold rounded-lg shadow-lg hover:bg-white hover:text-primary transition transform hover:-translate-y-1">
-                    {{ __('Solicitar Diagnóstico Gratuito') }}
+                    {{ __('Agende una reunión sin costo') }}
                 </a>
             </div>
         </div>

@@ -1,6 +1,6 @@
 <x-layout
-    title="Advisory: inteligencia comercial en Bolivia | Otium"
-    description="Otium Advisory ayuda a empresas internacionales a investigar oportunidades, evaluar proveedores y socios, y coordinar relaciones comerciales en Bolivia."
+    title="{{ __('Advisory: inteligencia comercial en Bolivia | Otium') }}"
+    description="{{ __('Otium Advisory ayuda a empresas internacionales a investigar oportunidades, evaluar proveedores y socios, y coordinar relaciones comerciales en Bolivia.') }}"
 >
     {{-- Otium Advisory con la estética del inicio. El H1 y el formulario (arma el resumen y lo abre por correo o WhatsApp,
          sin backend) vienen de la página entregada por Otium (reporte, punto 2.2). Secciones: hero animado, el problema,
@@ -96,11 +96,13 @@
                 <h2 class="mt-3 text-[clamp(32px,3.6vw,46px)] font-medium leading-[1.15] tracking-[-0.025em] text-[#151515] text-balance">{{ __('Cuéntenos qué necesita averiguar sobre Bolivia.') }}</h2>
                 <p class="mt-5 text-[17px] leading-[1.6] text-[#424242]">{{ __('Con su pregunta definimos qué investigar y le proponemos alcance, entregables y plazos.') }}</p>
                 <div class="mt-8 border-t border-[#DCDCDC]">
-                    @foreach ([
+                    @php $faqs = [
                         [__('¿Necesitamos tener una empresa constituida en Bolivia?'), __('No. Puede contratar una evaluación antes de establecer una operación local.')],
                         [__('¿Otium puede negociar o firmar contratos en nuestro nombre?'), __('No. Coordinamos y facilitamos, pero no podemos obligar a su empresa.')],
                         [__('¿Cómo se determinan los honorarios?'), __('Cada proyecto se cotiza según su alcance, profundidad y plazos.')],
-                    ] as [$q, $a])
+                    ]; @endphp
+                    <x-faq-schema :items="$faqs" />
+                    @foreach ($faqs as [$q, $a])
                         <details class="group border-b border-[#DCDCDC]">
                             <summary class="flex items-center justify-between gap-6 py-4 text-[16px] font-medium text-[#151515] cursor-pointer list-none [&::-webkit-details-marker]:hidden">
                                 {{ $q }}
@@ -154,8 +156,8 @@
                     <p class="{{ $mono }}">{{ __('Resumen de su proyecto') }}</p>
                     <pre class="mt-3 whitespace-pre-wrap rounded-[4px] border border-[#DCDCDC] bg-white p-4 font-sans text-[14px] leading-relaxed text-[#151515]" x-text="brief"></pre>
                     <div class="mt-4 flex flex-wrap gap-3">
-                        <a :href="mail" class="inline-flex items-center justify-center px-4 py-2.5 rounded-[4px] text-[15px] font-semibold bg-primary text-white hover:bg-[#962219] transition-colors duration-200">{{ __('Enviar por correo') }}</a>
-                        <a :href="wa" target="_blank" rel="noopener" class="inline-flex items-center justify-center px-4 py-2.5 rounded-[4px] text-[15px] font-semibold bg-white text-[#151515] shadow-[inset_0_0_0_1px_#151515] hover:bg-[#F6F6F6] transition-colors duration-200">{{ __('Enviar por WhatsApp') }}</a>
+                        <a href="#" :href="mail" class="inline-flex items-center justify-center px-4 py-2.5 rounded-[4px] text-[15px] font-semibold bg-primary text-white hover:bg-[#962219] transition-colors duration-200">{{ __('Enviar por correo') }}</a>
+                        <a href="#" :href="wa" target="_blank" rel="noopener" class="inline-flex items-center justify-center px-4 py-2.5 rounded-[4px] text-[15px] font-semibold bg-white text-[#151515] shadow-[inset_0_0_0_1px_#151515] hover:bg-[#F6F6F6] transition-colors duration-200">{{ __('Enviar por WhatsApp') }}</a>
                         <button type="button" @click="copy()" class="text-[14px] font-semibold text-[#151515] underline underline-offset-4">{{ __('Copiar resumen') }}</button>
                     </div>
                     <p class="mt-3 text-[13px] text-[#4f5455]" x-text="status"></p>

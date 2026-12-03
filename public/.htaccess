@@ -14,9 +14,19 @@
 
     RewriteEngine On
 
-    # otium.com.bo (sin www) -> https://www.otium.com.bo, para no tener el sitio duplicado
+    # En el hosting la raíz del dominio es la carpeta del proyecto y un .htaccess de arriba manda todo a public/
+    # por dentro. Después de esa reescritura %{REQUEST_URI} ya vale "/public/...", así que las redirecciones
+    # arman el destino con la ruta capturada ($1, relativa a public/) y nunca con %{REQUEST_URI}.
+
+    # /public/... pedido por el visitante -> la misma ruta sin /public (THE_REQUEST es la línea original del navegador)
+    RewriteCond %{THE_REQUEST} \s/public(/index\.php)?/?[\s?] [NC]
+    RewriteRule ^ https://www.otium.com.bo/ [L,R=301]
+    RewriteCond %{THE_REQUEST} \s/public/([^\s?]*) [NC]
+    RewriteRule ^ https://www.otium.com.bo/%1 [L,R=301,NE]
+
+    # otium.com.bo (sin www) -> https://www.otium.com.bo, misma ruta, para no tener el sitio duplicado
     RewriteCond %{HTTP_HOST} ^otium\.com\.bo$ [NC]
-    RewriteRule ^ https://www.otium.com.bo%{REQUEST_URI} [L,R=301]
+    RewriteRule ^(.*)$ https://www.otium.com.bo/$1 [L,R=301,NE]
 
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
@@ -28,8 +38,7 @@
 
     # Redirect Trailing Slashes If Not A Folder...
     RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteCond %{REQUEST_URI} (.+)/$
-    RewriteRule ^ %1 [L,R=301]
+    RewriteRule ^(.+)/$ /$1 [L,R=301,NE]
 
     # Send Requests To Front Controller...
     RewriteCond %{REQUEST_FILENAME} !-d
