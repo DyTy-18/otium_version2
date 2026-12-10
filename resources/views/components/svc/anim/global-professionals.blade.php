@@ -1,16 +1,16 @@
-{{-- Global Professionals: clientes en tres países pagan a un profesional que vive en Bolivia; las líneas llegan
+{{-- Global Professionals: clientes en EE. UU., la Unión Europea y Brasil pagan a un profesional que vive en Bolivia; las líneas llegan
      hasta él y después se marcan los tres pasos de Otium (factura, revisión del tratamiento, declaración).
-     Coordenadas sobre un lienzo de 460×250: las etiquetas HTML van en % del mismo lienzo. --}}
+     Coordenadas sobre un lienzo de 460×250: las etiquetas HTML van en % del mismo lienzo. Los clientes tienen un mínimo de 56 px desde el borde para que "Unión Europea" no se salga del marco en celular. --}}
 @php
     $clients = [
         // [país, moneda, y de la etiqueta, curva hasta Bolivia, y de la moneda]
         [__('EE. UU.'), 'USD', 38, 'M118 38 C 220 38, 230 125, 318 125', 81],
-        [__('España'), 'EUR', 125, 'M118 125 L 318 125', 125],
+        [__('Unión Europea'), 'EUR', 125, 'M118 125 L 318 125', 125],
         [__('Brasil'), 'BRL', 212, 'M118 212 C 220 212, 230 125, 318 125', 169],
     ];
     $steps = [__('Factura emitida'), __('Tratamiento revisado'), __('Declaración presentada')];
 @endphp
-<x-svc.anim-frame :label="__('Clientes en Estados Unidos, España y Brasil pagan a un profesional en Bolivia; Otium emite la factura, revisa el tratamiento y presenta la declaración')" :title="__('Clientes afuera · usted en Bolivia')" :tag="__('3 países')">
+<x-svc.anim-frame :label="__('Clientes en Estados Unidos, la Unión Europea y Brasil pagan a un profesional en Bolivia; Otium emite la factura, revisa el tratamiento y presenta la declaración')" :title="__('Clientes afuera · usted en Bolivia')" :tag="__('3 mercados')">
     <div class="relative aspect-[460/250]">
         <svg class="absolute inset-0 w-full h-full" viewBox="0 0 460 250" fill="none">
             @foreach ($clients as $i => [, , , $path])
@@ -20,8 +20,8 @@
 
         @foreach ($clients as $i => [$country, $currency, $y, , $cy])
             {{-- Cliente en el exterior --}}
-            <span class="absolute -translate-x-1/2 -translate-y-1/2" style="left: {{ 66 / 460 * 100 }}%; top: {{ $y / 250 * 100 }}%">
-                <span class="sa-pop flex items-center gap-1.5 whitespace-nowrap rounded-md border border-[#DCDCDC] bg-white px-2 py-1.5 shadow-[0_4px_10px_-6px_rgb(0_0_0/.3)]" style="--d: {{ $i * .25 }}s">
+            <span class="absolute -translate-x-1/2 -translate-y-1/2" style="left: max({{ 66 / 460 * 100 }}%, 56px); top: {{ $y / 250 * 100 }}%">
+                <span class="sa-pop flex flex-col items-center gap-0.5 whitespace-nowrap rounded-md border border-[#DCDCDC] bg-white px-2 py-1 shadow-[0_4px_10px_-6px_rgb(0_0_0/.3)]" style="--d: {{ $i * .25 }}s">
                     <span class="font-['IBM_Plex_Mono',ui-monospace,monospace] text-[10px] text-[#6b6767]">{{ __('Cliente') }}</span>
                     <span class="text-[12px] font-semibold text-[#151515]">{{ $country }}</span>
                 </span>

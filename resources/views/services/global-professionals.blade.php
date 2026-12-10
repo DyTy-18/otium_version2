@@ -7,7 +7,7 @@
          estructuras, qué recibe, responsabilidades, preguntas frecuentes, contacto y servicios relacionados. --}}
     @php
         $waText = app()->getLocale() === 'en'
-            ? 'Hello, I am interested in Otium Global Professionals and would like to learn more.'
+            ? "Hello, I'm a freelancer / remote worker in Bolivia and I'd like to talk about my taxes."
             : 'Hola, me interesa Otium Global Professionals. Quisiera conocer más sobre el servicio.';
         $wa = 'https://wa.me/59170654104?text=' . rawurlencode($waText);
         $mail = 'mailto:info@otium.com.bo?subject=' . rawurlencode('Otium Global Professionals') . '&body=' . rawurlencode($waText);
@@ -47,7 +47,7 @@
         <div class="container-2026">
             <x-svc.section-head :eyebrow="__('Nuestro servicio')" :title="__('Desde la primera decisión hasta el cumplimiento de cada período.')" />
             <x-svc.grid :cols="3">
-                <x-svc.card :n="1" :title="__('Diagnóstico tributario')">{{ __('Revisamos su actividad, sus documentos y sus clientes, dónde presta el servicio y dónde se usa. Con eso definimos cómo formalizarse.') }}</x-svc.card>
+                <x-svc.card :n="1" :title="__('Revisión de su caso')">{{ __('Revisamos su actividad, sus documentos y sus clientes, dónde presta el servicio y dónde se usa. Con eso definimos cómo formalizarse.') }}</x-svc.card>
                 <x-svc.card :n="2" :title="__('Inscripción y puesta en marcha')">{{ __('Tramitamos el alta o la actualización del NIT, la actividad económica y las obligaciones asignadas. Le ayudamos a habilitar la facturación que corresponda.') }}</x-svc.card>
                 <x-svc.card :n="3" :title="__('Gestión tributaria continua')">{{ __('Emitimos las facturas según sus instrucciones y el alcance contratado, revisamos la documentación, preparamos y presentamos las declaraciones, controlamos los vencimientos y ordenamos los respaldos.') }}</x-svc.card>
             </x-svc.grid>
@@ -119,5 +119,4 @@
 
     <x-svc.related :routes="['services.gestion-tributaria', 'services.constitucion-empresas', 'services.consultorio']" />
 
-    <x-cta-final />
 </x-layout>

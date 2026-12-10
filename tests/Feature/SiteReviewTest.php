@@ -43,7 +43,7 @@ class SiteReviewTest extends TestCase
             '/servicios/advisory' => '/en/advisory',
             '/international-support' => '/en/international-support',
             '/servicios/constitucion-empresas' => '/en/company-formation-bolivia',
-            '/servicios/global-professionals' => '/en/global-professionals',
+            '/servicios/global-professionals' => '/en/freelancers-remote-workers-bolivia',
         ];
 
         foreach ($pairs as $es => $en) {
