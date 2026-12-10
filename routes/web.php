@@ -28,6 +28,7 @@ Route::prefix('en')->name('en.')->group(function () {
     Route::get('/advisory', fn () => view('services.advisory'))->name('services.advisory');
     Route::get('/international-support', fn () => view('international-support'))->name('international-support');
     Route::get('/company-formation-bolivia', fn () => view('services.constitucion-empresas'))->name('services.constitucion-empresas');
+    Route::get('/global-professionals', fn () => view('services.global-professionals'))->name('services.global-professionals');
 });
 
 // ─────────────────────────────────────────
@@ -50,6 +51,7 @@ Route::get('/servicios/revaluo-activos-fijos', fn () => view('services.revaluo-a
 Route::get('/servicios/constitucion-empresas', fn () => view('services.constitucion-empresas'))->name('services.constitucion-empresas');
 Route::get('/servicios/consultorio', fn () => view('services.consultorio-otium'))->name('services.consultorio');
 Route::get('/servicios/advisory', fn () => view('services.advisory'))->name('services.advisory');
+Route::get('/servicios/global-professionals', fn () => view('services.global-professionals'))->name('services.global-professionals');
 // Legacy redirects
 Route::redirect('/servicios/sharepoint-documental', '/servicios/sharepoint', 301);
 Route::redirect('/servicios/consultoria', '/servicios/consultoria-empresarial', 301);

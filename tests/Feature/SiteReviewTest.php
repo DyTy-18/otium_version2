@@ -43,6 +43,7 @@ class SiteReviewTest extends TestCase
             '/servicios/advisory' => '/en/advisory',
             '/international-support' => '/en/international-support',
             '/servicios/constitucion-empresas' => '/en/company-formation-bolivia',
+            '/servicios/global-professionals' => '/en/global-professionals',
         ];
 
         foreach ($pairs as $es => $en) {
@@ -77,7 +78,7 @@ class SiteReviewTest extends TestCase
 
     public function test_structured_data_is_valid_json(): void
     {
-        foreach (['/', '/en', '/servicios/consultorio', '/doing-business', '/servicios/advisory'] as $path) {
+        foreach (['/', '/en', '/servicios/consultorio', '/doing-business', '/servicios/advisory', '/servicios/global-professionals'] as $path) {
             $html = $this->get($path)->getContent();
             preg_match_all('#<script type="application/ld\+json">(.*?)</script>#s', $html, $blocks);
 

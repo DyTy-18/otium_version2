@@ -8,14 +8,13 @@
          cómo agendar, preguntas frecuentes y servicios relacionados. --}}
     @php
         $waConsulta = 'https://wa.me/59170654104?text=' . rawurlencode('Hola, quiero agendar una consulta en el Consultorio Otium. Mi tema es: ');
-        $bookings = 'https://bookings.cloud.microsoft/book/OTIUMReservas@otium.com.bo/';
         $mono = "font-['IBM_Plex_Mono',ui-monospace,monospace] text-[13px] font-medium leading-tight text-[#8C4F43]";
     @endphp
 
     <x-svc.hero :name="__('Consultorio Otium')"
         :lead="__('Para un problema contable, tributario, laboral o financiero puntual: un especialista le da su orientación en la reunión y un informe por escrito en los días siguientes.')"
         :primary-href="$waConsulta" :primary-label="__('Agendar por WhatsApp')" primary-external
-        :secondary-href="$bookings" :secondary-label="__('Ver horarios en línea')" secondary-external
+        secondary-href="#reservar" :secondary-label="__('Ver horarios en línea')"
         :diffs="[
             [__('Tarifa accesible'), __('Se la confirmamos por WhatsApp antes de agendar.')],
             [__('30 a 60 minutos'), __('Presencial o por Microsoft Teams.')],
@@ -86,14 +85,17 @@
                 <p class="mt-3 text-[15px] leading-relaxed text-[#424242]">{{ __('Escríbanos por WhatsApp con su consulta y le confirmamos la tarifa antes de agendar. Con factura. Presencial o virtual.') }}</p>
                 <div class="mt-7 flex flex-wrap gap-3">
                     <x-svc.btn :href="$waConsulta" external>{{ __('Agendar por WhatsApp') }}</x-svc.btn>
-                    <x-svc.btn :href="$bookings" variant="secondary" external>{{ __('Ver horarios en línea') }}</x-svc.btn>
+                    <x-svc.btn href="#reservar" variant="secondary">{{ __('Ver horarios en línea') }}</x-svc.btn>
                 </div>
                 <p class="mt-7 pt-5 border-t border-[#EEEEEE] text-[13px] leading-relaxed text-[#4f5455]">{{ __('Una consulta por tema. El informe se basa en la información presentada y no constituye auditoría ni dictamen.') }}</p>
             </div>
         </div>
     </section>
 
-    <x-svc.faq white :items="[
+    <x-svc.bookings :title="__('Elija el día y la hora de su consulta.')" :lead="__('Los horarios disponibles salen del calendario de Otium.')"
+        :frame-title="__('Calendario de reservas del Consultorio Otium')" />
+
+    <x-svc.faq :items="[
         [__('¿Quién me atiende?'), __('Un especialista de Otium con experiencia en su tema. La misma persona lo atiende en la reunión y firma el informe.')],
             [__('¿Qué pasa si mi caso necesita más de una hora?'), __('Le decimos qué se resuelve con la consulta y, si hace falta más trabajo, le enviamos una propuesta antes de empezar.')],
             [__('¿El informe sirve para presentarlo ante el SIN o la alcaldía?'), __('No. Es una opinión profesional para que usted decida; no reemplaza un recurso, una declaración ni un dictamen.')],

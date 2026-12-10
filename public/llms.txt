@@ -28,6 +28,7 @@
 - [Gestión documental en SharePoint](https://www.otium.com.bo/servicios/sharepoint): implementación de SharePoint / Microsoft 365 como archivo documental de la empresa.
 - [Revalúo de activos fijos](https://www.otium.com.bo/servicios/revaluo-activos-fijos): inventario físico, etiquetado QR, revalúo técnico y base digital de activos.
 - [Consultorio Otium](https://www.otium.com.bo/servicios/consultorio): consulta con un especialista e informe escrito, para resolver un problema contable, tributario o laboral puntual.
+- [Otium Global Professionals](https://www.otium.com.bo/servicios/global-professionals): inscripción (NIT), facturación y gestión tributaria para profesionales independientes, freelancers y trabajadores remotos en Bolivia, incluidos extranjeros residentes. English: https://www.otium.com.bo/en/global-professionals
 
 ## Equipo
 
